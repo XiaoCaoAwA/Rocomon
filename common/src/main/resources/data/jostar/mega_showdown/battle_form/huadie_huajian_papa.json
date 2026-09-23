@@ -1,0 +1,9 @@
+{
+  "pokemons": ["Huadie"],
+  "showdown_form_change_id": "huajianpapa",
+  "aspect_conditions": {
+    "apply": {"aspects": ["jostarhuajianstage=papa"]},
+    "revert": {"aspects": ["jostarhuajianstage=huadie"]}
+  },
+  "effect": "jostar:huajian_instant"
+}

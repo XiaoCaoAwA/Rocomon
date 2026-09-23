@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "rocomon",
+  "version": "${version}",
+  "name": "Rocomon",
+  "description": "化茧 · 化蝶专用特性与战斗形态扩展",
+  "authors": [
+    "XiaoCaoAwA"
+  ],
+  "contact": {
+    "homepage": ""
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/rocomon/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "xiaocaoawa.minecraft.mod.rocomon.fabric.RocomonFabric"
+    ],
+    "client": [
+      "xiaocaoawa.minecraft.mod.rocomon.fabric.client.RocomonFabricClient"
+    ]
+  },
+  "mixins": [
+    "rocomon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "architectury": ">=13.0.8",
+    "fabric-api": "*",
+    "cobblemon": ">=1.8.1",
+    "mega_showdown": ">=1.2.0"
+  }
+}
