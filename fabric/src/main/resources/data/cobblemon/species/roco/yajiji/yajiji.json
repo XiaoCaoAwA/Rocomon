@@ -1,0 +1,592 @@
+{
+  "name": "Yajiji",
+  "nationalPokedexNumber": 30011,
+  "primaryType": "roconormal",
+  "baseStats": {
+    "hp": 136,
+    "attack": 95,
+    "defence": 55,
+    "special_attack": 35,
+    "special_defence": 45,
+    "speed": 105
+  },
+  "abilities": [
+    "tingqixiongpu"
+  ],
+  "aspects": [],
+  "eggGroups": [
+    "flying",
+    "field"
+  ],
+  "eggCycles": 20,
+  "catchRate": 45,
+  "baseFriendship": 50,
+  "baseExperienceYield": 132,
+  "experienceGroup": "medium_fast",
+  "evYield": {
+    "attack": 1,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "maleRatio": 0.5,
+  "height": 8,
+  "weight": 1610,
+  "hitbox": {
+    "fixed": false,
+    "height": 0.95,
+    "width": 0.79
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:mengliezhuangji",
+    "1:niehechuandi",
+    "1:xuanzhuantuji",
+    "1:fangyu",
+    "1:howl",
+    "1:tackle",
+    "6:tailslap",
+    "8:protect",
+    "10:roost",
+    "12:furyattack",
+    "21:nobleroar",
+    "25:roar",
+    "28:facade",
+    "34:focusenergy",
+    "35:honeclaws",
+    "38:bodyslam",
+    "39:agility",
+    "44:doubleedge",
+    "50:lastresort",
+    "tm:acrobatics",
+    "tm:aerialace",
+    "tm:agility",
+    "tm:bodyslam",
+    "tm:bravebird",
+    "tm:brickbreak",
+    "tm:charm",
+    "tm:doubleedge",
+    "tm:endure",
+    "tm:facade",
+    "tm:featherdance",
+    "tm:lowkick",
+    "tm:protect",
+    "tm:rest",
+    "tm:sleeptalk",
+    "tm:substitute",
+    "tm:swagger",
+    "tm:swordsdance",
+    "tm:takedown",
+    "tm:trailblaze",
+    "tm:workup",
+    "tutor:counter",
+    "tutor:dualwingbeat",
+    "tutor:encore",
+    "tutor:helpinghand",
+    "tutor:hypervoice",
+    "tutor:knockoff",
+    "tutor:mimic",
+    "tutor:roost",
+    "tutor:sing",
+    "tutor:superpower",
+    "tutor:tailwind",
+    "tutor:uproar"
+  ],
+  "pokedex": [
+    "cobblemon.species.yajiji.desc"
+  ],
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "59-79",
+          "SKILL": "40-60",
+          "SPEED": "78-98",
+          "STAMINA": "90-100",
+          "JUMP": "32-52"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  },
+  "features": [
+    "dengyidengya",
+    "jijiya",
+    "jingshi",
+    "qilaiya",
+    "ranleya"
+  ],
+  "forms": [
+    {
+      "aspects": [
+        "dengyidengya"
+      ],
+      "name": "Dengyidengya",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 137,
+        "attack": 35,
+        "defence": 46,
+        "special_attack": 94,
+        "special_defence": 57,
+        "speed": 100
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 0.96,
+        "width": 0.8
+      },
+      "moves": [
+        "1:mofazengxiao",
+        "1:yinbordan",
+        "1:howl",
+        "1:tackle",
+        "6:tailslap",
+        "8:protect",
+        "10:roost",
+        "12:furyattack",
+        "21:nobleroar",
+        "25:roar",
+        "28:facade",
+        "34:focusenergy",
+        "35:honeclaws",
+        "38:bodyslam",
+        "39:agility",
+        "44:doubleedge",
+        "50:lastresort",
+        "tm:acrobatics",
+        "tm:aerialace",
+        "tm:agility",
+        "tm:bodyslam",
+        "tm:bravebird",
+        "tm:brickbreak",
+        "tm:charm",
+        "tm:doubleedge",
+        "tm:endure",
+        "tm:facade",
+        "tm:featherdance",
+        "tm:lowkick",
+        "tm:protect",
+        "tm:rest",
+        "tm:sleeptalk",
+        "tm:substitute",
+        "tm:swagger",
+        "tm:swordsdance",
+        "tm:takedown",
+        "tm:trailblaze",
+        "tm:workup",
+        "tutor:counter",
+        "tutor:dualwingbeat",
+        "tutor:encore",
+        "tutor:helpinghand",
+        "tutor:hypervoice",
+        "tutor:knockoff",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:superpower",
+        "tutor:tailwind",
+        "tutor:uproar"
+      ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "56-76",
+              "SKILL": "40-60",
+              "SPEED": "73-93",
+              "STAMINA": "90-100",
+              "JUMP": "30-50"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "weight": 1750,
+      "pokedex": [
+        "cobblemon.species.yajiji-dengyidengya.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "jijiya"
+      ],
+      "name": "Jijiya",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 130,
+        "attack": 95,
+        "defence": 55,
+        "special_attack": 35,
+        "special_defence": 45,
+        "speed": 110
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 0.96,
+        "width": 0.8
+      },
+      "moves": [
+        "1:mengliezhuangji",
+        "1:lianglianzengxiao",
+        "1:howl",
+        "1:tackle",
+        "6:tailslap",
+        "8:protect",
+        "10:roost",
+        "12:furyattack",
+        "21:nobleroar",
+        "25:roar",
+        "28:facade",
+        "34:focusenergy",
+        "35:honeclaws",
+        "38:bodyslam",
+        "39:agility",
+        "44:doubleedge",
+        "50:lastresort",
+        "tm:acrobatics",
+        "tm:aerialace",
+        "tm:agility",
+        "tm:bodyslam",
+        "tm:bravebird",
+        "tm:brickbreak",
+        "tm:charm",
+        "tm:doubleedge",
+        "tm:endure",
+        "tm:facade",
+        "tm:featherdance",
+        "tm:lowkick",
+        "tm:protect",
+        "tm:rest",
+        "tm:sleeptalk",
+        "tm:substitute",
+        "tm:swagger",
+        "tm:swordsdance",
+        "tm:takedown",
+        "tm:trailblaze",
+        "tm:workup",
+        "tutor:counter",
+        "tutor:dualwingbeat",
+        "tutor:encore",
+        "tutor:helpinghand",
+        "tutor:hypervoice",
+        "tutor:knockoff",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:superpower",
+        "tutor:tailwind",
+        "tutor:uproar"
+      ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "61-81",
+              "SKILL": "40-60",
+              "SPEED": "82-100",
+              "STAMINA": "85-100",
+              "JUMP": "30-50"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "weight": 690,
+      "pokedex": [
+        "cobblemon.species.yajiji-jijiya.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "jingshi"
+      ],
+      "name": "Jingshi",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 136,
+        "attack": 35,
+        "defence": 45,
+        "special_attack": 95,
+        "special_defence": 55,
+        "speed": 105
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 0.96,
+        "width": 0.8
+      },
+      "moves": [
+        "1:mofazengxiao",
+        "1:yinbordan",
+        "1:howl",
+        "1:tackle",
+        "6:tailslap",
+        "8:protect",
+        "10:roost",
+        "12:furyattack",
+        "21:nobleroar",
+        "25:roar",
+        "28:facade",
+        "34:focusenergy",
+        "35:honeclaws",
+        "38:bodyslam",
+        "39:agility",
+        "44:doubleedge",
+        "50:lastresort",
+        "tm:acrobatics",
+        "tm:aerialace",
+        "tm:agility",
+        "tm:bodyslam",
+        "tm:bravebird",
+        "tm:brickbreak",
+        "tm:charm",
+        "tm:doubleedge",
+        "tm:endure",
+        "tm:facade",
+        "tm:featherdance",
+        "tm:lowkick",
+        "tm:protect",
+        "tm:rest",
+        "tm:sleeptalk",
+        "tm:substitute",
+        "tm:swagger",
+        "tm:swordsdance",
+        "tm:takedown",
+        "tm:trailblaze",
+        "tm:workup",
+        "tutor:counter",
+        "tutor:dualwingbeat",
+        "tutor:encore",
+        "tutor:helpinghand",
+        "tutor:hypervoice",
+        "tutor:knockoff",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:superpower",
+        "tutor:tailwind",
+        "tutor:uproar"
+      ],
+      "weight": 690,
+      "pokedex": [
+        "cobblemon.species.yajiji-jingshi.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "qilaiya"
+      ],
+      "name": "Qilaiya",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 107,
+        "attack": 53,
+        "defence": 80,
+        "special_attack": 125,
+        "special_defence": 113,
+        "speed": 100
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 0.96,
+        "width": 0.8
+      },
+      "moves": [
+        "1:mofazengxiao",
+        "1:yinbordan",
+        "1:howl",
+        "1:tackle",
+        "6:tailslap",
+        "8:protect",
+        "10:roost",
+        "12:furyattack",
+        "21:nobleroar",
+        "25:roar",
+        "28:facade",
+        "34:focusenergy",
+        "35:honeclaws",
+        "38:bodyslam",
+        "39:agility",
+        "44:doubleedge",
+        "50:lastresort",
+        "tm:acrobatics",
+        "tm:aerialace",
+        "tm:agility",
+        "tm:bodyslam",
+        "tm:bravebird",
+        "tm:brickbreak",
+        "tm:charm",
+        "tm:doubleedge",
+        "tm:endure",
+        "tm:facade",
+        "tm:featherdance",
+        "tm:lowkick",
+        "tm:protect",
+        "tm:rest",
+        "tm:sleeptalk",
+        "tm:substitute",
+        "tm:swagger",
+        "tm:swordsdance",
+        "tm:takedown",
+        "tm:trailblaze",
+        "tm:workup",
+        "tutor:counter",
+        "tutor:dualwingbeat",
+        "tutor:encore",
+        "tutor:helpinghand",
+        "tutor:hypervoice",
+        "tutor:knockoff",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:superpower",
+        "tutor:tailwind",
+        "tutor:uproar"
+      ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "56-76",
+              "SKILL": "40-60",
+              "SPEED": "73-93",
+              "STAMINA": "68-88",
+              "JUMP": "30-50"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "weight": 1750,
+      "pokedex": [
+        "cobblemon.species.yajiji-qilaiya.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "ranleya"
+      ],
+      "name": "Ranleya",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 108,
+        "attack": 89,
+        "defence": 74,
+        "special_attack": 41,
+        "special_defence": 48,
+        "speed": 115
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 0.96,
+        "width": 0.8
+      },
+      "moves": [
+        "1:mengliezhuangji",
+        "1:lianglianzengxiao",
+        "1:howl",
+        "1:tackle",
+        "6:tailslap",
+        "8:protect",
+        "10:roost",
+        "12:furyattack",
+        "21:nobleroar",
+        "25:roar",
+        "28:facade",
+        "34:focusenergy",
+        "35:honeclaws",
+        "38:bodyslam",
+        "39:agility",
+        "44:doubleedge",
+        "50:lastresort",
+        "tm:acrobatics",
+        "tm:aerialace",
+        "tm:agility",
+        "tm:bodyslam",
+        "tm:bravebird",
+        "tm:brickbreak",
+        "tm:charm",
+        "tm:doubleedge",
+        "tm:endure",
+        "tm:facade",
+        "tm:featherdance",
+        "tm:lowkick",
+        "tm:protect",
+        "tm:rest",
+        "tm:sleeptalk",
+        "tm:substitute",
+        "tm:swagger",
+        "tm:swordsdance",
+        "tm:takedown",
+        "tm:trailblaze",
+        "tm:workup",
+        "tutor:counter",
+        "tutor:dualwingbeat",
+        "tutor:encore",
+        "tutor:helpinghand",
+        "tutor:hypervoice",
+        "tutor:knockoff",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:superpower",
+        "tutor:tailwind",
+        "tutor:uproar"
+      ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "63-83",
+              "SKILL": "40-60",
+              "SPEED": "86-100",
+              "STAMINA": "69-89",
+              "JUMP": "30-50"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "weight": 1625,
+      "pokedex": [
+        "cobblemon.species.yajiji-ranleya.desc"
+      ]
+    }
+  ]
+}

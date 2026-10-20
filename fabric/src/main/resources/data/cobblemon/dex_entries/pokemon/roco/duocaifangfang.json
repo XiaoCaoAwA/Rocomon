@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:duocaifangfang",
+ "speciesId": "cobblemon:duocaifangfang",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

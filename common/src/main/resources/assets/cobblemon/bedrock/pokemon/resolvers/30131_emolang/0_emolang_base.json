@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:emolang",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:emolang.geo",
+   "poser": "cobblemon:emolang",
+   "texture": "cobblemon:textures/pokemon/30131_emolang/emolang.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30131_emolang/emolang_shiny.png"
+  }
+ ]
+}

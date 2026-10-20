@@ -1,0 +1,24 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "rare",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_swamp"
+    ]
+   },
+   "id": "huadie-1",
+   "level": "26-50",
+   "pokemon": "huadie",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 1.0
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.globalbattle.inject.settings",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "InitialSystemGateMixin",
+    "BattleSelectionMixin",
+    "BattleClauseJsonMixin",
+    "SettingsBagActionMixin",
+    "PendingEncounterMixin"
+  ],
+  "client": [
+    "PvpClauseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

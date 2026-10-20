@@ -1,0 +1,13 @@
+{
+ "order": 0,
+ "species": "cobblemon:huadie",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:huadiepingchang.geo",
+   "poser": "cobblemon:huadiepingchang",
+   "texture": "cobblemon:textures/pokemon/30034_huadie/huadie_normal.png"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "cobblemon:xuerongniao",
+ "speciesId": "cobblemon:xuerongniao",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Dong",
+   "unlockForms": [
+    "Dong"
+   ]
+  },
+  {
+   "displayForm": "Qiu",
+   "unlockForms": [
+    "Qiu"
+   ]
+  },
+  {
+   "displayForm": "Xia",
+   "unlockForms": [
+    "Xia"
+   ]
+  }
+ ],
+ "variations": []
+}

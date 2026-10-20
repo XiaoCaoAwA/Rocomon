@@ -1,0 +1,33 @@
+{
+ "id": "cobblemon:dongyuque",
+ "speciesId": "cobblemon:dongyuque",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Chun",
+   "unlockForms": [
+    "Chun"
+   ]
+  },
+  {
+   "displayForm": "Qiu",
+   "unlockForms": [
+    "Qiu"
+   ]
+  },
+  {
+   "displayForm": "Xia",
+   "unlockForms": [
+    "Xia"
+   ]
+  }
+ ],
+ "variations": []
+}

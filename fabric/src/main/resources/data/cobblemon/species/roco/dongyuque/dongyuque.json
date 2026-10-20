@@ -1,0 +1,268 @@
+{
+  "name": "Dongyuque",
+  "nationalPokedexNumber": 30019,
+  "primaryType": "rocofly",
+  "baseStats": {
+    "hp": 72,
+    "attack": 103,
+    "defence": 86,
+    "special_attack": 44,
+    "special_defence": 59,
+    "speed": 92
+  },
+  "abilities": [
+    "shunfeng"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 128,
+  "baseFriendship": 50,
+  "baseScale": 1.0,
+  "catchRate": 120,
+  "eggCycles": 15,
+  "eggGroups": [
+    "flying"
+  ],
+  "evYield": {
+    "attack": 0,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 2
+  },
+  "experienceGroup": "medium_slow",
+  "height": 7,
+  "weight": 1081,
+  "hitbox": {
+    "fixed": false,
+    "height": 0.84,
+    "width": 0.7
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:lianglianzengxiao",
+    "1:zhuoji"
+  ],
+  "pokedex": [
+    "cobblemon.species.dongyuque.desc"
+  ],
+  "maleRatio": 0.5,
+  "preEvolution": "cobblemon:xuerongniao dong",
+  "evolutions": [
+    {
+      "id": "dongyuquedong_lanniaodong",
+      "variant": "level_up",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 30
+        }
+      ],
+      "result": "cobblemon:lanniao",
+      "learnableMoves": [],
+      "consumeHeldItem": false
+    }
+  ],
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "53-73",
+          "SKILL": "40-60",
+          "SPEED": "67-87",
+          "STAMINA": "43-63",
+          "JUMP": "27-47"
+        }
+      },
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "53-73",
+          "SKILL": "40-60",
+          "SPEED": "67-87",
+          "STAMINA": "43-63",
+          "JUMP": "27-47"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  },
+  "features": [
+    "chun",
+    "qiu",
+    "xia"
+  ],
+  "forms": [
+    {
+      "aspects": [
+        "chun"
+      ],
+      "name": "Chun",
+      "baseStats": {
+        "hp": 75,
+        "attack": 103,
+        "defence": 78,
+        "special_attack": 35,
+        "special_defence": 65,
+        "speed": 92
+      },
+      "evolutions": [
+        {
+          "id": "dongyuquechun_lanniaochun",
+          "variant": "level_up",
+          "requirements": [
+            {
+              "variant": "level",
+              "minLevel": 30
+            }
+          ],
+          "result": "cobblemon:lanniao chun",
+          "learnableMoves": [],
+          "consumeHeldItem": false
+        }
+      ],
+      "preEvolution": "cobblemon:xuerongniao",
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "53-73",
+              "SKILL": "40-60",
+              "SPEED": "67-87",
+              "STAMINA": "45-65",
+              "JUMP": "25-45"
+            }
+          },
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "53-73",
+              "SKILL": "40-60",
+              "SPEED": "67-87",
+              "STAMINA": "45-65",
+              "JUMP": "25-45"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.dongyuque-chun.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "qiu"
+      ],
+      "name": "Qiu",
+      "baseStats": {
+        "hp": 72,
+        "attack": 102,
+        "defence": 78,
+        "special_attack": 34,
+        "special_defence": 68,
+        "speed": 92
+      },
+      "evolutions": [
+        {
+          "id": "dongyuqueqiu_lanniaoqiu",
+          "variant": "level_up",
+          "requirements": [
+            {
+              "variant": "level",
+              "minLevel": 30
+            }
+          ],
+          "result": "cobblemon:lanniao qiu",
+          "learnableMoves": [],
+          "consumeHeldItem": false
+        }
+      ],
+      "preEvolution": "cobblemon:xuerongniao qiu",
+      "pokedex": [
+        "cobblemon.species.dongyuque-qiu.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "xia"
+      ],
+      "name": "Xia",
+      "baseStats": {
+        "hp": 79,
+        "attack": 107,
+        "defence": 77,
+        "special_attack": 43,
+        "special_defence": 55,
+        "speed": 92
+      },
+      "evolutions": [
+        {
+          "id": "dongyuquexia_lanniaoxia",
+          "variant": "level_up",
+          "requirements": [
+            {
+              "variant": "level",
+              "minLevel": 30
+            }
+          ],
+          "result": "cobblemon:lanniao xia",
+          "learnableMoves": [],
+          "consumeHeldItem": false
+        }
+      ],
+      "preEvolution": "cobblemon:xuerongniao xia",
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "53-73",
+              "SKILL": "40-60",
+              "SPEED": "67-87",
+              "STAMINA": "48-68",
+              "JUMP": "25-45"
+            }
+          },
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "53-73",
+              "SKILL": "40-60",
+              "SPEED": "67-87",
+              "STAMINA": "48-68",
+              "JUMP": "25-45"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.dongyuque-xia.desc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "uncommon",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_floral",
+     "#cobblemon:is_plains",
+     "#cobblemon:is_savanna"
+    ]
+   },
+   "id": "papa-1",
+   "level": "9-21",
+   "pokemon": "papa",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 30.0
+  }
+ ]
+}

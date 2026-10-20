@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:maodouwawa",
+ "speciesId": "cobblemon:maodouwawa",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

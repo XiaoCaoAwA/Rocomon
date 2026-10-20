@@ -1,0 +1,26 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_badlands",
+     "#cobblemon:is_jungle",
+     "#cobblemon:is_tropical_island"
+    ]
+   },
+   "id": "xueyuanguagua-1",
+   "level": "25-50",
+   "pokemon": "xueyuanguagua",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 20.0
+  }
+ ]
+}

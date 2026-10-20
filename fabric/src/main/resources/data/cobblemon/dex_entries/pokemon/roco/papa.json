@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:papa",
+ "speciesId": "cobblemon:papa",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

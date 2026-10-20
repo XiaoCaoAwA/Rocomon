@@ -1,0 +1,491 @@
+{
+  "name": "Huadie",
+  "nationalPokedexNumber": 30034,
+  "primaryType": "rocobug",
+  "baseStats": {
+    "hp": 53,
+    "attack": 46,
+    "defence": 66,
+    "special_attack": 46,
+    "special_defence": 66,
+    "speed": 100
+  },
+  "abilities": [
+    "huadie"
+  ],
+  "aspects": [],
+  "eggGroups": [
+    "bug"
+  ],
+  "eggCycles": 15,
+  "catchRate": 45,
+  "baseFriendship": 50,
+  "baseExperienceYield": 148,
+  "experienceGroup": "medium_fast",
+  "evYield": {
+    "attack": 1,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 1,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "maleRatio": 0.5,
+  "height": 9,
+  "weight": 1670,
+  "hitbox": {
+    "fixed": false,
+    "height": 1.1,
+    "width": 0.92
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:zhezhen",
+    "1:shixin",
+    "1:chongci",
+    "1:meihuo",
+    "1:furycutter",
+    "1:lifedew",
+    "1:protect",
+    "2:bugbite",
+    "7:poisonpowder",
+    "11:strugglebug",
+    "17:growth",
+    "20:irondefense",
+    "21:batonpass",
+    "27:drainingkiss",
+    "34:leechlife",
+    "35:aircutter",
+    "35:playrough",
+    "37:recover",
+    "40:bugbuzz",
+    "45:quiverdance",
+    "49:doubleedge",
+    "50:hypervoice",
+    "56:moonblast",
+    "tm:acrobatics",
+    "tm:agility",
+    "tm:airslash",
+    "tm:charm",
+    "tm:dazzlinggleam",
+    "tm:drainingkiss",
+    "tm:endure",
+    "tm:energyball",
+    "tm:facade",
+    "tm:infestation",
+    "tm:irondefense",
+    "tm:lightscreen",
+    "tm:pounce",
+    "tm:protect",
+    "tm:psychic",
+    "tm:psychup",
+    "tm:raindance",
+    "tm:reflect",
+    "tm:rest",
+    "tm:safeguard",
+    "tm:sleeptalk",
+    "tm:strugglebug",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:toxic",
+    "tm:uturn",
+    "tutor:bugbite",
+    "tutor:defog",
+    "tutor:helpinghand",
+    "tutor:leechlife",
+    "tutor:mimic",
+    "tutor:roost",
+    "tutor:sing",
+    "tutor:skillswap",
+    "tutor:snore",
+    "tutor:spite",
+    "tutor:tailwind"
+  ],
+  "pokedex": [
+    "cobblemon.species.huadie.desc"
+  ],
+  "secondaryType": "rococute",
+  "preEvolution": "cobblemon:papa",
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "56-76",
+          "SKILL": "40-60",
+          "SPEED": "73-93",
+          "STAMINA": "29-49",
+          "JUMP": "37-57"
+        }
+      },
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "56-76",
+          "SKILL": "40-60",
+          "SPEED": "73-93",
+          "STAMINA": "29-49",
+          "JUMP": "37-57"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  },
+  "features": [],
+  "forms": [
+    {
+      "aspects": [
+        "huadiemiaomiao"
+      ],
+      "name": "Huadiemiaomiao",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 49,
+        "attack": 47,
+        "defence": 67,
+        "special_attack": 41,
+        "special_defence": 67,
+        "speed": 95
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 1.08,
+        "width": 0.9
+      },
+      "moves": [
+        "1:fangyu",
+        "1:chongjian",
+        "1:zhezhen",
+        "1:furycutter",
+        "1:lifedew",
+        "1:protect",
+        "2:bugbite",
+        "7:poisonpowder",
+        "11:strugglebug",
+        "17:growth",
+        "20:irondefense",
+        "21:batonpass",
+        "27:drainingkiss",
+        "34:leechlife",
+        "35:aircutter",
+        "35:playrough",
+        "37:recover",
+        "40:bugbuzz",
+        "45:quiverdance",
+        "49:doubleedge",
+        "50:hypervoice",
+        "56:moonblast",
+        "tm:acrobatics",
+        "tm:agility",
+        "tm:airslash",
+        "tm:charm",
+        "tm:dazzlinggleam",
+        "tm:drainingkiss",
+        "tm:endure",
+        "tm:energyball",
+        "tm:facade",
+        "tm:infestation",
+        "tm:irondefense",
+        "tm:lightscreen",
+        "tm:pounce",
+        "tm:protect",
+        "tm:psychic",
+        "tm:psychup",
+        "tm:raindance",
+        "tm:reflect",
+        "tm:rest",
+        "tm:safeguard",
+        "tm:sleeptalk",
+        "tm:strugglebug",
+        "tm:substitute",
+        "tm:sunnyday",
+        "tm:toxic",
+        "tm:uturn",
+        "tutor:bugbite",
+        "tutor:defog",
+        "tutor:helpinghand",
+        "tutor:leechlife",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:skillswap",
+        "tutor:snore",
+        "tutor:spite",
+        "tutor:tailwind"
+      ],
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "54-74",
+              "SKILL": "40-60",
+              "SPEED": "69-89",
+              "STAMINA": "26-46",
+              "JUMP": "35-55"
+            }
+          },
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "54-74",
+              "SKILL": "40-60",
+              "SPEED": "69-89",
+              "STAMINA": "26-46",
+              "JUMP": "35-55"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.huadie-huadiemiaomiao.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "qilihua"
+      ],
+      "name": "Qilihua",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 55,
+        "attack": 46,
+        "defence": 62,
+        "special_attack": 44,
+        "special_defence": 65,
+        "speed": 90
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 1.08,
+        "width": 0.9
+      },
+      "moves": [
+        "1:fangyu",
+        "1:chongjian",
+        "1:zhezhen",
+        "1:furycutter",
+        "1:lifedew",
+        "1:protect",
+        "2:bugbite",
+        "7:poisonpowder",
+        "11:strugglebug",
+        "17:growth",
+        "20:irondefense",
+        "21:batonpass",
+        "27:drainingkiss",
+        "34:leechlife",
+        "35:aircutter",
+        "35:playrough",
+        "37:recover",
+        "40:bugbuzz",
+        "45:quiverdance",
+        "49:doubleedge",
+        "50:hypervoice",
+        "56:moonblast",
+        "tm:acrobatics",
+        "tm:agility",
+        "tm:airslash",
+        "tm:charm",
+        "tm:dazzlinggleam",
+        "tm:drainingkiss",
+        "tm:endure",
+        "tm:energyball",
+        "tm:facade",
+        "tm:infestation",
+        "tm:irondefense",
+        "tm:lightscreen",
+        "tm:pounce",
+        "tm:protect",
+        "tm:psychic",
+        "tm:psychup",
+        "tm:raindance",
+        "tm:reflect",
+        "tm:rest",
+        "tm:safeguard",
+        "tm:sleeptalk",
+        "tm:strugglebug",
+        "tm:substitute",
+        "tm:sunnyday",
+        "tm:toxic",
+        "tm:uturn",
+        "tutor:bugbite",
+        "tutor:defog",
+        "tutor:helpinghand",
+        "tutor:leechlife",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:skillswap",
+        "tutor:snore",
+        "tutor:spite",
+        "tutor:tailwind"
+      ],
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "52-72",
+              "SKILL": "40-60",
+              "SPEED": "65-85",
+              "STAMINA": "30-50",
+              "JUMP": "35-55"
+            }
+          },
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "52-72",
+              "SKILL": "40-60",
+              "SPEED": "65-85",
+              "STAMINA": "30-50",
+              "JUMP": "35-55"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.huadie-qilihua.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "youmingyan"
+      ],
+      "name": "Youmingyan",
+      "baseScale": 1.0,
+      "baseStats": {
+        "hp": 43,
+        "attack": 42,
+        "defence": 67,
+        "special_attack": 42,
+        "special_defence": 70,
+        "speed": 105
+      },
+      "hitbox": {
+        "fixed": false,
+        "height": 1.08,
+        "width": 0.9
+      },
+      "moves": [
+        "1:fangyu",
+        "1:chongjian",
+        "1:zhezhen",
+        "1:furycutter",
+        "1:lifedew",
+        "1:protect",
+        "2:bugbite",
+        "7:poisonpowder",
+        "11:strugglebug",
+        "17:growth",
+        "20:irondefense",
+        "21:batonpass",
+        "27:drainingkiss",
+        "34:leechlife",
+        "35:aircutter",
+        "35:playrough",
+        "37:recover",
+        "40:bugbuzz",
+        "45:quiverdance",
+        "49:doubleedge",
+        "50:hypervoice",
+        "56:moonblast",
+        "tm:acrobatics",
+        "tm:agility",
+        "tm:airslash",
+        "tm:charm",
+        "tm:dazzlinggleam",
+        "tm:drainingkiss",
+        "tm:endure",
+        "tm:energyball",
+        "tm:facade",
+        "tm:infestation",
+        "tm:irondefense",
+        "tm:lightscreen",
+        "tm:pounce",
+        "tm:protect",
+        "tm:psychic",
+        "tm:psychup",
+        "tm:raindance",
+        "tm:reflect",
+        "tm:rest",
+        "tm:safeguard",
+        "tm:sleeptalk",
+        "tm:strugglebug",
+        "tm:substitute",
+        "tm:sunnyday",
+        "tm:toxic",
+        "tm:uturn",
+        "tutor:bugbite",
+        "tutor:defog",
+        "tutor:helpinghand",
+        "tutor:leechlife",
+        "tutor:mimic",
+        "tutor:roost",
+        "tutor:sing",
+        "tutor:skillswap",
+        "tutor:snore",
+        "tutor:spite",
+        "tutor:tailwind"
+      ],
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "59-79",
+              "SKILL": "40-60",
+              "SPEED": "78-98",
+              "STAMINA": "21-41",
+              "JUMP": "35-55"
+            }
+          },
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "59-79",
+              "SKILL": "40-60",
+              "SPEED": "78-98",
+              "STAMINA": "21-41",
+              "JUMP": "35-55"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.huadie-youmingyan.desc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:jixiefangfang",
+ "speciesId": "cobblemon:jixiefangfang",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

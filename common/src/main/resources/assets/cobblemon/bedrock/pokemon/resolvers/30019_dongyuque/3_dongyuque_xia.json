@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:dongyuque",
+ "variations": [
+  {
+   "aspects": [
+    "xia"
+   ],
+   "layers": [],
+   "model": "cobblemon:dongyuquexia.geo",
+   "poser": "cobblemon:dongyuquexia",
+   "texture": "cobblemon:textures/pokemon/30019_dongyuque/dongyuque_summer.png"
+  }
+ ]
+}

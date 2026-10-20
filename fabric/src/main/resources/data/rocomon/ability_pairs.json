@@ -1,0 +1,197 @@
+{
+ "map": {
+  "daermaodou": {
+   "roco": [
+    "zhuomicang"
+   ],
+   "native": [
+    "oblivious",
+    "snowcloak",
+    "h:thickfat"
+   ]
+  },
+  "dimo": {
+   "roco": [
+    "bestpartner"
+   ],
+   "native": [
+    "flowerveil",
+    "triage",
+    "h:naturalcure"
+   ]
+  },
+  "dingdingemo": {
+   "roco": [
+    "keqiu"
+   ],
+   "native": [
+    "intimidate",
+    "quickfeet",
+    "h:moxie"
+   ]
+  },
+  "dongyuque": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "keeneye",
+    "unnerve",
+    "h:bigpecks"
+   ]
+  },
+  "duocaifangfang": {
+   "roco": [
+    "mangning"
+   ],
+   "native": [
+    "battlearmor",
+    "toughclaws",
+    "h:steelyspirit"
+   ]
+  },
+  "emoding": {
+   "roco": [
+    "keqiu"
+   ],
+   "native": [
+    "intimidate",
+    "runaway",
+    "h:stakeout"
+   ]
+  },
+  "emolang": {
+   "roco": [
+    "beimin"
+   ],
+   "native": [
+    "pressure",
+    "superluck",
+    "h:justified"
+   ]
+  },
+  "huadie": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "h:tintedlens"
+   ]
+  },
+  "jixiefangfang": {
+   "roco": [
+    "mangning"
+   ],
+   "native": [
+    "hypercutter",
+    "intimidate",
+    "h:sheerforce"
+   ]
+  },
+  "juhuali": {
+   "roco": [
+    "wuyouwulv"
+   ],
+   "native": [
+    "flowerveil",
+    "triage",
+    "h:naturalcure"
+   ]
+  },
+  "lanniao": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "lifangren": {
+   "roco": [
+    "mangning"
+   ],
+   "native": [
+    "keeneye",
+    "sturdy",
+    "h:weakarmor",
+    "stamina",
+    "h:stalwart"
+   ]
+  },
+  "maodouwawa": {
+   "roco": [
+    "zhuomicang"
+   ],
+   "native": [
+    "oblivious",
+    "snowcloak",
+    "h:thickfat"
+   ]
+  },
+  "maomao": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "compoundeyes",
+    "h:telepathy"
+   ]
+  },
+  "papa": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "compoundeyes",
+    "h:telepathy"
+   ]
+  },
+  "xuerongniao": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "xueyingwawa": {
+   "roco": [
+    "zhuomicang"
+   ],
+   "native": [
+    "vitalspirit",
+    "hustle",
+    "h:insomnia",
+    "snowcloak",
+    "h:icebody"
+   ]
+  },
+  "xueyuanguagua": {
+   "roco": [
+    "liuxuesheng"
+   ],
+   "native": [
+    "limber",
+    "unburden",
+    "h:moldbreaker"
+   ]
+  },
+  "yajiji": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  }
+ }
+}

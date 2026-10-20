@@ -1,0 +1,8 @@
+{
+ "default": false,
+ "isAspect": true,
+ "keys": [
+  "jingshi"
+ ],
+ "type": "flag"
+}

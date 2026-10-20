@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:emoding",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:emoding.geo",
+   "poser": "cobblemon:emoding",
+   "texture": "cobblemon:textures/pokemon/30030_emoding/emoding.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30030_emoding/emoding_shiny.png"
+  }
+ ]
+}

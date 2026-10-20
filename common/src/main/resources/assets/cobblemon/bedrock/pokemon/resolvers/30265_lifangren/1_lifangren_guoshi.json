@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:lifangren",
+ "variations": [
+  {
+   "aspects": [
+    "guoshi"
+   ],
+   "layers": [],
+   "model": "cobblemon:guoshilifangren.geo",
+   "poser": "cobblemon:guoshilifangren",
+   "texture": "cobblemon:textures/pokemon/30466_guoshilifangren/guoshilifangren.png"
+  }
+ ]
+}

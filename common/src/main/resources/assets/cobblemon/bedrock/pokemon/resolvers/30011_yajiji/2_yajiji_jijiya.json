@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:yajiji",
+ "variations": [
+  {
+   "aspects": [
+    "jijiya"
+   ],
+   "layers": [],
+   "model": "cobblemon:yajijijijiya.geo",
+   "poser": "cobblemon:yajijijijiya",
+   "texture": "cobblemon:textures/pokemon/30011_yajiji/yajiji_anxious.png"
+  }
+ ]
+}

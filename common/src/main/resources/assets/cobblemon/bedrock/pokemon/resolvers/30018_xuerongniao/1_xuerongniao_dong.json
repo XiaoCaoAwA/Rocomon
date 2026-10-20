@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:xuerongniao",
+ "variations": [
+  {
+   "aspects": [
+    "dong"
+   ],
+   "layers": [],
+   "model": "cobblemon:xuerongniaodong.geo",
+   "poser": "cobblemon:xuerongniaodong",
+   "texture": "cobblemon:textures/pokemon/30018_xuerongniao/xuerongniao_winter.png"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+  "name": "Maodouwawa",
+  "nationalPokedexNumber": 30143,
+  "primaryType": "rocoice",
+  "baseStats": {
+    "hp": 104,
+    "attack": 83,
+    "defence": 52,
+    "special_attack": 78,
+    "special_defence": 104,
+    "speed": 72
+  },
+  "abilities": [
+    "zhuomicang"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 158,
+  "baseFriendship": 50,
+  "baseScale": 1.0,
+  "catchRate": 75,
+  "eggCycles": 20,
+  "eggGroups": [
+    "field"
+  ],
+  "evYield": {
+    "attack": 1,
+    "defence": 0,
+    "hp": 1,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "experienceGroup": "slow",
+  "height": 5,
+  "weight": 2292,
+  "hitbox": {
+    "fixed": false,
+    "height": 0.6,
+    "width": 0.5
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:fangyu",
+    "1:fengchuixue",
+    "1:shuangjiang",
+    "1:mist",
+    "1:powdersnow",
+    "1:protect",
+    "8:headbutt",
+    "9:lifedew",
+    "11:playrough",
+    "14:iceshard",
+    "17:haze",
+    "22:reflect",
+    "26:icepunch",
+    "29:workup",
+    "32:lightscreen",
+    "35:drainingkiss",
+    "36:snowscape",
+    "37:iciclecrash",
+    "40:freezedry",
+    "45:dazzlinggleam",
+    "48:icebeam",
+    "tm:auroraveil",
+    "tm:avalanche",
+    "tm:blizzard",
+    "tm:calmmind",
+    "tm:charm",
+    "tm:dazzlinggleam",
+    "tm:drainingkiss",
+    "tm:endure",
+    "tm:facade",
+    "tm:icebeam",
+    "tm:icepunch",
+    "tm:iciclespear",
+    "tm:icywind",
+    "tm:lightscreen",
+    "tm:protect",
+    "tm:psychic",
+    "tm:psychicnoise",
+    "tm:psyshock",
+    "tm:reflect",
+    "tm:rest",
+    "tm:safeguard",
+    "tm:shadowball",
+    "tm:sleeptalk",
+    "tm:snowscape",
+    "tm:substitute",
+    "tm:zenheadbutt",
+    "tutor:batonpass",
+    "tutor:encore",
+    "tutor:healbell",
+    "tutor:helpinghand",
+    "tutor:icepunch",
+    "tutor:icywind",
+    "tutor:mimic",
+    "tutor:psychup",
+    "tutor:sing",
+    "tutor:trick"
+  ],
+  "pokedex": [
+    "cobblemon.species.maodouwawa.desc"
+  ],
+  "maleRatio": 0.5,
+  "secondaryType": "rococute",
+  "preEvolution": "cobblemon:daermaodou",
+  "evolutions": [
+    {
+      "id": "maodouwawa_xueyingwawa",
+      "variant": "level_up",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 48
+        }
+      ],
+      "result": "cobblemon:xueyingwawa",
+      "learnableMoves": [],
+      "consumeHeldItem": false
+    }
+  ],
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "45-65",
+          "SKILL": "40-60",
+          "SPEED": "50-70",
+          "STAMINA": "66-86",
+          "JUMP": "16-36"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  }
+}

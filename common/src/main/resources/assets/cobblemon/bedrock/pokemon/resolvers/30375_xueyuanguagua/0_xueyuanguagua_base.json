@@ -1,0 +1,13 @@
+{
+ "order": 0,
+ "species": "cobblemon:xueyuanguagua",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:xueyuanguagua.geo",
+   "poser": "cobblemon:xueyuanguagua",
+   "texture": "cobblemon:textures/pokemon/30375_xueyuanguagua/xueyuanguagua.png"
+  }
+ ]
+}

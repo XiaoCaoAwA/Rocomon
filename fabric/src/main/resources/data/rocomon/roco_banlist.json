@@ -1,0 +1,154 @@
+{
+  "generatedFrom": "cobblemon 1.8.1+1.21.1 showdown.zip（packbuild/gen_roco_banlist.py）",
+  "note": "暴击类不在这里：U2 已在引擎层把 ModifyCritRatio 与 CriticalHit 双双归零，高暴击招/防暴击特性/暴击道具当场空转，不需要禁带。",
+  "moves": [
+    {
+      "id": "coil",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "defog",
+      "reason": "boost:evasion"
+    },
+    {
+      "id": "doubleteam",
+      "reason": "boost:evasion"
+    },
+    {
+      "id": "flash",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "glaiverush",
+      "reason": "onAccuracy"
+    },
+    {
+      "id": "gravity",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "honeclaws",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "kinesis",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "leaftornado",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "lockon",
+      "reason": "onSourceAccuracy"
+    },
+    {
+      "id": "minimize",
+      "reason": "boost:evasion+onAccuracy"
+    },
+    {
+      "id": "mirrorshot",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "mudbomb",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "muddywater",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "mudslap",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "nightdaze",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "octazooka",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "sandattack",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "smokescreen",
+      "reason": "boost:accuracy"
+    },
+    {
+      "id": "sweetscent",
+      "reason": "boost:evasion"
+    },
+    {
+      "id": "telekinesis",
+      "reason": "onAccuracy"
+    },
+    {
+      "id": "zippyzap",
+      "reason": "boost:evasion"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "compoundeyes",
+      "reason": "onSourceModifyAccuracy"
+    },
+    {
+      "id": "hustle",
+      "reason": "onSourceModifyAccuracy"
+    },
+    {
+      "id": "noguard",
+      "reason": "onAnyAccuracy"
+    },
+    {
+      "id": "sandveil",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "snowcloak",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "supersweetsyrup",
+      "reason": "boost:evasion"
+    },
+    {
+      "id": "tangledfeet",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "victorystar",
+      "reason": "onAnyModifyAccuracy"
+    },
+    {
+      "id": "wonderskin",
+      "reason": "onModifyAccuracy"
+    }
+  ],
+  "items": [
+    {
+      "id": "brightpowder",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "laxincense",
+      "reason": "onModifyAccuracy"
+    },
+    {
+      "id": "micleberry",
+      "reason": "onSourceAccuracy"
+    },
+    {
+      "id": "widelens",
+      "reason": "onSourceModifyAccuracy"
+    },
+    {
+      "id": "zoomlens",
+      "reason": "onSourceModifyAccuracy"
+    }
+  ]
+}

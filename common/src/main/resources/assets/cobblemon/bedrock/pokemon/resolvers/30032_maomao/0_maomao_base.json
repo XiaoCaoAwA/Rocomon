@@ -1,0 +1,13 @@
+{
+ "order": 0,
+ "species": "cobblemon:maomao",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:maomao.geo",
+   "poser": "cobblemon:maomao",
+   "texture": "cobblemon:textures/pokemon/30032_maomao/maomao.png"
+  }
+ ]
+}

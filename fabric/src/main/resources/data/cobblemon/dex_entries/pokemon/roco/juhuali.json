@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:juhuali",
+ "speciesId": "cobblemon:juhuali",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

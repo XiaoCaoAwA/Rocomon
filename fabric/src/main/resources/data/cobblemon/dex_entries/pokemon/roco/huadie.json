@@ -1,0 +1,33 @@
+{
+ "id": "cobblemon:huadie",
+ "speciesId": "cobblemon:huadie",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Huadiemiaomiao",
+   "unlockForms": [
+    "Huadiemiaomiao"
+   ]
+  },
+  {
+   "displayForm": "Qilihua",
+   "unlockForms": [
+    "Qilihua"
+   ]
+  },
+  {
+   "displayForm": "Youmingyan",
+   "unlockForms": [
+    "Youmingyan"
+   ]
+  }
+ ],
+ "variations": []
+}

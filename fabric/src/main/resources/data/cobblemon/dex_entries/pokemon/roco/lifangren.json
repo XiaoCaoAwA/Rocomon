@@ -1,0 +1,21 @@
+{
+ "id": "cobblemon:lifangren",
+ "speciesId": "cobblemon:lifangren",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Guoshi",
+   "unlockForms": [
+    "Guoshi"
+   ]
+  }
+ ],
+ "variations": []
+}

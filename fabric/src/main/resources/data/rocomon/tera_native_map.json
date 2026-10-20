@@ -1,0 +1,23 @@
+{
+ "_note": "生成物，真源 = packbuild/roco_native_persona.json（图鉴平台贴图与钛金属性共读那张）。重跑 packbuild/gen_roco_native_persona.py → 本脚本。",
+ "map": {
+  "rocobug": "bug",
+  "rococute": "fairy",
+  "rocodark": "dark",
+  "rocodragon": "dragon",
+  "rocoelectric": "electric",
+  "rocofight": "fighting",
+  "rocofire": "fire",
+  "rocofly": "flying",
+  "rocoghost": "ghost",
+  "rocograss": "grass",
+  "rocoground": "ground",
+  "rocoice": "ice",
+  "rocolight": "rock",
+  "rocomachine": "steel",
+  "rocomagic": "psychic",
+  "roconormal": "normal",
+  "rocopoison": "poison",
+  "rocowater": "water"
+ }
+}

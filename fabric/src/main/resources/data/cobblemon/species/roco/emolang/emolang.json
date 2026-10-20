@@ -1,0 +1,125 @@
+{
+  "name": "Emolang",
+  "nationalPokedexNumber": 30131,
+  "primaryType": "rocodark",
+  "baseStats": {
+    "hp": 115,
+    "attack": 114,
+    "defence": 91,
+    "special_attack": 45,
+    "special_defence": 63,
+    "speed": 120
+  },
+  "abilities": [
+    "beimin"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 163,
+  "baseFriendship": 35,
+  "baseScale": 1.0,
+  "catchRate": 30,
+  "eggCycles": 25,
+  "eggGroups": [
+    "field"
+  ],
+  "evYield": {
+    "attack": 2,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "experienceGroup": "medium_slow",
+  "height": 15,
+  "weight": 8300,
+  "hitbox": {
+    "fixed": false,
+    "height": 1.8,
+    "width": 1.5
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:bianfu",
+    "1:siyao",
+    "1:tanlan",
+    "1:bite",
+    "1:honeclaws",
+    "1:leechlife",
+    "3:howl",
+    "6:protect",
+    "12:quickattack",
+    "18:healblock",
+    "22:beatup",
+    "25:powerswap",
+    "26:throatchop",
+    "33:partingshot",
+    "34:nightslash",
+    "35:crunch",
+    "44:retaliate",
+    "50:lashout",
+    "56:doubleedge",
+    "tm:crunch",
+    "tm:darkpulse",
+    "tm:dig",
+    "tm:dragonclaw",
+    "tm:endure",
+    "tm:facade",
+    "tm:firefang",
+    "tm:flareblitz",
+    "tm:foulplay",
+    "tm:lashout",
+    "tm:phantomforce",
+    "tm:playrough",
+    "tm:protect",
+    "tm:rest",
+    "tm:scaryface",
+    "tm:shadowclaw",
+    "tm:sleeptalk",
+    "tm:snarl",
+    "tm:stompingtantrum",
+    "tm:substitute",
+    "tm:swordsdance",
+    "tm:taunt",
+    "tm:thief",
+    "tm:throatchop",
+    "tm:torment",
+    "tm:trailblaze",
+    "tutor:firefang",
+    "tutor:helpinghand",
+    "tutor:icefang",
+    "tutor:knockoff",
+    "tutor:retaliate",
+    "tutor:spite",
+    "tutor:suckerpunch",
+    "tutor:superpower",
+    "tutor:thunderfang"
+  ],
+  "pokedex": [
+    "cobblemon.species.emolang.desc"
+  ],
+  "maleRatio": 0.5,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "65-85",
+          "SKILL": "40-60",
+          "SPEED": "90-100",
+          "STAMINA": "75-95",
+          "JUMP": "69-89"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  }
+}

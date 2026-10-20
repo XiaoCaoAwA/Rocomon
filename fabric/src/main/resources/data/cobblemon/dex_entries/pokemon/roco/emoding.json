@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:emoding",
+ "speciesId": "cobblemon:emoding",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

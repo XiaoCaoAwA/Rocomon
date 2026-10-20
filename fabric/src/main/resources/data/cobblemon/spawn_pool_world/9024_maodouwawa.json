@@ -1,0 +1,24 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "uncommon",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_tundra"
+    ]
+   },
+   "id": "maodouwawa-1",
+   "level": "33-45",
+   "pokemon": "maodouwawa",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 5.4
+  }
+ ]
+}

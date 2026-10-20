@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:jixiefangfang",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:jixiefangfang.geo",
+   "poser": "cobblemon:jixiefangfang",
+   "texture": "cobblemon:textures/pokemon/30263_jixiefangfang/jixiefangfang.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30263_jixiefangfang/jixiefangfang_shiny.png"
+  }
+ ]
+}

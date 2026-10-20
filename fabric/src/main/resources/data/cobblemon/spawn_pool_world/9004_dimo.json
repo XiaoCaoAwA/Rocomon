@@ -1,0 +1,25 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_floral",
+     "#cobblemon:is_tropical_island"
+    ]
+   },
+   "id": "dimo-1",
+   "level": "24-49",
+   "pokemon": "dimo",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 50.0
+  }
+ ]
+}

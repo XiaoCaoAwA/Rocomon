@@ -1,0 +1,24 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "uncommon",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_deep_dark"
+    ]
+   },
+   "id": "xuerongniao-1",
+   "level": "1-25",
+   "pokemon": "xuerongniao",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 42.0
+  }
+ ]
+}

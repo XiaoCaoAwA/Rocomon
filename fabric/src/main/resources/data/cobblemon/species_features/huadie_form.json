@@ -1,0 +1,15 @@
+{
+ "aspectFormat": "{{choice}}",
+ "choices": {
+  "huadiemiaomiao": 25,
+  "pingchang": 25,
+  "qilihua": 25,
+  "youmingyan": 25
+ },
+ "default": "random",
+ "isAspect": true,
+ "keys": [
+  "huadie_form"
+ ],
+ "type": "weighted_choice"
+}

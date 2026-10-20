@@ -1,0 +1,26 @@
+{
+ "enabled": true,
+ "neededInstalledMods": [],
+ "neededUninstalledMods": [],
+ "spawns": [
+  {
+   "bucket": "common",
+   "condition": {
+    "biomes": [
+     "#cobblemon:is_mountain",
+     "#cobblemon:is_snowy_forest",
+     "#cobblemon:is_taiga"
+    ]
+   },
+   "id": "emolang-1",
+   "level": "22-47",
+   "pokemon": "emolang",
+   "presets": [
+    "natural"
+   ],
+   "spawnablePositionType": "grounded",
+   "type": "pokemon",
+   "weight": 100.0
+  }
+ ]
+}

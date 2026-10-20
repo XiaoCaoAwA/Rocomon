@@ -1,0 +1,15 @@
+{
+ "id": "cobblemon:daermaodou",
+ "speciesId": "cobblemon:daermaodou",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  }
+ ],
+ "variations": []
+}

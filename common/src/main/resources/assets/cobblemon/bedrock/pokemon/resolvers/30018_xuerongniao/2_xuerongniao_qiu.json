@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:xuerongniao",
+ "variations": [
+  {
+   "aspects": [
+    "qiu"
+   ],
+   "layers": [],
+   "model": "cobblemon:xuerongniaoqiu.geo",
+   "poser": "cobblemon:xuerongniaoqiu",
+   "texture": "cobblemon:textures/pokemon/30018_xuerongniao/xuerongniao_autumn.png"
+  }
+ ]
+}

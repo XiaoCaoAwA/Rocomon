@@ -1,0 +1,137 @@
+{
+  "name": "Papa",
+  "nationalPokedexNumber": 30033,
+  "primaryType": "rocobug",
+  "baseStats": {
+    "hp": 42,
+    "attack": 37,
+    "defence": 53,
+    "special_attack": 37,
+    "special_defence": 53,
+    "speed": 80
+  },
+  "abilities": [
+    "huadie"
+  ],
+  "aspects": [],
+  "eggGroups": [
+    "bug"
+  ],
+  "eggCycles": 15,
+  "catchRate": 120,
+  "baseFriendship": 50,
+  "baseExperienceYield": 117,
+  "experienceGroup": "medium_fast",
+  "evYield": {
+    "attack": 0,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 2,
+    "speed": 0
+  },
+  "maleRatio": 0.5,
+  "height": 4,
+  "weight": 695,
+  "hitbox": {
+    "fixed": false,
+    "height": 0.52,
+    "width": 0.5
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:zhezhen",
+    "1:shixin",
+    "1:chongci",
+    "1:meihuo",
+    "1:furycutter",
+    "1:lifedew",
+    "1:protect",
+    "2:bugbite",
+    "7:poisonpowder",
+    "11:strugglebug",
+    "17:growth",
+    "20:irondefense",
+    "21:batonpass",
+    "27:drainingkiss",
+    "34:leechlife",
+    "35:playrough",
+    "37:recover",
+    "40:bugbuzz",
+    "49:doubleedge",
+    "50:hypervoice",
+    "tm:agility",
+    "tm:charm",
+    "tm:dazzlinggleam",
+    "tm:drainingkiss",
+    "tm:endure",
+    "tm:facade",
+    "tm:infestation",
+    "tm:irondefense",
+    "tm:lightscreen",
+    "tm:pounce",
+    "tm:protect",
+    "tm:psychup",
+    "tm:raindance",
+    "tm:reflect",
+    "tm:rest",
+    "tm:safeguard",
+    "tm:sleeptalk",
+    "tm:strugglebug",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:toxic",
+    "tm:uturn",
+    "tutor:bugbite",
+    "tutor:helpinghand",
+    "tutor:leechlife",
+    "tutor:mimic",
+    "tutor:sing",
+    "tutor:skillswap",
+    "tutor:snore",
+    "tutor:spite"
+  ],
+  "pokedex": [
+    "cobblemon.species.papa.desc"
+  ],
+  "secondaryType": "rococute",
+  "preEvolution": "cobblemon:maomao",
+  "evolutions": [
+    {
+      "id": "papa_huadie",
+      "variant": "level_up",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 35
+        }
+      ],
+      "result": "cobblemon:huadie",
+      "learnableMoves": [],
+      "consumeHeldItem": false
+    }
+  ],
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "48-68",
+          "SKILL": "40-60",
+          "SPEED": "57-77",
+          "STAMINA": "21-41",
+          "JUMP": "11-31"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  }
+}

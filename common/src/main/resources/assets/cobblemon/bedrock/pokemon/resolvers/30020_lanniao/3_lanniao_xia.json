@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:lanniao",
+ "variations": [
+  {
+   "aspects": [
+    "xia"
+   ],
+   "layers": [],
+   "model": "cobblemon:lanniaoxia.geo",
+   "poser": "cobblemon:lanniaoxia",
+   "texture": "cobblemon:textures/pokemon/30020_lanniao/lanniao_summer.png"
+  }
+ ]
+}

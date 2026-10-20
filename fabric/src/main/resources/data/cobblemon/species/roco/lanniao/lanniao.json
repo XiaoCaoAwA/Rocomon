@@ -1,0 +1,209 @@
+{
+  "name": "Lanniao",
+  "nationalPokedexNumber": 30020,
+  "primaryType": "rocofly",
+  "baseStats": {
+    "hp": 90,
+    "attack": 128,
+    "defence": 108,
+    "special_attack": 55,
+    "special_defence": 74,
+    "speed": 115
+  },
+  "abilities": [
+    "shunfeng"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 187,
+  "baseFriendship": 50,
+  "baseScale": 1.0,
+  "catchRate": 45,
+  "eggCycles": 20,
+  "eggGroups": [
+    "flying",
+    "dragon"
+  ],
+  "evYield": {
+    "attack": 0,
+    "defence": 0,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 2
+  },
+  "experienceGroup": "medium_fast",
+  "height": 17,
+  "weight": 2989,
+  "hitbox": {
+    "fixed": false,
+    "height": 2.04,
+    "width": 1.7
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:lianglianzengxiao",
+    "1:zhuoji"
+  ],
+  "pokedex": [
+    "cobblemon.species.lanniao.desc"
+  ],
+  "maleRatio": 0.5,
+  "preEvolution": "cobblemon:dongyuque",
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "63-83",
+          "SKILL": "40-60",
+          "SPEED": "86-100",
+          "STAMINA": "56-76",
+          "JUMP": "79-99"
+        }
+      },
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "63-83",
+          "SKILL": "40-60",
+          "SPEED": "86-100",
+          "STAMINA": "56-76",
+          "JUMP": "79-99"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  },
+  "features": [
+    "chun",
+    "qiu",
+    "xia"
+  ],
+  "forms": [
+    {
+      "aspects": [
+        "chun"
+      ],
+      "name": "Chun",
+      "baseStats": {
+        "hp": 93,
+        "attack": 128,
+        "defence": 97,
+        "special_attack": 44,
+        "special_defence": 81,
+        "speed": 115
+      },
+      "preEvolution": "cobblemon:dongyuque chun",
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "63-83",
+              "SKILL": "40-60",
+              "SPEED": "86-100",
+              "STAMINA": "58-78",
+              "JUMP": "75-95"
+            }
+          },
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "63-83",
+              "SKILL": "40-60",
+              "SPEED": "86-100",
+              "STAMINA": "58-78",
+              "JUMP": "75-95"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.lanniao-chun.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "qiu"
+      ],
+      "name": "Qiu",
+      "baseStats": {
+        "hp": 90,
+        "attack": 127,
+        "defence": 98,
+        "special_attack": 42,
+        "special_defence": 85,
+        "speed": 115
+      },
+      "preEvolution": "cobblemon:dongyuque qiu",
+      "pokedex": [
+        "cobblemon.species.lanniao-qiu.desc"
+      ]
+    },
+    {
+      "aspects": [
+        "xia"
+      ],
+      "name": "Xia",
+      "baseStats": {
+        "hp": 99,
+        "attack": 133,
+        "defence": 96,
+        "special_attack": 54,
+        "special_defence": 69,
+        "speed": 115
+      },
+      "preEvolution": "cobblemon:dongyuque xia",
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "63-83",
+              "SKILL": "40-60",
+              "SPEED": "86-100",
+              "STAMINA": "62-82",
+              "JUMP": "75-95"
+            }
+          },
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "63-83",
+              "SKILL": "40-60",
+              "SPEED": "86-100",
+              "STAMINA": "62-82",
+              "JUMP": "75-95"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      },
+      "pokedex": [
+        "cobblemon.species.lanniao-xia.desc"
+      ]
+    }
+  ]
+}

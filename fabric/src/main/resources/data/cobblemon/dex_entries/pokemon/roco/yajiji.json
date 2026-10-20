@@ -1,0 +1,45 @@
+{
+ "id": "cobblemon:yajiji",
+ "speciesId": "cobblemon:yajiji",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Dengyidengya",
+   "unlockForms": [
+    "Dengyidengya"
+   ]
+  },
+  {
+   "displayForm": "Jijiya",
+   "unlockForms": [
+    "Jijiya"
+   ]
+  },
+  {
+   "displayForm": "Jingshi",
+   "unlockForms": [
+    "Jingshi"
+   ]
+  },
+  {
+   "displayForm": "Qilaiya",
+   "unlockForms": [
+    "Qilaiya"
+   ]
+  },
+  {
+   "displayForm": "Ranleya",
+   "unlockForms": [
+    "Ranleya"
+   ]
+  }
+ ],
+ "variations": []
+}

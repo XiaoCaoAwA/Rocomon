@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:lifangren",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:lifangren.geo",
+   "poser": "cobblemon:lifangren",
+   "texture": "cobblemon:textures/pokemon/30265_lifangren/lifangren.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30265_lifangren/lifangren_shiny.png"
+  }
+ ]
+}

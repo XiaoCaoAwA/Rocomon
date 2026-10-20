@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:juhuali",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:juhuali.geo",
+   "poser": "cobblemon:juhuali",
+   "texture": "cobblemon:textures/pokemon/30079_juhuali/juhuali.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30079_juhuali/juhuali_shiny.png"
+  }
+ ]
+}

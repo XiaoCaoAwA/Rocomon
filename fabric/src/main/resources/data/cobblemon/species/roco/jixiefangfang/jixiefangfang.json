@@ -1,0 +1,116 @@
+{
+  "name": "Jixiefangfang",
+  "nationalPokedexNumber": 30263,
+  "primaryType": "rocomachine",
+  "baseStats": {
+    "hp": 62,
+    "attack": 81,
+    "defence": 76,
+    "special_attack": 32,
+    "special_defence": 60,
+    "speed": 51
+  },
+  "abilities": [
+    "mangning"
+  ],
+  "aspects": [],
+  "baseExperienceYield": 133,
+  "baseFriendship": 50,
+  "baseScale": 1.0,
+  "catchRate": 45,
+  "eggCycles": 20,
+  "eggGroups": [
+    "field",
+    "fairy"
+  ],
+  "evYield": {
+    "attack": 1,
+    "defence": 1,
+    "hp": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "experienceGroup": "fast",
+  "height": 5,
+  "weight": 950,
+  "hitbox": {
+    "fixed": false,
+    "height": 0.6,
+    "width": 0.5
+  },
+  "implemented": true,
+  "labels": [
+    "roco"
+  ],
+  "moves": [
+    "1:fangyu",
+    "1:xiedou",
+    "1:gangqianzhihuan",
+    "1:metalclaw",
+    "1:protect",
+    "1:recycle",
+    "4:quickattack",
+    "6:autotomize",
+    "12:geargrind",
+    "21:swordsdance",
+    "23:ironhead",
+    "32:irondefense",
+    "34:focusenergy",
+    "38:shiftgear",
+    "39:facade",
+    "50:recover",
+    "tm:bodyslam",
+    "tm:brickbreak",
+    "tm:electricterrain",
+    "tm:endure",
+    "tm:facade",
+    "tm:flashcannon",
+    "tm:gyroball",
+    "tm:heavyslam",
+    "tm:irondefense",
+    "tm:ironhead",
+    "tm:lightscreen",
+    "tm:playrough",
+    "tm:protect",
+    "tm:reflect",
+    "tm:rest",
+    "tm:safeguard",
+    "tm:sleeptalk",
+    "tm:substitute",
+    "tm:thunderbolt",
+    "tm:thunderwave",
+    "tm:wildcharge",
+    "tutor:helpinghand",
+    "tutor:irondefense",
+    "tutor:ironhead",
+    "tutor:irontail",
+    "tutor:mimic",
+    "tutor:recycle",
+    "tutor:thunderpunch"
+  ],
+  "pokedex": [
+    "cobblemon.species.jixiefangfang.desc"
+  ],
+  "maleRatio": 0.5,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "36-56",
+          "SKILL": "40-60",
+          "SPEED": "32-52",
+          "STAMINA": "36-56",
+          "JUMP": "16-36"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  }
+}

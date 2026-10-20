@@ -1,0 +1,21 @@
+{
+ "id": "cobblemon:xueyingwawa",
+ "speciesId": "cobblemon:xueyingwawa",
+ "conditionAspects": [],
+ "displayAspects": [],
+ "forms": [
+  {
+   "displayForm": "Normal",
+   "unlockForms": [
+    "Normal"
+   ]
+  },
+  {
+   "displayForm": "Shuiling",
+   "unlockForms": [
+    "Shuiling"
+   ]
+  }
+ ],
+ "variations": []
+}

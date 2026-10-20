@@ -1,0 +1,26 @@
+{
+ "id": "cobblemon:roco",
+ "sortOrder": 12,
+ "type": "cobblemon:simple_pokedex_def",
+ "entries": [
+  "cobblemon:yajiji",
+  "cobblemon:dimo",
+  "cobblemon:xuerongniao",
+  "cobblemon:juhuali",
+  "cobblemon:maomao",
+  "cobblemon:papa",
+  "cobblemon:huadie",
+  "cobblemon:daermaodou",
+  "cobblemon:maodouwawa",
+  "cobblemon:xueyingwawa",
+  "cobblemon:xueyuanguagua",
+  "cobblemon:emolang",
+  "cobblemon:jixiefangfang",
+  "cobblemon:duocaifangfang",
+  "cobblemon:lifangren",
+  "cobblemon:emoding",
+  "cobblemon:dingdingemo",
+  "cobblemon:dongyuque",
+  "cobblemon:lanniao"
+ ]
+}

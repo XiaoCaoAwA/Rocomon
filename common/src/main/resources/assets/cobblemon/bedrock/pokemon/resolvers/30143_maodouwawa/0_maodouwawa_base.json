@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:maodouwawa",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:maodouwawa.geo",
+   "poser": "cobblemon:maodouwawa",
+   "texture": "cobblemon:textures/pokemon/30143_maodouwawa/maodouwawa.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30143_maodouwawa/maodouwawa_shiny.png"
+  }
+ ]
+}

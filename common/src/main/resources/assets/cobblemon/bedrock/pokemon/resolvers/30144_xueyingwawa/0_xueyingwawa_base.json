@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:xueyingwawa",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:xueyingwawa.geo",
+   "poser": "cobblemon:xueyingwawa",
+   "texture": "cobblemon:textures/pokemon/30144_xueyingwawa/xueyingwawa.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30144_xueyingwawa/xueyingwawa_shiny.png"
+  }
+ ]
+}

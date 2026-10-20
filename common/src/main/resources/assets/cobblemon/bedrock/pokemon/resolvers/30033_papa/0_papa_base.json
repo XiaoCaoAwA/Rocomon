@@ -1,0 +1,13 @@
+{
+ "order": 0,
+ "species": "cobblemon:papa",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:papa.geo",
+   "poser": "cobblemon:papa",
+   "texture": "cobblemon:textures/pokemon/30033_papa/papa.png"
+  }
+ ]
+}

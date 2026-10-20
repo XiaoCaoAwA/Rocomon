@@ -1,0 +1,19 @@
+{
+ "order": 0,
+ "species": "cobblemon:daermaodou",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:daermaodou.geo",
+   "poser": "cobblemon:daermaodou",
+   "texture": "cobblemon:textures/pokemon/30142_daermaodou/daermaodou.png"
+  },
+  {
+   "aspects": [
+    "shiny"
+   ],
+   "texture": "cobblemon:textures/pokemon/30142_daermaodou/daermaodou_shiny.png"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "mappings": {
+    "com/globalbattle/client/mixin/BattleOverlayMarksMixin": {
+      "drawTile(Lnet/minecraft/client/gui/DrawContext;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawTile(Lnet/minecraft/class_332;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V",
+      "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/client/gui/DrawContext;FFFLZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/client/util/math/MatrixStack;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/client/util/math/MatrixStack;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/class_332;FFFLZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/class_4587;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/class_4587;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V",
+      "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/client/gui/DrawContext;FFFZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/text/MutableText;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/text/MutableText;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/class_332;FFFZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/class_5250;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/class_5250;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V",
+      "render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;method_1753(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+    },
+    "com/globalbattle/mixin/PokemonEntityDimensionsMixin": {
+      "tick": "Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;method_5773()V"
+    },
+    "com/globalbattle/client/mixin/ShowdownInterpreterAbilityNameMixin": {
+      "Lcom/cobblemon/mod/common/util/LocalizationUtilsKt;battleLang(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/text/MutableText;": "Lcom/cobblemon/mod/common/util/LocalizationUtilsKt;battleLang(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/class_5250;"
+    },
+    "com/globalbattle/client/mixin/BattleGuiHoverMixin": {
+      "render(Lnet/minecraft/client/gui/DrawContext;IIF)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleGUI;method_25394(Lnet/minecraft/class_332;IIF)V"
+    },
+    "com/globalbattle/client/mixin/TypeAtlasColumnsMixin": {
+      "render(Lnet/minecraft/client/gui/DrawContext;)V": "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/class_332;)V"
+    },
+    "com/globalbattle/mixin/GimmickRecipeBanMixin": {
+      "apply(Ljava/util/Map;Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/util/profiler/Profiler;)V": "Lnet/minecraft/class_1863;method_20705(Ljava/util/Map;Lnet/minecraft/class_3300;Lnet/minecraft/class_3695;)V"
+    },
+    "com/globalbattle/mixin/MsdStructureTemplateBanMixin": {
+      "getTemplate": "Lnet/minecraft/class_3485;method_15094(Lnet/minecraft/class_2960;)Ljava/util/Optional;"
+    },
+    "com/globalbattle/mixin/PokemonPropertiesRocoWildMixin": {
+      "create(Lnet/minecraft/server/network/ServerPlayerEntity;)Lcom/cobblemon/mod/common/pokemon/Pokemon;": "Lcom/cobblemon/mod/common/api/pokemon/PokemonProperties;create(Lnet/minecraft/class_3222;)Lcom/cobblemon/mod/common/pokemon/Pokemon;"
+    },
+    "com/globalbattle/client/mixin/MarkBroadcastDropMixin": {
+      "handle(Lcom/cobblemon/mod/common/net/messages/client/battle/BattleMessagePacket;Lnet/minecraft/client/MinecraftClient;)V": "Lcom/cobblemon/mod/common/client/net/battle/BattleMessageHandler;handle(Lcom/cobblemon/mod/common/net/messages/client/battle/BattleMessagePacket;Lnet/minecraft/class_310;)V"
+    },
+    "com/globalbattle/mixin/SpeciesNamespacedLookupMixin": {
+      "getByIdentifier(Lnet/minecraft/util/Identifier;)Lcom/cobblemon/mod/common/pokemon/Species;": "Lcom/cobblemon/mod/common/api/pokemon/PokemonSpecies;getByIdentifier(Lnet/minecraft/class_2960;)Lcom/cobblemon/mod/common/pokemon/Species;"
+    },
+    "com/globalbattle/mixin/TMItemRocoMoveGateMixin": {
+      "processInteraction(Lnet/minecraft/server/network/ServerPlayerEntity;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/item/ItemStack;)Z": "Lcom/cobblemon/mod/common/item/interactive/TechnicalMachineItem;processInteraction(Lnet/minecraft/class_3222;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/class_1799;)Z"
+    },
+    "com/globalbattle/mixin/TMMachineTeachGateMixin": {
+      "handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V": "Lcom/cobblemon/mod/common/net/serverhandling/block/TMMachineTeachMoveHandler;handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/class_3222;)V"
+    },
+    "com/globalbattle/mixin/BenchMoveHiddenSlotMixin": {
+      "handle(Lcom/cobblemon/mod/common/net/messages/server/BenchMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V": "Lcom/cobblemon/mod/common/net/serverhandling/storage/BenchMoveHandler;handle(Lcom/cobblemon/mod/common/net/messages/server/BenchMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/class_3222;)V"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "com/globalbattle/client/mixin/BattleOverlayMarksMixin": {
+        "drawTile(Lnet/minecraft/client/gui/DrawContext;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawTile(Lnet/minecraft/class_332;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V",
+        "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/client/gui/DrawContext;FFFLZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/client/util/math/MatrixStack;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/client/util/math/MatrixStack;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/class_332;FFFLZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/class_4587;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/class_4587;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V",
+        "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/client/gui/DrawContext;FFFZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/text/MutableText;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/text/MutableText;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;drawBattleTile(Lnet/minecraft/class_332;FFFZLcom/cobblemon/mod/common/pokemon/Species;ILnet/minecraft/class_5250;Lcom/cobblemon/mod/common/pokemon/Gender;Lcom/cobblemon/mod/common/pokemon/status/PersistentStatus;Lcom/cobblemon/mod/common/client/render/models/blockbench/PosableState;Lkotlin/Triple;FLcom/cobblemon/mod/common/client/battle/ClientBallDisplay;IFZZZLnet/minecraft/class_5250;ZLcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;)V",
+        "render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleOverlay;method_1753(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+      },
+      "com/globalbattle/mixin/PokemonEntityDimensionsMixin": {
+        "tick": "Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;method_5773()V"
+      },
+      "com/globalbattle/client/mixin/ShowdownInterpreterAbilityNameMixin": {
+        "Lcom/cobblemon/mod/common/util/LocalizationUtilsKt;battleLang(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/text/MutableText;": "Lcom/cobblemon/mod/common/util/LocalizationUtilsKt;battleLang(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/class_5250;"
+      },
+      "com/globalbattle/client/mixin/BattleGuiHoverMixin": {
+        "render(Lnet/minecraft/client/gui/DrawContext;IIF)V": "Lcom/cobblemon/mod/common/client/gui/battle/BattleGUI;method_25394(Lnet/minecraft/class_332;IIF)V"
+      },
+      "com/globalbattle/client/mixin/TypeAtlasColumnsMixin": {
+        "render(Lnet/minecraft/client/gui/DrawContext;)V": "Lcom/cobblemon/mod/common/client/gui/TypeIcon;render(Lnet/minecraft/class_332;)V"
+      },
+      "com/globalbattle/mixin/GimmickRecipeBanMixin": {
+        "apply(Ljava/util/Map;Lnet/minecraft/resource/ResourceManager;Lnet/minecraft/util/profiler/Profiler;)V": "Lnet/minecraft/class_1863;method_20705(Ljava/util/Map;Lnet/minecraft/class_3300;Lnet/minecraft/class_3695;)V"
+      },
+      "com/globalbattle/mixin/MsdStructureTemplateBanMixin": {
+        "getTemplate": "Lnet/minecraft/class_3485;method_15094(Lnet/minecraft/class_2960;)Ljava/util/Optional;"
+      },
+      "com/globalbattle/mixin/PokemonPropertiesRocoWildMixin": {
+        "create(Lnet/minecraft/server/network/ServerPlayerEntity;)Lcom/cobblemon/mod/common/pokemon/Pokemon;": "Lcom/cobblemon/mod/common/api/pokemon/PokemonProperties;create(Lnet/minecraft/class_3222;)Lcom/cobblemon/mod/common/pokemon/Pokemon;"
+      },
+      "com/globalbattle/client/mixin/MarkBroadcastDropMixin": {
+        "handle(Lcom/cobblemon/mod/common/net/messages/client/battle/BattleMessagePacket;Lnet/minecraft/client/MinecraftClient;)V": "Lcom/cobblemon/mod/common/client/net/battle/BattleMessageHandler;handle(Lcom/cobblemon/mod/common/net/messages/client/battle/BattleMessagePacket;Lnet/minecraft/class_310;)V"
+      },
+      "com/globalbattle/mixin/SpeciesNamespacedLookupMixin": {
+        "getByIdentifier(Lnet/minecraft/util/Identifier;)Lcom/cobblemon/mod/common/pokemon/Species;": "Lcom/cobblemon/mod/common/api/pokemon/PokemonSpecies;getByIdentifier(Lnet/minecraft/class_2960;)Lcom/cobblemon/mod/common/pokemon/Species;"
+      },
+      "com/globalbattle/mixin/TMItemRocoMoveGateMixin": {
+        "processInteraction(Lnet/minecraft/server/network/ServerPlayerEntity;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/item/ItemStack;)Z": "Lcom/cobblemon/mod/common/item/interactive/TechnicalMachineItem;processInteraction(Lnet/minecraft/class_3222;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/class_1799;)Z"
+      },
+      "com/globalbattle/mixin/TMMachineTeachGateMixin": {
+        "handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V": "Lcom/cobblemon/mod/common/net/serverhandling/block/TMMachineTeachMoveHandler;handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/class_3222;)V"
+      },
+      "com/globalbattle/mixin/BenchMoveHiddenSlotMixin": {
+        "handle(Lcom/cobblemon/mod/common/net/messages/server/BenchMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V": "Lcom/cobblemon/mod/common/net/serverhandling/storage/BenchMoveHandler;handle(Lcom/cobblemon/mod/common/net/messages/server/BenchMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/class_3222;)V"
+      }
+    }
+  }
+}
