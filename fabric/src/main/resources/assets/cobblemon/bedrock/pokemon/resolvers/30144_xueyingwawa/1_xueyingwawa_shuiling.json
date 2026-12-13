@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:xueyingwawa",
+ "variations": [
+  {
+   "aspects": [
+    "shuiling"
+   ],
+   "layers": [],
+   "model": "cobblemon:shuilingxueyingwawa.geo",
+   "poser": "cobblemon:shuilingxueyingwawa",
+   "texture": "cobblemon:textures/pokemon/30144_xueyingwawa/shuilingxueyingwawa.png"
+  }
+ ]
+}

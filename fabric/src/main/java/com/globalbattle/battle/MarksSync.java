@@ -16,7 +16,7 @@ public final class MarksSync {
    }
 
    public static void pushIfChanged(PokemonBattle battle, BattleMemory mem) {
-      if (battle != null && mem != null) {
+      if (battle != null && mem != null && !MarkSnapshotSync.active(battle)) {
          List<BattleMarksS2CPayload.SideMarks> sides = new ArrayList(mem.sides.size());
          StringBuilder sig = new StringBuilder();
          int total = 0;
@@ -48,7 +48,7 @@ public final class MarksSync {
                GlobalBattleCoreMod.LOGGER.info("[GlobalBattle] 印记快照变化 battle={} {}", mem.battleId, sig);
             }
 
-            BattleNetworking.sendToBattle(battle, new BattleMarksS2CPayload(sides));
+            BattleNetworking.sendToBattle(battle, new BattleMarksS2CPayload(battle.getBattleId(), sides));
          }
       }
    }

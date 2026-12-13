@@ -47,7 +47,16 @@
     "1:zhuoji",
     "1:xianfazhiren",
     "1:fuchongmengji",
-    "1:shuangjiang"
+    "1:shuangjiang",
+    "1:wingattack",
+    "1:quickattack",
+    "1:steelwing",
+    "1:roost",
+    "1:aerialace",
+    "1:tailwind",
+    "1:featherdance",
+    "1:protect",
+    "1:facade"
   ],
   "pokedex": [
     "cobblemon.species.xuerongniao.desc"

@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 public record BattleStageS2CPayload(List<SlotStage> slots) implements CustomPacketPayload {
    public static final ResourceLocation PAYLOAD_ID = ResourceLocation.fromNamespaceAndPath("rocomon", "stage");
    public static final CustomPacketPayload.Type<BattleStageS2CPayload> ID;
-   private static final int MAX_SLOTS = 8;
+   private static final int MAX_SLOTS = 24;
    private static final int MAX_STATS = 5;
    public static final StreamCodec<FriendlyByteBuf, BattleStageS2CPayload> CODEC;
 
@@ -31,7 +31,7 @@ public record BattleStageS2CPayload(List<SlotStage> slots) implements CustomPack
    }
 
    private static BattleStageS2CPayload read(FriendlyByteBuf buf) {
-      int count = clamp(buf.readVarInt(), 0, 8);
+      int count = clamp(buf.readVarInt(), 0, 24);
       List<SlotStage> out = new ArrayList(Math.max(1, count));
 
       for(int i = 0; i < count; ++i) {

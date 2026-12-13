@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:dongyuque",
+ "variations": [
+  {
+   "aspects": [
+    "qiu"
+   ],
+   "layers": [],
+   "model": "cobblemon:dongyuqueqiu.geo",
+   "poser": "cobblemon:dongyuqueqiu",
+   "texture": "cobblemon:textures/pokemon/30019_dongyuque/dongyuqueqiu.png"
+  }
+ ]
+}

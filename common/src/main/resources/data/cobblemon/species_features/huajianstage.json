@@ -1,8 +1,0 @@
-{
-  "type": "choice",
-  "keys": ["huajianstage"],
-  "choices": ["huadie", "papa", "maomao"],
-  "default": "huadie",
-  "isAspect": true,
-  "aspectFormat": "huajian-{{choice}}"
-}

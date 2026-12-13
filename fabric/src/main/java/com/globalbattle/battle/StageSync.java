@@ -54,8 +54,10 @@ public final class StageSync {
 
    public static void observe(PokemonBattle var0, String var1) {
       if (var0 != null && var1 != null) {
-         if (!BattleSystemAccess.enabled(var0)) {
-            pushEmptyOnce(var0);
+         if (var1.contains("|debug|gbrocostat|")) {
+            var0.dispatchGo(() -> { play(var0, var1, System.currentTimeMillis()); return Unit.INSTANCE; });
+         } else if (!BattleSystemAccess.enabled(var0)) {
+            return;
          } else if (var1.contains("|-boost|") || var1.contains("|-unboost|") || var1.contains("|-clearboost|") || var1.contains("|-resetboosts|") || var1.contains("|switch|") || var1.contains("|drag|")) {
             long var2 = System.currentTimeMillis();
             var0.dispatchGo(() -> {
@@ -93,6 +95,14 @@ public final class StageSync {
    }
 
    private static int handle(PokemonBattle var0, String var1) {
+      int custom = var1.indexOf("|debug|gbrocostat|");
+      if(custom>=0) {
+         String[] fields=var1.substring(custom+"|debug|gbrocostat|".length()).split("\\|",-1);
+         if(fields.length<3 || !fields[0].matches("p[1-4][a-c]") || !STAGE_IDS.contains(fields[1]))return 0;
+         int value=Integer.parseInt(fields[2].trim());
+         table(var0).computeIfAbsent("roco:"+fields[0], key->new LinkedHashMap<>()).put(fields[1],Math.max(-99,Math.min(99,value)));
+         return 1;
+      }
       int var2 = var1.indexOf("|-boost|");
       if (var2 >= 0) {
          return apply(var0, var1.substring(var2 + "|-boost|".length()), 1);

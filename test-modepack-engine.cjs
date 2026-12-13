@@ -1,0 +1,6 @@
+const {Battle}=require('./engine-verification/sim');const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const gate=vm.runInThisContext('('+fs.readFileSync('fabric/src/main/resources/data/rocomon/mega_showdown/showdown/conditions/rocosystemgate.js','utf8')+')');
+function create(roco,power){const b=new Battle({formatid:'gen9customgame',seed:[1,1,1,1]});b.__gbRocoEnabled=roco;b.__gbModeEffects={namespaceData:{moves:{tackle:`{basePower:${power},name:'Mode tackle',onHit(target,source){this.heal(1,source);}}`},abilities:{static:'{name:"Mode static",onStart(p){this.boost({def:1},p);}}'}}};gate.install(b);b.setPlayer('p1',{team:[{species:'Pikachu',ability:'static',moves:['tackle'],movesInfo:[{pp:35,maxPp:35}]}]});b.setPlayer('p2',{team:[{species:'Pikachu',ability:'pressure',moves:['tackle'],movesInfo:[{pp:35,maxPp:35}]}]});b.makeChoices('team 1','team 1');assert.equal(b.p1.active[0].boosts.def,1);return b;}
+const pm=create(false,33),rc=create(true,77);
+assert.equal(gate.withBattle(pm,()=>pm.dex.moves.get('tackle').basePower),33);assert.equal(gate.withBattle(rc,()=>rc.dex.moves.get('tackle').basePower),77);
+pm.makeChoices('move 1','move 1');rc.makeChoices('move 1','move 1');assert.equal(pm.turn,2);assert.equal(rc.turn,2);console.log('PASS real engine: same-ID mode scripts, ability event replacement, two simultaneous modes and completed turns');

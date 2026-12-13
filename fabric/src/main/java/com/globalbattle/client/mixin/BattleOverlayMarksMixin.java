@@ -137,7 +137,7 @@ public abstract class BattleOverlayMarksMixin {
    )
    private void globalbattle$drawMarkRow(GuiGraphics context, float opacity, ActiveClientBattlePokemon actor, boolean leftSide, int index, PokedexEntryProgress dexState, boolean unknownFlag, boolean anotherFlag, boolean compact, CallbackInfo ci) {
       if (index == 0) {
-         if (SystemSwitches.rocoBattleSystem()) {
+         if (actor != null) {
             try {
                String sideId = actor.getActorShowdownId();
                if (sideId == null || sideId.length() < 2) {
@@ -166,7 +166,7 @@ public abstract class BattleOverlayMarksMixin {
                int statY = statusY + 18 + 2;
                logGeometryOnce(sideId, leftSide, index, compact, actorsPerSide, actor.getXDisplacement(), tileY, tileW, tileH);
                List<BattleMarksClientState.View> marks = BattleMarksClientState.of(sideId);
-               String status = globalbattle$statusName(actor);
+               String status = SystemSwitches.rocoBattleSystem() ? globalbattle$statusName(actor) : null;
                int freezeStacks = globalbattle$markStacks(marks, "freezemark");
                ClientBattlePokemon shown = actor.getBattlePokemon();
                float maxHp = shown == null ? 0.0F : shown.getMaxHp();
@@ -193,18 +193,18 @@ public abstract class BattleOverlayMarksMixin {
                }
 
                String slot = EnergyClientState.slotOf(sideId, index);
-               Map<String, Integer> stages = StatStageSource.forSlot(slot);
+               Map<String, Integer> stages = StatStageSource.forSlot(SystemSwitches.rocoBattleSystem() ? slot : "roco:" + slot);
                String from = "roco";
-               if (stages.isEmpty()) {
+               if (stages.isEmpty() && SystemSwitches.rocoBattleSystem()) {
                   stages = globalbattle$statChanges(actor);
                   from = "cobblemon";
                }
 
-               int shift = 22;
+               int shift = SystemSwitches.rocoBattleSystem() ? 22 : 0;
                EnergyClientState.Snap e = EnergyClientState.forSlot(sideId, index, leftSide);
                int badgeY = rowY - 2;
                int badgeX = leftSide ? tileX + portraitInset : tileX + tileW - portraitInset - 22;
-               EnergyUiRenderer.drawBadge(context, badgeX, badgeY, e.energy(), e.max(), e.pending(), !leftSide);
+               if (SystemSwitches.rocoBattleSystem()) EnergyUiRenderer.drawBadge(context, badgeX, badgeY, e.energy(), e.max(), e.pending(), !leftSide);
                List<BattleMarksClientState.View> markRow = new ArrayList(marks.size());
                List<BattleMarksClientState.View> statusRow = new ArrayList();
 
@@ -245,6 +245,7 @@ public abstract class BattleOverlayMarksMixin {
                }
 
                int statCells = MarkChipRenderer.drawStatRow(context, anchorX, statY + shift, stages, rightAligned, globalbattle$chips);
+               if (SystemSwitches.rocoBattleSystem()) MarkChipRenderer.drawStatRow(context, anchorX, statY + shift + 20, StatStageSource.forSlot("roco:" + slot), rightAligned, globalbattle$chips);
                if (globalbattle$statRowLog < 6 && !stages.equals(globalbattle$lastStatLog.get(leftSide))) {
                   ++globalbattle$statRowLog;
                   globalbattle$lastStatLog.put(leftSide, new LinkedHashMap(stages));
@@ -277,12 +278,12 @@ public abstract class BattleOverlayMarksMixin {
       } else if (battle != globalbattle$lastBattle) {
          globalbattle$lastBattle = battle;
          StatStageSource.clear();
-         BattleMarksClientState.clear();
+
          FieldClientState.clear();
          RocoLedgerClientState.clear();
          if (globalbattle$battleSwaps < 12) {
             ++globalbattle$battleSwaps;
-            GlobalBattleCoreMod.LOGGER.info("[Rocomon] 换场清缓存：段位/印记/全场/奉献四份按槽位或按场存的表已清空（能量表交给服务端整表替换）（第 {} 次换场）。", globalbattle$battleSwaps);
+            GlobalBattleCoreMod.LOGGER.info("[Rocomon] 换场清缓存：段位/全场/奉献缓存已清空，印记保留当前战斗ID的快照（能量表交给服务端整表替换）（第 {} 次换场）。", globalbattle$battleSwaps);
          }
 
       }
@@ -359,3 +360,4 @@ public abstract class BattleOverlayMarksMixin {
       return !SystemSwitches.rocoBattleSystem() ? status : null;
    }
 }
+

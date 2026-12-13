@@ -1,0 +1,22 @@
+{
+  "stats": {
+    "spdef": 53,
+    "speed": 80,
+    "atk": 37,
+    "spatk": 37,
+    "hp": 42,
+    "def": 53
+  },
+  "types": [
+    "rocobug"
+  ],
+  "abilities": [
+    "huadie"
+  ],
+  "moves": [
+    "zhezhen",
+    "shixin",
+    "chongci",
+    "meihuo"
+  ]
+}

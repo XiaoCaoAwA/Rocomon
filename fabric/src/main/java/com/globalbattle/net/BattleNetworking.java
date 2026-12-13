@@ -30,7 +30,7 @@ public final class BattleNetworking {
          for(ServerPlayer player : battle.getPlayers()) {
             if (player != null) {
                try {
-                  ServerPlayNetworking.send(player, payload);
+                  if(ServerPlayNetworking.canSend(player,BattleMarksS2CPayload.ID))ServerPlayNetworking.send(player, payload);
                } catch (RuntimeException var5) {
                }
             }

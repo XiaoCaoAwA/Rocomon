@@ -13,7 +13,7 @@
         const next = this.dex.species.get(stages[index + 1]);
         if (!next.exists || next.baseSpecies !== target.species.baseSpecies) return;
         if (!target.setSpecies(next, this.effect)) return;
-        /* Retain the battle stage across switches, while preserving copied ability restoration. */
+
         target.baseSpecies = next;
         const comma = target.details.indexOf(",");
         target.details = next.name + (comma < 0 ? "" : target.details.slice(comma));
@@ -22,7 +22,7 @@
         state.stage = next.id;
         state.needsSync = false;
         target.m.HuajianFixed = state;
-        /* This condition only resynchronizes appearances after a same-battle revival. */
+
         target.side.addSideCondition("huajian", target, this.effect);
         this.add("-formechange", target, next.name, "[from] ability: Huajian");
         return 0;
@@ -35,8 +35,7 @@
         onSwitchIn(pokemon) {
             const state = pokemon.m.HuajianFixed;
             if (!state || !state.needsSync || pokemon.species.id !== state.stage) return;
-            /* MSD restores the MC form on faint. Restore our battle appearance on re-entry,
-               even if the ability has been suppressed or replaced; do not spend a charge. */
+
             state.needsSync = false;
             this.add("-formechange", pokemon, pokemon.species.name);
         }

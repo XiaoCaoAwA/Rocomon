@@ -1,0 +1,13 @@
+{
+ "order": 0,
+ "species": "cobblemon:lanniao",
+ "variations": [
+  {
+   "aspects": [],
+   "layers": [],
+   "model": "cobblemon:lanniaodong.geo",
+   "poser": "cobblemon:lanniaodong",
+   "texture": "cobblemon:textures/pokemon/30020_lanniao/lanniaodong.png"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   name: "Youyi",
   num: -2026101806,
-  rocoBattleSide: "roco",
+  rocoBattleSide: "both",
   rating: 4,
   desc: "While charging, Defense and Special Defense are doubled. Other moves may be selected; another charging move executes immediately without charging again.",
   shortDesc: "While charging: Defense/Sp. Def x2; may select other moves.",

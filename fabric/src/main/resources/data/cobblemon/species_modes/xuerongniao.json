@@ -1,0 +1,27 @@
+{
+  "stats": {
+    "spdef": 49,
+    "speed": 69,
+    "atk": 77,
+    "spatk": 26,
+    "hp": 56,
+    "def": 58
+  },
+  "types": [
+    "flying"
+  ],
+  "abilities": [
+    "pmmodeshunfeng"
+  ],
+  "moves": [
+    "wingattack",
+    "quickattack",
+    "steelwing",
+    "roost",
+    "aerialace",
+    "tailwind",
+    "featherdance",
+    "protect",
+    "facade"
+  ]
+}

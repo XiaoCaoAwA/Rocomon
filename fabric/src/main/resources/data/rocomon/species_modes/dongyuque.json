@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "spdef": 59,
+    "speed": 92,
+    "atk": 103,
+    "spatk": 44,
+    "hp": 72,
+    "def": 86
+  },
+  "types": [
+    "rocofly"
+  ],
+  "abilities": [
+    "shunfeng"
+  ],
+  "moves": [
+    "lianglianzengxiao",
+    "zhuoji"
+  ]
+}

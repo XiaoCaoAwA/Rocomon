@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "spdef": 105,
+    "speed": 92,
+    "atk": 80,
+    "spatk": 80,
+    "hp": 120,
+    "def": 105
+  },
+  "types": [
+    "rocolight"
+  ],
+  "abilities": [
+    "bestpartner"
+  ],
+  "moves": [
+    "guangzhimao",
+    "shanguangdan",
+    "maichongguangxian",
+    "guangqiu",
+    "shanguang",
+    "shanguangchongji",
+    "toushe",
+    "zhexianchongji",
+    "hongguangchongji",
+    "guangren",
+    "tianguang",
+    "1:fangqing"
+  ]
+}

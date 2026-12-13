@@ -1,7 +1,7 @@
 {
   name: "Huhuzhu",
   num: -2026101805,
-  rocoBattleSide: "roco",
+  rocoBattleSide: "both",
   rating: 3,
   desc: "For each Ice-type move in this Pokemon's starting moveset, its Ground-type moves gain 10% base power, additively.",
   shortDesc: "Each starting Ice move grants Ground moves +10% power.",

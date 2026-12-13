@@ -6,8 +6,6 @@
   markMaxStacks: 99,
   onSideStart(side, source) {
     const gateNow = side.battle.dex.conditions.get("rocoenergy");
-    if (gateNow && gateNow.exists && typeof gateNow.rocoOn === "function"
-        && gateNow.rocoOn() === false) return false;
     const stacks = (source && source.m && source.m.huhuzhuIceMoves) || 1;
     if (!(stacks > 0)) return false;
     this.effectState.stacks = stacks;

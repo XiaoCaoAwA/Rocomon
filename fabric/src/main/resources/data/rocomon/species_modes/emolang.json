@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "spdef": 63,
+    "speed": 120,
+    "atk": 114,
+    "spatk": 45,
+    "hp": 115,
+    "def": 91
+  },
+  "types": [
+    "rocodark"
+  ],
+  "abilities": [
+    "beimin"
+  ],
+  "moves": [
+    "bianfu",
+    "siyao",
+    "tanlan"
+  ]
+}

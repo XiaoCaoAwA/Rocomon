@@ -29,7 +29,7 @@ public class GlobalBattleClient implements ClientModInitializer {
                next.put(side.sideId(), views);
             }
 
-            BattleMarksClientState.replace(next);
+            context.client().execute(() -> BattleMarksClientState.replace(payload.battleId(), next));
             if (receivedLog < 3 && !next.isEmpty() && next.values().stream().anyMatch((l) -> !l.isEmpty())) {
                ++receivedLog;
                GlobalBattleCoreMod.LOGGER.info("[GlobalBattle] 收到印记快照 {}", next);
@@ -37,6 +37,7 @@ public class GlobalBattleClient implements ClientModInitializer {
 
          });
          ClientPlayConnectionEvents.JOIN.register((ClientPlayConnectionEvents.Join)(handler, sender, client) -> BattleMarksClientState.clear());
+         ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->BattleMarksClientState.clear());
          GlobalBattleCoreMod.LOGGER.info("[GlobalBattle] 客户端印记同步已就绪。");
       }
    }

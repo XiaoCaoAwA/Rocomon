@@ -1,33 +1,16 @@
 package com.globalbattle.client;
-
 import com.globalbattle.marks.MarkCatalog;
-import java.util.List;
-import java.util.Map;
-
+import java.util.*;
 public final class BattleMarksClientState {
-   private static volatile Map<String, List<View>> bySide = Map.of();
-   private static volatile boolean everReceived;
-
-   private BattleMarksClientState() {
-   }
-
-   public static void replace(Map<String, List<View>> next) {
-      everReceived = true;
-      bySide = next == null ? Map.of() : next;
-   }
-
-   public static boolean everReceived() {
-      return everReceived;
-   }
-
-   public static void clear() {
-      bySide = Map.of();
-   }
-
-   public static List<View> of(String sideId) {
-      return sideId == null ? List.of() : (List)bySide.getOrDefault(sideId, List.of());
-   }
-
-   public static record View(String id, int stacks, MarkCatalog.Polarity polarity) {
-   }
+ private static final Map<UUID,Map<String,List<View>>> battles=new LinkedHashMap<>();
+ private static boolean everReceived;
+ public static synchronized void replace(UUID battleId,Map<String,List<View>> next){
+  everReceived=true;Map<String,List<View>> copy=new HashMap<>();if(next!=null)next.forEach((k,v)->copy.put(k,List.copyOf(v)));
+  battles.put(battleId,Map.copyOf(copy));while(battles.size()>8)battles.remove(battles.keySet().iterator().next());
+ }
+ public static synchronized boolean everReceived(){return everReceived;}
+ public static synchronized void clear(){battles.clear();everReceived=false;}
+ public static List<View> of(String sideId){var b=com.cobblemon.mod.common.client.CobblemonClient.INSTANCE.getBattle();return b==null?List.of():of(b.getBattleId(),sideId);}
+ public static synchronized List<View> of(UUID battleId,String sideId){return battles.getOrDefault(battleId,Map.of()).getOrDefault(sideId,List.of());}
+ public record View(String id,int stacks,MarkCatalog.Polarity polarity){}
 }

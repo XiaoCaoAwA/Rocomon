@@ -216,6 +216,7 @@ public final class MarkHover {
    private static MutableComponent body(Chip c) {
       switch (c.kind().ordinal()) {
          case 0:
+            if (c.id().equals("fangqingbuff")) return Component.literal("光系技能威力 +" + (c.value() * 10) + "%（" + c.value() + "层，每层10%）。永久增益，换人保留，本场战斗结束清除。");
             MutableComponent t = Component.translatable("rocomon.mark." + c.id() + ".desc");
             if (c.value() > 1) {
                return t.append(Component.translatable("rocomon.mark.stacks", new Object[]{c.value()}));

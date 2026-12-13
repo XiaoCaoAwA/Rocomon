@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "spdef": 78,
+    "speed": 54,
+    "atk": 62,
+    "spatk": 59,
+    "hp": 78,
+    "def": 39
+  },
+  "types": [
+    "rocoice",
+    "rococute"
+  ],
+  "abilities": [
+    "zhuomicang"
+  ],
+  "moves": [
+    "fengchuixue",
+    "shuangjiang"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "pokemon": {
+    "daermaodou": [
+      "ice",
+      "fairy"
+    ],
+    "dimo": [
+      "rocolight"
+    ],
+    "dingdingemo": [
+      "dark",
+      "flying"
+    ],
+    "dongyuque": [
+      "flying"
+    ],
+    "duocaifangfang": [
+      "steel"
+    ],
+    "emoding": [
+      "dark",
+      "flying"
+    ],
+    "emolang": [
+      "dark"
+    ],
+    "huadie": [
+      "bug"
+    ],
+    "jixiefangfang": [
+      "steel"
+    ],
+    "juhuali": [
+      "fairy"
+    ],
+    "lanniao": [
+      "flying"
+    ],
+    "lifangren": [
+      "steel"
+    ],
+    "maodouwawa": [
+      "ice",
+      "fairy"
+    ],
+    "maomao": [
+      "bug"
+    ],
+    "papa": [
+      "bug"
+    ],
+    "xuerongniao": [
+      "flying"
+    ],
+    "xueyingwawa": [
+      "ice",
+      "fairy"
+    ],
+    "xueyuanguagua": [
+      "fighting"
+    ],
+    "yajiji": [
+      "normal"
+    ]
+  },
+  "roco": {
+    "daermaodou": [
+      "rocoice",
+      "rococute"
+    ],
+    "dimo": [
+      "rocolight"
+    ],
+    "dingdingemo": [
+      "rocodark",
+      "rocofly"
+    ],
+    "dongyuque": [
+      "rocofly"
+    ],
+    "duocaifangfang": [
+      "rocomachine"
+    ],
+    "emoding": [
+      "rocodark",
+      "rocofly"
+    ],
+    "emolang": [
+      "rocodark"
+    ],
+    "huadie": [
+      "rocobug"
+    ],
+    "jixiefangfang": [
+      "rocomachine"
+    ],
+    "juhuali": [
+      "rococute"
+    ],
+    "lanniao": [
+      "rocofly"
+    ],
+    "lifangren": [
+      "rocomachine"
+    ],
+    "maodouwawa": [
+      "rocoice",
+      "rococute"
+    ],
+    "maomao": [
+      "rocobug"
+    ],
+    "papa": [
+      "rocobug"
+    ],
+    "xuerongniao": [
+      "rocofly"
+    ],
+    "xueyingwawa": [
+      "rocoice",
+      "rococute"
+    ],
+    "xueyuanguagua": [
+      "rocofight"
+    ],
+    "yajiji": [
+      "roconormal"
+    ]
+  }
+}

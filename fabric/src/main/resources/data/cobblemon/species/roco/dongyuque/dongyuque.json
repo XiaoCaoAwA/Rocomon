@@ -44,7 +44,16 @@
   ],
   "moves": [
     "1:lianglianzengxiao",
-    "1:zhuoji"
+    "1:zhuoji",
+    "1:acrobatics",
+    "1:uturn",
+    "1:steelwing",
+    "1:roost",
+    "1:aerialace",
+    "1:tailwind",
+    "1:featherdance",
+    "1:protect",
+    "1:facade"
   ],
   "pokedex": [
     "cobblemon.species.dongyuque.desc"

@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:huadie",
+ "variations": [
+  {
+   "aspects": [
+    "youmingyan"
+   ],
+   "layers": [],
+   "model": "cobblemon:huadie_youmingyan.geo",
+   "poser": "cobblemon:huadie_youmingyan",
+   "texture": "cobblemon:textures/pokemon/30034_huadie/huadie_youmingyan.png"
+  }
+ ]
+}

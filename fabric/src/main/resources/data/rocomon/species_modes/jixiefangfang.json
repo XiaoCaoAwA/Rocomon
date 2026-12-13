@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "spdef": 60,
+    "speed": 51,
+    "atk": 81,
+    "spatk": 32,
+    "hp": 62,
+    "def": 76
+  },
+  "types": [
+    "rocomachine"
+  ],
+  "abilities": [
+    "mangning"
+  ],
+  "moves": [
+    "xiedou",
+    "gangqianzhihuan"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:lanniao",
+ "variations": [
+  {
+   "aspects": [
+    "chun"
+   ],
+   "layers": [],
+   "model": "cobblemon:lanniaochun.geo",
+   "poser": "cobblemon:lanniaochun",
+   "texture": "cobblemon:textures/pokemon/30020_lanniao/lanniaochun.png"
+  }
+ ]
+}

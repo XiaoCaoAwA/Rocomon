@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:huadie",
+ "variations": [
+  {
+   "aspects": [
+    "qilihua"
+   ],
+   "layers": [],
+   "model": "cobblemon:huadie_qilihua.geo",
+   "poser": "cobblemon:huadie_qilihua",
+   "texture": "cobblemon:textures/pokemon/30034_huadie/huadie_qilihua.png"
+  }
+ ]
+}

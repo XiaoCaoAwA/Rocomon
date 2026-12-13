@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "spdef": 56,
+    "speed": 84,
+    "atk": 100,
+    "spatk": 42,
+    "hp": 90,
+    "def": 80
+  },
+  "types": [
+    "rocodark",
+    "rocofly"
+  ],
+  "abilities": [
+    "keqiu"
+  ],
+  "moves": [
+    "chengfeng",
+    "mozua"
+  ]
+}

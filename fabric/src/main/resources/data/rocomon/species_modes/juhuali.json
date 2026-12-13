@@ -1,0 +1,17 @@
+{
+  "stats": {
+    "spdef": 125,
+    "speed": 60,
+    "atk": 56,
+    "spatk": 127,
+    "hp": 120,
+    "def": 84
+  },
+  "types": [
+    "rococute"
+  ],
+  "abilities": [
+    "wuyouwulv"
+  ],
+  "moves": []
+}

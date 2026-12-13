@@ -1,0 +1,15 @@
+{
+ "order": 0,
+ "species": "cobblemon:yajiji",
+ "variations": [
+  {
+   "aspects": [
+    "jinshi"
+   ],
+   "layers": [],
+   "model": "cobblemon:yajiji_firm.geo",
+   "poser": "cobblemon:yajiji_firm",
+   "texture": "cobblemon:textures/pokemon/30011_yajiji/yajiji_firm.png"
+  }
+ ]
+}

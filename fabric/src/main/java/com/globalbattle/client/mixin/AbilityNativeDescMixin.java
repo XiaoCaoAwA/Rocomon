@@ -28,7 +28,7 @@ public abstract class AbilityNativeDescMixin {
          String name = self.getName();
          if (name != null && !name.isEmpty()) {
             RocoScripts.AbilityMeta meta = RocoScripts.ability(name);
-            if (meta != null && meta.nativeDesc()) {
+            if ("wuyouwulv".equalsIgnoreCase(name) || (meta != null && meta.nativeDesc())) {
                String key = "cobblemon.ability." + name.toLowerCase(Locale.ROOT) + ".native.desc";
                String second = Component.translatable(key).getString();
                if (second != null && !second.isEmpty() && !key.equals(second)) {
@@ -44,3 +44,4 @@ public abstract class AbilityNativeDescMixin {
       }
    }
 }
+
