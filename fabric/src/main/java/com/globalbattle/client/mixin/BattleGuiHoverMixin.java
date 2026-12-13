@@ -56,7 +56,7 @@ public abstract class BattleGuiHoverMixin {
       at = @At("TAIL")
    )
    private void globalbattle$drawHover(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-      if (SystemSwitches.rocoBattleSystem()) {
+      if (CobblemonClient.INSTANCE.getBattle() != null) {
          if (!globalbattle$hoverFailed) {
             try {
                try {
@@ -81,3 +81,4 @@ public abstract class BattleGuiHoverMixin {
       }
    }
 }
+

@@ -47,7 +47,8 @@ public final class RocoWildFix {
    }
 
    public static int rewrite(Pokemon var0) {
-      if (var0 != null && SystemSwitches.rocoBattleSystem() && MonRules.isRocoSide(var0)) {
+      // 野外生成始终保留宝可梦模式基础资料；洛克资料只在玩家使用/查看时由模式适配层读取。
+      if (false && var0 != null && SystemSwitches.rocoBattleSystem() && MonRules.isRocoSide(var0)) {
          RocoBanlist var1 = RocoBanlist.current();
          if (var1.loaded() && var0 != null) {
             int var2 = fixAbility(var1, var0) + fixMoves(var1, var0) + fixItem(var1, var0);

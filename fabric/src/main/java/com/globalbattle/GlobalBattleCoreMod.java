@@ -22,8 +22,10 @@ public class GlobalBattleCoreMod implements ModInitializer {
       LOGGER.info("[Rocomon] 全局战斗核心加载中(Cobblemon 1.8.x 适配)...");
 
       try {
+         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server,manager,success)->{if(success)com.globalbattle.data.ModeDataPacks.reload(manager);});
          RocoTypes.registerAll();
          GlobalRulesConfig.reloadFromDisk();
+         com.globalbattle.config.ModeEffectsConfig.reload();
          config = GlobalRulesConfig.current();
          BattleNetworking.registerPayloads();
          BattleObserver.register();
@@ -53,6 +55,7 @@ public class GlobalBattleCoreMod implements ModInitializer {
          LOGGER.warn("[Rocomon] 模组处于禁用状态(初始化失败),reload 不生效。");
       } else {
          GlobalRulesConfig.reloadFromDisk();
+         com.globalbattle.config.ModeEffectsConfig.reload();
          config = GlobalRulesConfig.current();
       }
    }
@@ -61,3 +64,4 @@ public class GlobalBattleCoreMod implements ModInitializer {
       config = GlobalRulesConfig.DEFAULTS;
    }
 }
+

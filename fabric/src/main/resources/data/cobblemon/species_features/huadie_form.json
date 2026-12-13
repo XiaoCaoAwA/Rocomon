@@ -1,7 +1,7 @@
 {
  "aspectFormat": "{{choice}}",
  "choices": {
-  "huadiemiaomiao": 25,
+  "miaomiao": 25,
   "pingchang": 25,
   "qilihua": 25,
   "youmingyan": 25
@@ -13,3 +13,4 @@
  ],
  "type": "weighted_choice"
 }
+

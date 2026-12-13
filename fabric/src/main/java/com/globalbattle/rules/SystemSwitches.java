@@ -18,6 +18,8 @@ public final class SystemSwitches {
    public static final String FILE_NAME = "rocomon_systems.json";
    public static final String VANILLA_NAMESPACE = "cobblemon";
    private static volatile boolean rocoBattle = false;
+   // 两套物种都可以在野外出现；生成时使用宝可梦模式基础资料，
+   // 捕获后再按查看/使用它的玩家当前模式读取对应资料。
    private static volatile boolean spawnRoco = true;
    private static volatile boolean spawnVanilla = true;
    private static volatile long stamp;
@@ -55,6 +57,7 @@ public final class SystemSwitches {
    public static void applyRemote(boolean var0) {
       Boolean var1 = remoteRocoBattle;
       remoteRocoBattle = var0;
+      if (var1 == null || var1 != var0) ModeProfileResolver.clear();
       if ((var1 == null || var1 != var0) && remoteLogged++ < 6) {
          LOG.info("[Rocomon] 联机：战斗系统这一格交回服务端 洛克玩法={}（本机文件那份={}）", var0, rocoBattle);
       }
@@ -64,6 +67,7 @@ public final class SystemSwitches {
    public static void clearRemote() {
       if (remoteRocoBattle != null) {
          remoteRocoBattle = null;
+         ModeProfileResolver.clear();
          if (remoteLogged++ < 6) {
             LOG.info("[Rocomon] 联机断开：战斗系统交回本机配置 {}", describe());
          }
@@ -92,6 +96,7 @@ public final class SystemSwitches {
    }
 
    public static synchronized void save(boolean var0, boolean var1, boolean var2) {
+      if (rocoBattle != var0) ModeProfileResolver.clear();
       rocoBattle = var0;
       spawnRoco = var1;
       spawnVanilla = var2;

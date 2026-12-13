@@ -14,14 +14,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class SystemSync {
-   private static final Map<UUID, Boolean> SENT = new HashMap();
+   private static final Map<UUID, String> SENT = new HashMap();
 
    private SystemSync() {
    }
 
    private static boolean value(ServerPlayer var0) {
       PokemonBattle var1 = BattleRegistry.getBattleByParticipatingPlayer(var0);
-      return var1 == null ? PlayerModes.roco(var0.getUUID()) : BattleSystemAccess.enabled(var1);
+      return var1 == null ? PlayerModes.roco(var0.getUUID()) : com.globalbattle.settings.ModePolicy.roco(var1.getFormat());
    }
 
    public static void observe(MinecraftServer var0) {
@@ -31,7 +31,7 @@ public final class SystemSync {
          UUID var4 = var3.getUUID();
          var1.add(var4);
          boolean var5 = value(var3);
-         if (!SENT.containsKey(var4) || (Boolean)SENT.get(var4) != var5) {
+         if (!(var5 + config(var3)).equals(SENT.get(var4))) {
             push(var3, var5);
          }
       }
@@ -43,10 +43,13 @@ public final class SystemSync {
       push(var0, value(var0));
    }
 
+   private static String config(ServerPlayer player) {return com.globalbattle.config.ModeEffectsConfig.fullSnapshot(BattleRegistry.getBattleByParticipatingPlayer(player));}
+
    private static void push(ServerPlayer var0, boolean var1) {
       if (ServerPlayNetworking.canSend(var0, SystemSyncS2CPayload.ID)) {
-         ServerPlayNetworking.send(var0, new SystemSyncS2CPayload(var1));
-         SENT.put(var0.getUUID(), var1);
+         ServerPlayNetworking.send(var0, new SystemSyncS2CPayload(var1, config(var0)));
+         SENT.put(var0.getUUID(), var1 + config(var0));
       }
    }
 }
+

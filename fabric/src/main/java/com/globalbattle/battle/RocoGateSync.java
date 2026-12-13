@@ -11,6 +11,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import com.globalbattle.settings.PlayerModes;
+import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -29,7 +31,7 @@ public final class RocoGateSync {
 
    public static void sync(PokemonBattle var0) {
       if (var0 != null) {
-         boolean var1 = BattleSystemAccess.enabled(var0);
+         boolean var1 = com.globalbattle.settings.ModePolicy.roco(var0.getFormat());
 
          try {
             int var2 = (var1 ? 1 : 0) | (night(var0) ? 2 : 0) | (grassland(var0) ? 4 : 0);
@@ -39,7 +41,23 @@ public final class RocoGateSync {
             }
 
             SEEN.put(var0, var2);
-            var0.writeShowdownAction(new String[]{">eval (()=>{battle.__gbRocoEnabled=" + var1 + ";battle.__gbRocoNight=" + ((var2 & 2) != 0) + ";battle.__gbRocoGrass=" + ((var2 & 4) != 0) + ";const gate=battle.dex.conditions.get('rocosystemgate');if(gate.exists)gate.install(battle);})()"});
+            if (var3 == null) var0.writeShowdownAction(new String[]{">eval battle.__gbModeEffects=" + com.globalbattle.config.ModeEffectsConfig.snapshot(var0, var1)});
+            StringBuilder sides = new StringBuilder("{");
+            int sideIndex = 1;
+            for (var side : var0.getSides()) {
+               boolean roco = var1;
+               for (var actor : side.getActors()) {
+                  if (actor instanceof PlayerBattleActor player && player.getEntity() instanceof ServerPlayer serverPlayer) {
+                     roco = var1;
+                     break;
+                  }
+               }
+               if (sideIndex > 1) sides.append(',');
+               sides.append("p").append(sideIndex).append(':').append(roco);
+               sideIndex++;
+            }
+            sides.append('}');
+            var0.writeShowdownAction(new String[]{">eval (()=>{battle.__gbRocoSides=" + sides + ";battle.__gbRocoEnabled=" + var1 + ";battle.__gbRocoNight=" + ((var2 & 2) != 0) + ";battle.__gbRocoGrass=" + ((var2 & 4) != 0) + ";const gate=battle.dex.conditions.get('rocosystemgate');if(gate.exists)gate.install(battle);})()"});
             if (logged++ < 6) {
                GlobalBattleCoreMod.LOGGER.info("[Rocomon] 总闸与环境已推进引擎 洛克玩法={} 入夜={} 草系环境={} 累计={} 场", new Object[]{(var2 & 1) != 0, (var2 & 2) != 0, (var2 & 4) != 0, SEEN.size()});
             }
@@ -104,3 +122,5 @@ public final class RocoGateSync {
       SEEN = Collections.synchronizedMap(new WeakHashMap());
    }
 }
+
+

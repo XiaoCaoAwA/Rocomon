@@ -1,6 +1,7 @@
 package xiaocaoawa.minecraft.mod.rocomon.fabric;
 
 import xiaocaoawa.minecraft.mod.rocomon.Rocomon;
+import com.globalbattle.items.RocoSummonItems;
 import net.fabricmc.api.ModInitializer;
 
 public final class RocomonFabric implements ModInitializer {
@@ -12,5 +13,6 @@ public final class RocomonFabric implements ModInitializer {
 
         // Run our common setup.
         Rocomon.init();
+        RocoSummonItems.init();
     }
 }

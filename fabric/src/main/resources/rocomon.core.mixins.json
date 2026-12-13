@@ -4,6 +4,7 @@
   "package": "com.globalbattle.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ModePokemonAbilityMixin",
     "PokemonEntityDimensionsMixin",
     "ShowdownInterpreterAbilityNameMixin",
     "ShowdownEnergyCaptureMixin",
@@ -36,7 +37,11 @@
     "TMMachineTeachGateMixin",
     "RocoRelearnableGateMixin",
     "RocoExchangeHiddenMoveMixin",
-    "BenchMoveHiddenSlotMixin"
+    "BenchMoveHiddenSlotMixin",
+    "ModeSpeciesStatsMixin",
+    "ModeSpeciesTypesMixin",
+    "ModeBattleBootstrapMixin",
+    "ExternalAbilityLookupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

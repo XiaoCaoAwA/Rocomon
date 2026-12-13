@@ -33,7 +33,7 @@ public class EnergyNetworkInit implements ModInitializer, ClientModInitializer {
          ClientPlayNetworking.registerGlobalReceiver(BattleEnergyS2CPayload.ID, (payload, context) -> EnergyClientState.replace(payload.slots()));
          ClientPlayNetworking.registerGlobalReceiver(BattleStageS2CPayload.ID, (payload, context) -> StatStageSource.replace(payload.slots()));
          ClientPlayNetworking.registerGlobalReceiver(BattleFieldS2CPayload.ID, (payload, context) -> FieldClientState.replace(payload));
-         ClientPlayNetworking.registerGlobalReceiver(SystemSyncS2CPayload.ID, (payload, context) -> SystemSwitches.applyRemote(payload.rocoBattle()));
+         ClientPlayNetworking.registerGlobalReceiver(SystemSyncS2CPayload.ID, (payload, context) -> context.client().execute(() -> {SystemSwitches.applyRemote(payload.rocoBattle()); com.globalbattle.client.ModeEffectsClient.replace(payload.modeEffects());}));
          ClientPlayNetworking.registerGlobalReceiver(BattleFengxianS2CPayload.ID, (payload, context) -> RocoLedgerClientState.replace(payload.sides()));
          ClientPlayConnectionEvents.JOIN.register((ClientPlayConnectionEvents.Join)(handler, sender, client) -> {
             EnergyClientState.clear();
@@ -41,7 +41,7 @@ public class EnergyNetworkInit implements ModInitializer, ClientModInitializer {
             FieldClientState.clear();
             RocoLedgerClientState.clear();
          });
-         ClientPlayConnectionEvents.DISCONNECT.register((ClientPlayConnectionEvents.Disconnect)(handler, client) -> SystemSwitches.clearRemote());
+         ClientPlayConnectionEvents.DISCONNECT.register((ClientPlayConnectionEvents.Disconnect)(handler, client) -> {SystemSwitches.clearRemote(); com.globalbattle.client.ModeEffectsClient.clear(); com.globalbattle.client.SummaryModeDataAdapter.setViewedMode(null);});
          GlobalBattleCoreMod.LOGGER.info("[Rocomon] 客户端能量同步已就绪。");
          GlobalBattleCoreMod.LOGGER.info("[Rocomon] 客户端段位同步已就绪。");
          GlobalBattleCoreMod.LOGGER.info("[Rocomon] 客户端全场状态同步已就绪。");

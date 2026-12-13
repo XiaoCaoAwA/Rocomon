@@ -6,8 +6,6 @@
   markMaxStacks: 99,
   onSideStart(side) {
     const gateNow = side.battle.dex.conditions.get("rocoenergy");
-    if (gateNow && gateNow.exists && typeof gateNow.rocoOn === "function"
-        && gateNow.rocoOn() === false) return false;
     this.effectState.stacks = 1;
     this.add("-sidestart", side, this.effect.name, 1);
   },

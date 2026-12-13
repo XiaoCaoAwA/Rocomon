@@ -26,7 +26,17 @@ public abstract class ShowdownEnergyCaptureMixin {
    )
    private static String globalbattle$capture(String message, PokemonBattle battle) {
       RocoGateSync.sync(battle);
-      String stripped = EnergySync.capture(battle, message);
+      String stripped = message;
+      if(stripped!=null && stripped.contains("|debug|gbrocostat|")) {
+         java.util.List<String> keep=new java.util.ArrayList<>();
+         for(String line:stripped.split("\\n")) {
+            if(line.contains("|debug|gbrocostat|")) com.globalbattle.battle.StageSync.observe(battle,line);
+            else keep.add(line);
+         }
+         stripped=String.join("\n",keep);
+      }
+      stripped = com.globalbattle.battle.MarkSnapshotSync.capture(battle, stripped);
+      stripped = EnergySync.capture(battle, stripped);
       stripped = RocoLedgerSync.capture(battle, stripped);
       if (stripped != message && globalbattle$captureLog < 3) {
          ++globalbattle$captureLog;

@@ -7,14 +7,15 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
-public record BattleMarksS2CPayload(List<SideMarks> sides) implements CustomPacketPayload {
-   public static final ResourceLocation PAYLOAD_ID = ResourceLocation.fromNamespaceAndPath("globalbattle", "marks");
+public record BattleMarksS2CPayload(java.util.UUID battleId, List<SideMarks> sides) implements CustomPacketPayload {
+   public static final ResourceLocation PAYLOAD_ID = ResourceLocation.fromNamespaceAndPath("globalbattle", "marks_v2");
    public static final CustomPacketPayload.Type<BattleMarksS2CPayload> ID;
    private static final int MAX_SIDES = 8;
    private static final int MAX_MARKS = 32;
    public static final StreamCodec<FriendlyByteBuf, BattleMarksS2CPayload> CODEC;
 
    private void write(FriendlyByteBuf buf) {
+      buf.writeUUID(this.battleId);
       buf.writeVarInt(this.sides.size());
 
       for(SideMarks side : this.sides) {
@@ -31,6 +32,7 @@ public record BattleMarksS2CPayload(List<SideMarks> sides) implements CustomPack
    }
 
    private static BattleMarksS2CPayload read(FriendlyByteBuf buf) {
+      java.util.UUID battleId=buf.readUUID();
       int sideCount = clamp(buf.readVarInt(), 0, 8);
       List<SideMarks> sides = new ArrayList(Math.max(1, sideCount));
 
@@ -46,7 +48,7 @@ public record BattleMarksS2CPayload(List<SideMarks> sides) implements CustomPack
          sides.add(new SideMarks(sideId, marks));
       }
 
-      return new BattleMarksS2CPayload(sides);
+      return new BattleMarksS2CPayload(battleId, sides);
    }
 
    private static int clamp(int v, int lo, int hi) {

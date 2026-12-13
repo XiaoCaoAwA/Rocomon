@@ -1,9 +1,0 @@
-{
-  "pokemons": ["Huadie"],
-  "showdown_form_change_id": "huajianmaomao",
-  "aspect_conditions": {
-    "apply": {"aspects": ["huajianstage=maomao"]},
-    "revert": {"aspects": ["huajianstage=huadie"]}
-  },
-  "effect": "huajian_instant"
-}

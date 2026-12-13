@@ -1,6 +1,8 @@
 package com.globalbattle.data;
 
 import com.globalbattle.GlobalBattleCoreMod;
+import com.globalbattle.rules.SystemSwitches;
+import com.globalbattle.rules.ModeProfileResolver.Mode;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -47,6 +49,7 @@ public final class RocoScripts {
    public static void refresh(ResourceManager rm) {
       if (rm != null) {
          if (rm != stamp) {
+            ModeDataPacks.reload(rm);
             stamp = rm;
             MARKS.clear();
             LEDGERS.clear();
@@ -96,12 +99,16 @@ public final class RocoScripts {
    }
 
    public static MoveMeta move(String id) {
+      return move(id, SystemSwitches.rocoBattleSystem() ? Mode.ROCO : Mode.POKEMON);
+   }
+
+   public static MoveMeta move(String id, Mode mode) {
       if (id != null && !id.isEmpty()) {
          ResourceManager rm = stamp;
          String key = rmKey(rm, id);
          Optional<MoveMeta> hit = (Optional)MOVES.get(key);
          if (hit == null) {
-            hit = Optional.ofNullable(readMove(rm, id));
+            hit = Optional.ofNullable(readMove(rm, id, mode));
             MOVES.put(key, hit);
          }
 
@@ -112,13 +119,17 @@ public final class RocoScripts {
    }
 
    public static AbilityMeta ability(String id) {
+      return ability(id, SystemSwitches.rocoBattleSystem() ? Mode.ROCO : Mode.POKEMON);
+   }
+
+   public static AbilityMeta ability(String id, Mode mode) {
       if (id != null && !id.isEmpty()) {
          String key0 = id.toLowerCase(Locale.ROOT);
          ResourceManager rm = stamp;
          String key = rmKey(rm, key0);
          Optional<AbilityMeta> hit = (Optional)ABILITIES.get(key);
          if (hit == null) {
-            hit = Optional.ofNullable(readAbility(rm, key0));
+            hit = Optional.ofNullable(readAbility(rm, key0, mode));
             ABILITIES.put(key, hit);
          }
 
@@ -159,8 +170,8 @@ public final class RocoScripts {
       }
    }
 
-   private static MoveMeta readMove(ResourceManager rm, String id) {
-      String body = script(rm, "moves/", JAR_MOVE_DIRS, id);
+   private static MoveMeta readMove(ResourceManager rm, String id, Mode mode) {
+      String body = script(rm, "moves/", JAR_MOVE_DIRS, id, mode);
       if (body == null) {
          return null;
       } else {
@@ -174,8 +185,8 @@ public final class RocoScripts {
       }
    }
 
-   private static AbilityMeta readAbility(ResourceManager rm, String id) {
-      String body = script(rm, "abilities/", JAR_ABILITY_DIRS, id);
+   private static AbilityMeta readAbility(ResourceManager rm, String id, Mode mode) {
+      String body = script(rm, "abilities/", JAR_ABILITY_DIRS, id, mode);
       if (body == null) {
          return null;
       } else {
@@ -187,9 +198,26 @@ public final class RocoScripts {
       }
    }
 
-   private static String script(ResourceManager rm, String dir, String[] jarDirs, String id) {
+   private static String script(ResourceManager rm, String dir, String[] jarDirs, String id, Mode selectedMode) {
+      if (dir.equals("moves/") || dir.equals("abilities/")) {
+         String kind = dir.substring(0, dir.length() - 1);
+         var data = ModeDataPacks.mode(selectedMode == Mode.ROCO);
+         if (data.has(kind) && data.getAsJsonObject(kind).has(id)) return data.getAsJsonObject(kind).get(id).getAsString();
+         String canonical = jarScript(new String[]{"data/" + (selectedMode == Mode.ROCO ? "rocomon" : "cobblemon") + "/" + dir}, id);
+         if (canonical != null) return canonical;
+      }
+      String mode = selectedMode == Mode.ROCO ? "roco" : "pokemon";
+      String modePath = "data/rocomon/modes/" + mode + "/" + dir;
+      String modeBody = rm == null ? null : firstScript(rm, modePath, id);
+      if (modeBody == null) modeBody = jarScript(new String[]{modePath}, id);
+      if (modeBody != null) return modeBody;
+      if (selectedMode == Mode.ROCO) return script(rm, dir, jarDirs, id, Mode.POKEMON);
       String body = rm == null ? null : firstScript(rm, dir, id);
       return body != null ? body : jarScript(jarDirs, id);
+   }
+
+   private static String script(ResourceManager rm, String dir, String[] jarDirs, String id) {
+      return script(rm, dir, jarDirs, id, SystemSwitches.rocoBattleSystem() ? Mode.ROCO : Mode.POKEMON);
    }
 
    private static String jarScript(String[] dirs, String id) {
@@ -306,3 +334,4 @@ public final class RocoScripts {
       }
    }
 }
+

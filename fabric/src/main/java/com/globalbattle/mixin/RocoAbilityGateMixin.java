@@ -32,27 +32,8 @@ public abstract class RocoAbilityGateMixin {
       require = 0
    )
    private void rocomon$swapAbilityBySystem(CallbackInfoReturnable<Ability> cir) {
-      Ability cur = (Ability)cir.getReturnValue();
-      if (cur != null) {
-         Pokemon self = (Pokemon)(Object)this;
-         if (!RocoOriginalAbility.choosing()) {
-            if (!RocoOriginalAbility.manual(self)) {
-               long seed = self.getUuid() == null ? 0L : self.getUuid().getMostSignificantBits();
-               String slug = RocoAbilityMap.slugOf(self);
-               String want = RocoAbilityMap.swapFor(slug, cur.getName(), seed, ownPool(self));
-               if (want != null) {
-                  AbilityTemplate t = RocoAbilityMap.template(want);
-                  if (t != null && t != cur.getTemplate()) {
-                     Ability mapped = new Ability(t, cur.getForced(), cur.getPriority());
-                     mapped.setIndex$common(cur.getIndex());
-                     cir.setReturnValue(mapped);
-                  }
-               }
-            }
-         }
-      }
+      // ModePokemonAbilityMixin is the sole mode selector.
    }
-
    @Inject(
       method = {"initialize()Lcom/cobblemon/mod/common/pokemon/Pokemon;"},
       at = @At("TAIL"),
@@ -104,3 +85,4 @@ public abstract class RocoAbilityGateMixin {
       }
    }
 }
+

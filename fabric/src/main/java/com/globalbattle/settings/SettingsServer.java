@@ -21,15 +21,17 @@ public final class SettingsServer implements ModInitializer {
             MinecraftServer var2 = var1.server();
             ServerPlayer var3 = var1.player();
             boolean var4 = var3.hasPermissions(2) || var2.isSingleplayerOwner(var3.getGameProfile());
-            String var5 = var4 ? "个人模式与刷新设置均可修改。" : "可以修改个人模式；刷新开关由房主或管理员管理。";
+            String var5 = var4 ? "可修改个人模式与全局系统。" : "可以修改个人模式；全局系统由房主或管理员管理。";
             if (var0.apply()) {
                PlayerModes.save(var3.getUUID(), var0.roco(), var0.remember());
+               // F8 的系统选择是全局当前系统：它必须立即影响非 PVP 数据读取，
+               // 而不是只作为下一场战斗的个人偏好保存。
                if (var4) {
-                  SystemSwitches.save(SystemSwitches.rocoBattleSystemLocal(), var0.spawnRoco(), var0.spawnPokemon());
+                  SystemSwitches.save(var0.roco(), SystemSwitches.spawnsRoco(), SystemSwitches.spawnsVanilla());
                }
 
                SystemSync.observe(var2);
-               var5 = "已保存，下次普通对战生效；PvP 由条款决定。";
+               var5 = "已保存，全局系统立即生效；PVP 使用相同系统。";
             }
 
             ServerPlayNetworking.send(var3, new SettingsState(var4, PlayerModes.roco(var3.getUUID()), SystemSwitches.spawnsRoco(), SystemSwitches.spawnsVanilla(), PlayerModes.remembered(var3.getUUID()), var5));

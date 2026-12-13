@@ -58,51 +58,51 @@
     "21:batonpass",
     "27:drainingkiss",
     "34:leechlife",
-    "35:aircutter",
     "35:playrough",
+    "35:aircutter",
     "37:recover",
     "40:bugbuzz",
     "45:quiverdance",
     "49:doubleedge",
     "50:hypervoice",
     "56:moonblast",
-    "tm:acrobatics",
-    "tm:agility",
-    "tm:airslash",
-    "tm:charm",
-    "tm:dazzlinggleam",
-    "tm:drainingkiss",
-    "tm:endure",
-    "tm:energyball",
-    "tm:facade",
-    "tm:infestation",
-    "tm:irondefense",
-    "tm:lightscreen",
-    "tm:pounce",
     "tm:protect",
-    "tm:psychic",
-    "tm:psychup",
-    "tm:raindance",
-    "tm:reflect",
-    "tm:rest",
-    "tm:safeguard",
-    "tm:sleeptalk",
-    "tm:strugglebug",
     "tm:substitute",
+    "tm:rest",
+    "tm:sleeptalk",
+    "tm:facade",
+    "tm:endure",
     "tm:sunnyday",
+    "tm:raindance",
+    "tm:lightscreen",
+    "tm:reflect",
+    "tm:safeguard",
     "tm:toxic",
+    "tm:charm",
+    "tm:drainingkiss",
+    "tm:dazzlinggleam",
+    "tm:infestation",
+    "tm:strugglebug",
+    "tm:pounce",
     "tm:uturn",
+    "tm:psychup",
+    "tm:agility",
+    "tm:irondefense",
+    "tm:airslash",
+    "tm:acrobatics",
+    "tm:psychic",
+    "tm:energyball",
     "tutor:bugbite",
-    "tutor:defog",
-    "tutor:helpinghand",
     "tutor:leechlife",
-    "tutor:mimic",
-    "tutor:roost",
-    "tutor:sing",
+    "tutor:helpinghand",
     "tutor:skillswap",
-    "tutor:snore",
+    "tutor:mimic",
     "tutor:spite",
-    "tutor:tailwind"
+    "tutor:sing",
+    "tutor:snore",
+    "tutor:tailwind",
+    "tutor:defog",
+    "tutor:roost"
   ],
   "pokedex": [
     "cobblemon.species.huadie.desc"
@@ -144,9 +144,9 @@
   "forms": [
     {
       "aspects": [
-        "huadiemiaomiao"
+        "miaomiao"
       ],
-      "name": "Huadiemiaomiao",
+      "name": "Miaomiao",
       "baseScale": 1.0,
       "baseStats": {
         "hp": 49,
@@ -162,7 +162,6 @@
         "width": 0.9
       },
       "moves": [
-        "1:fangyu",
         "1:chongjian",
         "1:zhezhen",
         "1:furycutter",
@@ -254,7 +253,7 @@
         ]
       },
       "pokedex": [
-        "cobblemon.species.huadie-huadiemiaomiao.desc"
+        "cobblemon.species.huadie-miaomiao.desc"
       ]
     },
     {
@@ -277,7 +276,6 @@
         "width": 0.9
       },
       "moves": [
-        "1:fangyu",
         "1:chongjian",
         "1:zhezhen",
         "1:furycutter",
@@ -392,7 +390,6 @@
         "width": 0.9
       },
       "moves": [
-        "1:fangyu",
         "1:chongjian",
         "1:zhezhen",
         "1:furycutter",

@@ -9,9 +9,9 @@
   category: "Status",
   pp: 10,
   priority: 0,
-  /* 洛克能量能耗：不写就会掉进通用公式（那条只看威力/命中）。只攒 1 层，纯资源技 */
+
   rocoEnergy: 2,
-  rocoBattleSide: "both",  /* 归属通道：both=两套都能用 / roco=只在洛克玩法 / vanilla=只在 cobblemon 玩法 */
+  rocoBattleSide: "both",
   flags: { snatch: 1 },
   target: "self",
   type: "Rock",

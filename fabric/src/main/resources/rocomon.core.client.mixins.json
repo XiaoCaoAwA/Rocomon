@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "environment": "client",
   "client": [
+    "PokedexModeDataMixin",
+    "PokedexModeRefreshMixin",
     "BattleOverlayMarksMixin",
     "BattleGuiHoverMixin",
     "ShowdownMessageProbeMixin",
@@ -60,7 +62,10 @@
     "BattleExtrasAtlasWidthCustomTooltipMixin",
     "BattleExtrasTooltipLayoutProbeMixin",
     "BattleExtrasTooltipRocoCategoryMixin",
-    "BattleExtrasAtlasWidthEntityOverlayMixin"
+    "BattleExtrasAtlasWidthEntityOverlayMixin",
+    "RocoBattleOverlayGateMixin",
+    "ModeMoveTextMixin",
+    "ModeAbilityTextMixin"
   ],
   "injectors": {
     "defaultRequire": 0
