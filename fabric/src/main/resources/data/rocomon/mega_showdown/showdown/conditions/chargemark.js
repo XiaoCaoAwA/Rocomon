@@ -41,7 +41,9 @@
 
   onBasePower(basePower, attacker, defender, move) {
     if (move.category === "Status") return;
+    if (this.__gbRocoEnabled && !this.dex.conditions.get("rocoenergy").isBurstTurn(this,attacker)) return;
     const stacks = this.effectState.stacks || 1;
+    if (this.__gbRocoEnabled) move.rocoChargeBurst=10 * stacks;
     return basePower + 10 * stacks;
   },
 }

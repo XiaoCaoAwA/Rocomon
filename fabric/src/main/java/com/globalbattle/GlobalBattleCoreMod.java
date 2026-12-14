@@ -7,6 +7,7 @@ import com.globalbattle.battle.FormeChangeVisuals;
 import com.globalbattle.command.GlobalBattleCommand;
 import com.globalbattle.config.GlobalRulesConfig;
 import com.globalbattle.net.BattleNetworking;
+import com.globalbattle.net.CaptureBurstS2C;
 import com.globalbattle.types.RocoTypes;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -19,6 +20,18 @@ public class GlobalBattleCoreMod implements ModInitializer {
    private static volatile boolean degraded;
 
    public void onInitialize() {
+      BloodlinePotions.init();
+      ArcaneCauldronBlock.register();
+      com.globalbattle.items.WishingStars.register();
+      GuluBalls.register();
+      CaptureBurstS2C.register();
+      com.globalbattle.net.WishImpactS2C.register();
+      com.globalbattle.net.ChromaUvSync.register();
+      WildChroma.register();
+      com.globalbattle.battle.PollutionBattle.init();
+      SkillStones.init();
+      com.globalbattle.battle.RocoEffectLog.init();
+      com.globalbattle.net.Wish.init();
       LOGGER.info("[Rocomon] 全局战斗核心加载中(Cobblemon 1.8.x 适配)...");
 
       try {

@@ -3,18 +3,17 @@
 
   markPolarity: "positive",
   markKind: "mark",
-  markMaxStacks: 10,
+  markMaxStacks: 99,
   markWikiId: "830022",
 
-  markStackTotal(sourceEffect, current) {
-    const cap = this.markMaxStacks || 99;
+  markStackTotal(sourceEffect, current, side) {
+    const cap = side.battle.__gbRocoEnabled ? this.markMaxStacks : 10;
     const want = (sourceEffect && sourceEffect.rocoMarkStacks) || this.markTakeoverStacks || 1;
     return Math.min(cap, (current || 0) + want);
   },
 
   onSideStart(side, source, sourceEffect) {
 
-    const gateNow = side.battle.dex.conditions.get("rocoenergy");
     const cond = side.battle.dex.conditions.get("rocoenergy");
     if (cond.exists && cond.installBothSides) {
       cond.installBothSides(side.battle, side.active[0] || side.pokemon[0]);
@@ -27,15 +26,15 @@
             && other.markPolarity === this.effect.markPolarity) side.removeSideCondition(other.id);
       }
     }
-    this.effectState.stacks = this.effect.markStackTotal(sourceEffect, 0);
+    this.effectState.stacks = this.effect.markStackTotal(sourceEffect, 0, side);
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
   },
 
   onSideRestart(side, source, sourceEffect) {
 
-    const gateNow = side.battle.dex.conditions.get("rocoenergy");
-    if (this.effectState.stacks >= this.effect.markMaxStacks) return false;
-    this.effectState.stacks = this.effect.markStackTotal(sourceEffect, this.effectState.stacks);
+    const next = this.effect.markStackTotal(sourceEffect, this.effectState.stacks, side);
+    if (next <= this.effectState.stacks) return false;
+    this.effectState.stacks = next;
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
     return true;
   },

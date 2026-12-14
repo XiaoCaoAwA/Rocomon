@@ -51,6 +51,9 @@ public final class MarkCatalog {
             case "buff" -> {
                return MarkCatalog.Kind.BUFF;
             }
+            case "ability" -> {
+               return MarkCatalog.Kind.ABILITY;
+            }
             default -> {
                return MarkCatalog.Kind.MARK;
             }
@@ -80,6 +83,22 @@ public final class MarkCatalog {
       return entry(id) != null;
    }
 
+   /** The engine also reports one-shot effects for the combat log. These
+    * must not occupy a HUD cell or expose move-specific counters to rivals. */
+   public static boolean includeInSnapshot(String id, int value) {
+      return switch (id) {
+         case "wingcount", "instantcharge", "huadiweilao", "jiewang", "rumeng",
+               "pofang", "combodouble", "chongzu" -> false;
+         case "reshenbase" -> value == 2;
+         case "reshen" -> value == 4;
+         default -> true; // includes the non-visual moonhidden and freezeline metadata
+      };
+   }
+
+   public static boolean showChip(String id, int value) {
+      return !"moonhidden".equals(id) && !"freezeline".equals(id) && includeInSnapshot(id, value);
+   }
+
    public static boolean isMarkBroadcast(Component message) {
       if (message != null) {
          ComponentContents var2 = message.getContents();
@@ -96,7 +115,8 @@ public final class MarkCatalog {
                   }
 
                   String id = tail.substring(dot + 1);
-                  return tracks(id) || RocoScripts.ledger(id);
+                  return tracks(id) || RocoScripts.ledger(id)
+                          || ("immortalwait".equals(id) && com.globalbattle.rules.SystemSwitches.rocoBattleSystem());
                }
             }
 
@@ -174,8 +194,11 @@ public final class MarkCatalog {
       put("buildupmark", MarkCatalog.Polarity.POSITIVE, "buildupmark");
       put("chargemark", MarkCatalog.Polarity.POSITIVE, "chargemark");
       put("dragonbitemark", MarkCatalog.Polarity.POSITIVE, "dragonbitemark");
+      put("fengxianmark", MarkCatalog.Polarity.POSITIVE, "fengxianmark");
       put("photosynthesismark", MarkCatalog.Polarity.POSITIVE, "photosynthesismark");
-      put("partnermark", MarkCatalog.Polarity.POSITIVE, "partnermark");
+      put("partnermark", MarkCatalog.Polarity.POSITIVE, "partnermark", MarkCatalog.Kind.ABILITY);
+      put("keqiu", MarkCatalog.Polarity.NEUTRAL, "keqiu", MarkCatalog.Kind.ABILITY);
+      put("beimin", MarkCatalog.Polarity.POSITIVE, "beimin", MarkCatalog.Kind.ABILITY);
       put("sproutmark", MarkCatalog.Polarity.POSITIVE, "sproutmark");
       put("wetmark", MarkCatalog.Polarity.POSITIVE, "wetmark");
       put("windrisemark", MarkCatalog.Polarity.POSITIVE, "windrisemark");
@@ -204,7 +227,8 @@ public final class MarkCatalog {
    public static enum Kind {
       MARK,
       DEBUFF,
-      BUFF;
+      BUFF,
+      ABILITY;
    }
 
    private static final class Entry {

@@ -105,7 +105,7 @@ public final class RocoScripts {
    public static MoveMeta move(String id, Mode mode) {
       if (id != null && !id.isEmpty()) {
          ResourceManager rm = stamp;
-         String key = rmKey(rm, id);
+         String key = mode.name() + "/" + rmKey(rm, id);
          Optional<MoveMeta> hit = (Optional)MOVES.get(key);
          if (hit == null) {
             hit = Optional.ofNullable(readMove(rm, id, mode));
@@ -201,8 +201,8 @@ public final class RocoScripts {
    private static String script(ResourceManager rm, String dir, String[] jarDirs, String id, Mode selectedMode) {
       if (dir.equals("moves/") || dir.equals("abilities/")) {
          String kind = dir.substring(0, dir.length() - 1);
-         var data = ModeDataPacks.mode(selectedMode == Mode.ROCO);
-         if (data.has(kind) && data.getAsJsonObject(kind).has(id)) return data.getAsJsonObject(kind).get(id).getAsString();
+         String packed = ModeDataPacks.script(kind, id, selectedMode == Mode.ROCO);
+         if (packed != null) return packed;
          String canonical = jarScript(new String[]{"data/" + (selectedMode == Mode.ROCO ? "rocomon" : "cobblemon") + "/" + dir}, id);
          if (canonical != null) return canonical;
       }

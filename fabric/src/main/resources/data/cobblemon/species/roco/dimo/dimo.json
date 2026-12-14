@@ -15,7 +15,7 @@
   ],
   "aspects": [],
   "eggGroups": [
-    "grass"
+    "undiscovered"
   ],
   "eggCycles": 20,
   "catchRate": 60,
@@ -35,7 +35,7 @@
   "weight": 625,
   "hitbox": {
     "fixed": false,
-    "height": 0.79,
+    "height": 0.9,
     "width": 0.66
   },
   "implemented": true,
@@ -43,17 +43,25 @@
     "roco"
   ],
   "moves": [
-    "1:guangzhimao",
-    "4:shanguangdan",
-    "8:maichongguangxian",
-    "12:guangqiu",
-    "16:shanguang",
-    "20:shanguangchongji",
-    "24:toushe",
-    "28:zhexianchongji",
-    "32:hongguangchongji",
-    "36:guangren",
-    "40:tianguang",
+    "1:mengliezhuangji",
+    "1:fangyu",
+    "1:shanguang",
+    "7:mofazengxiao",
+    "9:guangqiu",
+    "11:huoyanjian",
+    "13:lianglianzengxiao",
+    "16:jitu",
+    "19:chaoyong",
+    "22:chaodao",
+    "27:shanguangchongji",
+    "30:manfanshe",
+    "32:bingzhua",
+    "34:resha",
+    "36:nianlipengzhang",
+    "40:fangqing",
+    "42:guopu",
+    "47:guangren",
+    "48:zheshe",
     "1:tackle",
     "1:protect",
     "1:fairywind",
@@ -180,29 +188,20 @@
     "tutor:knockoff",
     "tutor:snarl",
     "tutor:spiritbreak",
-    "1:fangqing"
+    "1:guangzhimao",
+    "4:shanguangdan",
+    "8:maichongguangxian",
+    "32:hongguangchongji"
   ],
   "pokedex": [
     "cobblemon.species.dimo.desc"
   ],
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "53-73",
-          "SKILL": "40-60",
-          "SPEED": "67-87",
-          "STAMINA": "78-98",
-          "JUMP": "27-47"
-        }
+  "shoulderMountable": true,
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.073
       }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
+    }
   }
 }

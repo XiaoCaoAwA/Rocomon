@@ -21,6 +21,9 @@
   },
 
   isMarkImmune(side) {
+    if (side.battle.__gbRocoEnabled === true) {
+      return side.active.every((p) => !p || !p.hp || this.isImmunePokemon(p));
+    }
     return side.active.filter(Boolean).some((pokemon) => this.isImmunePokemon(pokemon));
   },
 
@@ -62,8 +65,10 @@
     const at = this.effect.markTriggerAt;
     for (const pokemon of side.active) {
       if (!pokemon || !pokemon.hp) continue;
+      if (this.__gbRocoEnabled === true && this.effect.isImmunePokemon(pokemon)) continue;
 
-      this.damage(Math.max(1, Math.floor(pokemon.maxhp * this.effect.markPercent / 100)), pokemon, pokemon, this.effect);
+      const damage = this.dex.conditions.get("rocochart").statusDamage(this, pokemon, "rocoelectric", this.effect.markPercent);
+      this.damage(damage, pokemon, pokemon, this.effect);
     }
     const left = Math.max(0, (this.effectState.stacks || 0) - at);
     if (!left) {

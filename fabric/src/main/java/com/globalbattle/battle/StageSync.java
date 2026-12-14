@@ -94,6 +94,21 @@ public final class StageSync {
 
    }
 
+   // Called by the timed Roco instruction itself. Requeuing from here would
+   // put the stat change after the remainder of the turn.
+   static void applyRoco(PokemonBattle battle, String slot, String stat, int value) {
+      synchronized (BY_BATTLE) {
+         table(battle).computeIfAbsent("roco:" + slot, key -> new LinkedHashMap<>()).put(stat, clamp(value));
+      }
+      if (!battle.getPlayers().isEmpty()) push(battle);
+   }
+
+   static int rocoStage(PokemonBattle battle, String slot, String stat) {
+      synchronized (BY_BATTLE) {
+         return table(battle).getOrDefault("roco:" + slot, Map.of()).getOrDefault(stat, 0);
+      }
+   }
+
    private static int handle(PokemonBattle var0, String var1) {
       int custom = var1.indexOf("|debug|gbrocostat|");
       if(custom>=0) {

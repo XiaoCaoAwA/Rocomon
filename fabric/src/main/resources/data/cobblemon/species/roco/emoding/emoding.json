@@ -16,11 +16,12 @@
   "aspects": [],
   "baseExperienceYield": 68,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 150,
   "eggCycles": 20,
   "eggGroups": [
-    "field"
+    "flying",
+    "fairy"
   ],
   "evYield": {
     "attack": 1,
@@ -35,16 +36,27 @@
   "weight": 440,
   "hitbox": {
     "fixed": false,
-    "height": 0.6,
-    "width": 0.5
+    "height": 1.2,
+    "width": 0.6
   },
   "implemented": true,
   "labels": [
     "roco"
   ],
   "moves": [
-    "1:chengfeng",
     "1:mozua",
+    "1:chengfeng",
+    "6:zhuanao",
+    "8:fangyu",
+    "10:tanlan",
+    "13:yingzhao",
+    "20:siyao",
+    "23:anxiangcaozuo",
+    "29:jifengci",
+    "30:shanfeng",
+    "37:chenhuodajie",
+    "38:antuxi",
+    "40:longjuanfeng",
     "1:assurance",
     "1:tailwind",
     "6:scratch",
@@ -115,11 +127,22 @@
         "key": "cobblemon:land/horse",
         "rideSounds": [],
         "stats": {
-          "ACCELERATION": "50-70",
-          "SKILL": "40-60",
-          "SPEED": "60-80",
-          "STAMINA": "56-76",
-          "JUMP": "16-36"
+          "ACCELERATION": "60-80",
+          "SKILL": "35-55",
+          "SPEED": "55-75",
+          "STAMINA": "51-71",
+          "JUMP": "62-82"
+        }
+      },
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "60-80",
+          "SKILL": "35-55",
+          "SPEED": "55-75",
+          "STAMINA": "51-71",
+          "JUMP": "62-82"
         }
       }
     },
@@ -128,5 +151,17 @@
         "locator": "seat_1"
       }
     ]
+  },
+  "behaviour": {
+    "moving": {
+      "fly": {
+        "canFly": true,
+        "flySpeedHorizontal": "0.285"
+      },
+      "walk": {
+        "canWalk": true,
+        "walkSpeed": 0.16
+      }
+    }
   }
 }

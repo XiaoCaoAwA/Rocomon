@@ -3,7 +3,8 @@ package com.globalbattle.battle;
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.globalbattle.net.SystemSyncS2CPayload;
-import com.globalbattle.settings.BattleSystemAccess;
+import com.globalbattle.settings.LoadoutSync;
+import com.globalbattle.settings.ModePolicy;
 import com.globalbattle.settings.PlayerModes;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -25,21 +26,25 @@ public final class SystemSync {
    }
 
    public static void observe(MinecraftServer var0) {
-      HashSet var1 = new HashSet();
+      HashSet<UUID> var1 = new HashSet<>();
 
       for(ServerPlayer var3 : var0.getPlayerList().getPlayers()) {
          UUID var4 = var3.getUUID();
          var1.add(var4);
-         boolean var5 = value(var3);
+         PokemonBattle battle = BattleRegistry.getBattleByParticipatingPlayer(var3);
+         boolean var5 = battle == null ? PlayerModes.roco(var4) : ModePolicy.roco(battle.getFormat());
          if (!(var5 + config(var3)).equals(SENT.get(var4))) {
             push(var3, var5);
          }
+         LoadoutSync.observe(var3, var5, battle != null);
       }
 
       SENT.keySet().retainAll(var1);
+      LoadoutSync.retain(var1);
    }
 
    public static void onJoin(ServerPlayer var0) {
+      LoadoutSync.forget(var0.getUUID());
       push(var0, value(var0));
    }
 

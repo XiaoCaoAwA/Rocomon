@@ -15,10 +15,7 @@
   flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
 
   rocoOn(pokemon) {
-    const battle = pokemon && pokemon.battle;
-    if (!battle) return true;
-    const gateNow = battle.dex.conditions.get("rocoenergy");
-    return true;
+    return pokemon?.battle?.__gbRocoEnabled !== false;
   },
 
   onBasePower(basePower, attacker, defender, move) {
@@ -32,7 +29,7 @@
     const battle = attacker.battle || this.battle;
     const energy = battle.dex.conditions.get("rocoenergy");
     if (!energy.exists) return;
-    if (energy.getMoveEnergyCost(battle, attacker, move) !== 1) return;
+    if ((move.rocoPaidCost ?? energy.getMoveEnergyCost(battle, attacker, move)) !== 1) return;
     return this.chainModify(1.5, 1);
   },
 }

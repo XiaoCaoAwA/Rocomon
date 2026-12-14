@@ -35,6 +35,8 @@
     source.addVolatile("rocoshield", source, move);
     const st = source.volatiles.rocoshield;
     if (st) st.left = 0.50;
+    const c = battle.dex.conditions.get("rococounter");
+    if (c.exists) c.resolveResponse(battle, source, move);
     if (battle.canSwitch(source.side) && source.hp) source.switchFlag = move.id;
   },
 }

@@ -1,1 +1,14 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"rocomon:item/light_star"}}
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rocomon:item/light_star"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 73126
+      },
+      "model": "rocomon:item/world_tab"
+    }
+  ]
+}

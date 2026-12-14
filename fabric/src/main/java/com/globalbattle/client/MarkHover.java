@@ -2,6 +2,7 @@ package com.globalbattle.client;
 
 import com.cobblemon.mod.common.client.CobblemonResources;
 import com.globalbattle.GlobalBattleCoreMod;
+import com.globalbattle.marks.MarkCatalog;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -38,6 +39,7 @@ public final class MarkHover {
 
    public static void beginFrame() {
       CHIPS.clear();
+      hovered = null;
    }
 
    public static String hoveredId() {
@@ -71,6 +73,8 @@ public final class MarkHover {
          MutableComponent head = title(c);
          head.withStyle((s) -> s.withFont(CobblemonResources.INSTANCE.getDEFAULT_LARGE()));
          List<Component> body = wrap(tr, body(c), 170);
+         int count = layers(c);
+         if (count > 0) body.add(Component.translatable("rocomon.mark.stacks", count));
          int w = tr.width(head);
 
          for(Component line : body) {
@@ -87,10 +91,11 @@ public final class MarkHover {
          int bottom = c.y() + c.h();
          int rowLeft = c.x();
          int rowRight = c.x() + c.w();
+         boolean right = c.x() + c.w() / 2 >= screenW / 2;
 
          for(Chip o : CHIPS) {
             if (o != c) {
-               if (o.y() == c.y()) {
+               if (o.y() == c.y() && right == (o.x() + o.w() / 2 >= screenW / 2)) {
                   rowLeft = Math.min(rowLeft, o.x());
                   rowRight = Math.max(rowRight, o.x() + o.w());
                }
@@ -105,29 +110,26 @@ public final class MarkHover {
          int limit = panelBottomLimit(screenH);
          int py;
          int px;
-         if (bottom + 9 + panelH <= limit) {
-            py = bottom + 9;
+         if (bottom + gap + panelH <= limit) {
+            py = bottom + gap;
             px = c.x() + (c.w() - panelW) / 2;
          } else {
-            py = Math.max(2, Math.min(top, limit - panelH));
-            px = rowRight + 9;
-            if (px + panelW > screenW - 2) {
-               px = rowLeft - 9 - panelW;
-            }
-
-            if (px < 2) {
+            py = Math.max(margin, Math.min(top, limit - panelH));
+            px = right ? rowLeft - gap - panelW : rowRight + gap;
+            if (px < margin || px + panelW > screenW - margin) {
                px = c.x() + (c.w() - panelW) / 2;
-               py = Math.max(2, limit - panelH);
+               // A full row can leave no side space on small windows.
+               // Prefer the area above the chips to obscuring the hovered value.
+               int above = top - gap - panelH;
+               if (above < margin) above = c.y() - gap - panelH;
+               py = Math.max(margin, Math.min(above, limit - panelH));
             }
          }
 
-         if (px < 2) {
-            px = 2;
-         }
-
-         if (px + panelW > screenW - 2) {
-            px = Math.max(2, screenW - panelW - 2);
-         }
+         int minX = BattleHudLayout.edge(true, margin, py, py + panelH, screenW);
+         int maxX = BattleHudLayout.edge(false, screenW - margin, py, py + panelH, screenW) - panelW;
+         if (maxX >= minX) px = Math.clamp(px, minX, maxX);
+         else px = Math.max(margin, Math.min(px, screenW - margin - panelW));
 
          drawPanel(ctx, tr, px, py, panelW, panelH, head, body);
          String var10000 = String.valueOf(c.kind());
@@ -141,7 +143,7 @@ public final class MarkHover {
    }
 
    private static int panelBottomLimit(int screenH) {
-      return screenH - 85 - 3;
+      return screenH - ACTION_ROW_TOP - (com.globalbattle.rules.SystemSwitches.rocoBattleSystem() ? 26 : 0) - 3;
    }
 
    private static void drawHighlight(GuiGraphics ctx, Chip c) {
@@ -201,43 +203,49 @@ public final class MarkHover {
    }
 
    private static MutableComponent title(Chip c) {
-      MutableComponent var10000;
-      switch (c.kind().ordinal()) {
-         case 0 -> var10000 = Component.translatable("rocomon.mark." + c.id() + ".name");
-         case 1 -> var10000 = Component.translatable("cobblemon.ui.status." + c.id());
-         case 2 -> var10000 = Component.translatable("rocomon.stat." + c.id() + ".name");
-         case 3 -> var10000 = Component.translatable("rocomon.field." + c.id() + ".name");
-         default -> throw new MatchException((String)null, (Throwable)null);
+      if (c.kind() == Kind.MARK) {
+         var effect = MarkChipRenderer.effect(c.id());
+         if (effect != null) {
+            boolean permanent = c.id().startsWith("perm");
+            String group = effect.beneficial() ? "增益" : "减益";
+            String name = permanent ? effect.title().replaceFirst("^永久", "") : effect.title();
+            return Component.literal((permanent ? "永久" : "") + group + " · " + name);
+         }
+         var kind = MarkCatalog.kindOf(c.id());
+         String label = c.id().equals("fangqingbuff") ? "永久增益" :
+            kind == MarkCatalog.Kind.ABILITY ? "特性" : kind == MarkCatalog.Kind.DEBUFF ? "减益" :
+            kind == MarkCatalog.Kind.BUFF ? "增益" : "印记";
+         return Component.literal(label + " · ").append(Component.translatable("rocomon.mark." + c.id() + ".name"));
       }
-
-      return var10000;
+      if (c.kind() == Kind.STATUS) return Component.translatable("cobblemon.ui.status." + c.id());
+      if (c.kind() == Kind.FIELD) return Component.translatable("rocomon.field." + c.id() + ".name");
+      return Component.literal(c.value() > 0 ? "增益 · " : "减益 · ").append(statName(c));
    }
 
-   private static MutableComponent body(Chip c) {
-      switch (c.kind().ordinal()) {
-         case 0:
-            if (c.id().equals("fangqingbuff")) return Component.literal("光系技能威力 +" + (c.value() * 10) + "%（" + c.value() + "层，每层10%）。永久增益，换人保留，本场战斗结束清除。");
-            MutableComponent t = Component.translatable("rocomon.mark." + c.id() + ".desc");
-            if (c.value() > 1) {
-               return t.append(Component.translatable("rocomon.mark.stacks", new Object[]{c.value()}));
-            }
-
-            return t;
-         case 1:
-            return Component.translatable("rocomon.status." + c.id() + ".desc");
-         case 2:
-            int stage = Math.max(-99, Math.min(99, c.value()));
-            return Component.translatable("rocomon.stat.desc", new Object[]{(stage > 0 ? "+" : "-") + Math.abs(stage), rocoMultiplier(stage)});
-         case 3:
-            return Component.translatable("rocomon.field." + c.id() + ".desc");
-         default:
-            return Component.empty();
-      }
+   private static MutableComponent statName(Chip c) {
+      return Component.translatable("rocomon.stat." + c.id() + ".name");
    }
 
-   static String rocoMultiplier(int stage) {
-      int k = Math.max(1, Math.min(109, 10 + stage));
-      return k / 10 + "." + k % 10;
+   static int layers(Chip c) {
+      return switch (c.kind()) {
+         case MARK -> MarkChipRenderer.badgeLayers(c.id(), c.value());
+         case STAT -> Math.min(MarkChipRenderer.STAT_CAP, Math.abs(c.value()));
+         default -> 0;
+      };
+   }
+
+   static MutableComponent body(Chip c) {
+      return switch (c.kind()) {
+         case MARK -> {
+            var effect = MarkChipRenderer.effect(c.id());
+            if (effect == null) yield Component.translatable("rocomon.mark." + c.id() + ".desc");
+            // Only a remaining duration depends on the raw value.
+            yield Component.literal(effect.description().replace("%s", Integer.toString(c.value())));
+         }
+         case STATUS -> Component.translatable("rocomon.status." + c.id() + ".desc");
+         case STAT -> Component.translatable("rocomon.stat.desc", statName(c), c.value() > 0 ? "+" : "-");
+         case FIELD -> Component.translatable("rocomon.field." + c.id() + ".desc");
+      };
    }
 
    public static enum Kind {

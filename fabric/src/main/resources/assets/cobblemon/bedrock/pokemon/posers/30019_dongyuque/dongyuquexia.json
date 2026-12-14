@@ -1,6 +1,52 @@
 {
   "rootBone": "dongyuque",
   "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('dongyuque', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('dongyuque', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('dongyuque', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('dongyuque', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
     "standing": {
       "poseTypes": [
         "STAND",
@@ -14,8 +60,7 @@
     },
     "walking": {
       "poseTypes": [
-        "WALK",
-        "SWIM"
+        "WALK"
       ],
       "animations": [
         "q.bedrock('dongyuque', 'ground_walk')"
@@ -31,24 +76,65 @@
     },
     "hover": {
       "poseTypes": [
-        "HOVER",
-        "FLOAT"
+        "HOVER"
       ],
       "animations": [
         "q.bedrock('dongyuque', 'air_idle')"
       ]
+    },
+    "shoulder_left": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "animations": [
+        "q.bedrock('dongyuque', 'shoulder_left')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            -0.09431,
+            -1
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "animations": [
+        "q.bedrock('dongyuque', 'shoulder_right')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            -0.09431,
+            -1
+          ]
+        }
+      ]
     }
   },
-  "portraitScale": 2.1,
+  "portraitScale": 1.94,
   "portraitTranslation": [
-    -0.33,
-    -0.8,
-    0.0
+    -0.1983,
+    -0.8175,
+    0
   ],
   "profileScale": 0.8,
   "profileTranslation": [
     0.02,
     0.55,
-    0.0
+    0
+  ],
+  "profileSummaryScale": 0.8,
+  "profileSummaryTranslation": [
+    0.055,
+    0.5092,
+    0
   ]
 }

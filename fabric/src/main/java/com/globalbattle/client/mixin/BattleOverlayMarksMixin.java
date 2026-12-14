@@ -21,9 +21,11 @@ import com.globalbattle.client.FieldClientState;
 import com.globalbattle.client.FreezeBarRenderer;
 import com.globalbattle.client.MarkChipRenderer;
 import com.globalbattle.client.MarkHover;
+import com.globalbattle.client.BattleHudLayout;
 import com.globalbattle.client.RocoLedgerClientState;
 import com.globalbattle.client.StatStageSource;
 import com.globalbattle.marks.MarkCatalog;
+import com.globalbattle.net.BattleFieldS2CPayload;
 import com.globalbattle.rules.SystemSwitches;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -133,11 +135,43 @@ public abstract class BattleOverlayMarksMixin {
 
    @Inject(
       method = {"drawTile(Lnet/minecraft/client/gui/DrawContext;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V"},
+      at = @At("HEAD"), cancellable = true, order = 900
+   )
+   private void globalbattle$moonTile(GuiGraphics context, float delta, ActiveClientBattlePokemon actor,
+                                      boolean leftSide, int index, PokedexEntryProgress dexState,
+                                      boolean unknownFlag, boolean anotherFlag, boolean compact, CallbackInfo ci) {
+      if (leftSide || actor == null || actor.getBattlePokemon() == null || !SystemSwitches.rocoBattleSystem()) return;
+      ClientBattle battle = CobblemonClient.INSTANCE.getBattle();
+      if (battle == null || actor.getActorShowdownId() == null || actor.getActorShowdownId().length() < 2
+              || globalbattle$markStacks(BattleMarksClientState.of(battle.getBattleId(), actor.getPNX()), "moonhidden") == 0) return;
+      // Suppress the native identity, portrait and HP before any tile is drawn.
+      // Keep the normal slide animation so revealing the same slot never restarts it.
+      ci.cancel();
+      var type = battle.getBattleFormat().getBattleType();
+      int w = compact ? 128 : 140, h = compact ? 28 : 40;
+      int actorOffset = (Character.digit(actor.getActorShowdownId().charAt(1), 10) - 1) / 2 * 10;
+      int y = 10 + index * (compact ? 30 : 40) + (type.getActorsPerSide() - 1) * 10 - actorOffset;
+      int screen = context.guiWidth();
+      actor.setInvisibleX(screen);
+      actor.setXDisplacement(screen - w - 12 - 4 * (type.getSlotsPerActor() - index - 1));
+      actor.animate(delta);
+      int x = (int)actor.getXDisplacement(), cy = y + h / 2;
+      context.fill(x + 2, y, x + w - 2, y + h, 0xEF181D30);
+      context.fill(x, y + 2, x + w, y + h - 2, 0xFF252A43);
+      context.fill(x + 3, y + 2, x + w - 3, y + 3, 0xFF60658A);
+      context.fill(x + w - 4, y + 4, x + w - 2, y + h - 4, 0xFFB1B9FB);
+      var font = Minecraft.getInstance().font;
+      var text = net.minecraft.network.chat.Component.translatableWithFallback("rocomon.battle.moonhidden", "月陨星 · 信息隐藏");
+      context.drawCenteredString(font, text, x + w / 2, cy - font.lineHeight / 2, 0xFFE7E8FF);
+   }
+
+   @Inject(
+      method = {"drawTile(Lnet/minecraft/client/gui/DrawContext;FLcom/cobblemon/mod/common/client/battle/ActiveClientBattlePokemon;ZILcom/cobblemon/mod/common/api/pokedex/PokedexEntryProgress;ZZZ)V"},
       at = @At("TAIL")
    )
    private void globalbattle$drawMarkRow(GuiGraphics context, float opacity, ActiveClientBattlePokemon actor, boolean leftSide, int index, PokedexEntryProgress dexState, boolean unknownFlag, boolean anotherFlag, boolean compact, CallbackInfo ci) {
-      if (index == 0) {
-         if (actor != null) {
+      if (index == 0 || SystemSwitches.rocoBattleSystem()) {
+         if (actor != null && (index == 0 || actor.getBattlePokemon() != null)) {
             try {
                String sideId = actor.getActorShowdownId();
                if (sideId == null || sideId.length() < 2) {
@@ -149,10 +183,17 @@ public abstract class BattleOverlayMarksMixin {
                   return;
                }
 
-               globalbattle$dumpMirror(battle, sideId);
+               List<BattleMarksClientState.View> marks = BattleMarksClientState.of(sideId);
+               int freezeStacks = globalbattle$markStacks(marks, "freezemark");
                int actorsPerSide = battle.getBattleFormat().getBattleType().getActorsPerSide();
+               // The opponent's tiles are reversed. Resolve personal effects by battle slot.
+               String slot = actorsPerSide == 1 && compact ? actor.getPNX() : EnergyClientState.slotOf(sideId, 0);
+               List<BattleMarksClientState.View> personal = SystemSwitches.rocoBattleSystem() ? BattleMarksClientState.of(slot) : List.of();
+               boolean partner = compact && globalbattle$markStacks(personal, "partnermark") > 0;
+               if (index != 0 && freezeStacks == 0 && !partner) return;
+               globalbattle$dumpMirror(battle, sideId);
                int actorOffset = (Character.digit(sideId.charAt(1), 10) - 1) / 2 * 10;
-               int tileY = 10 + (leftSide ? actorOffset : (actorsPerSide - 1) * 10 - actorOffset);
+               int tileY = 10 + index * (compact ? 30 : 40) + (leftSide ? actorOffset : (actorsPerSide - 1) * 10 - actorOffset);
                int tileX = (int)actor.getXDisplacement();
                int tileW = compact ? 128 : 140;
                int tileH = compact ? 28 : 40;
@@ -162,19 +203,40 @@ public abstract class BattleOverlayMarksMixin {
                int rowY = tileY + tileH + 2;
                int anchorX = leftSide ? rowX : rowX + portraitD;
                boolean rightAligned = !leftSide;
-               int statusY = rowY + 18 + 2;
-               int statY = statusY + 18 + 2;
+               boolean roco = SystemSwitches.rocoBattleSystem();
+               var window = Minecraft.getInstance().getWindow();
+               boolean shortPanel = roco && rowY + 22 + 78 + 114 > window.getGuiScaledHeight();
+               // On short screens start the first row next to the energy badge.
+               int step = shortPanel ? 19 : 20;
+               int shift = !roco ? 0 : shortPanel ? -2 : 22;
+               int statusY = rowY + step;
+               int statY = statusY + step;
+               int width = window.getGuiScaledWidth();
+               anchorX = BattleHudLayout.edge(leftSide, anchorX, rowY + shift, statY + shift + (roco ? step : 0) + 18, width);
                logGeometryOnce(sideId, leftSide, index, compact, actorsPerSide, actor.getXDisplacement(), tileY, tileW, tileH);
-               List<BattleMarksClientState.View> marks = BattleMarksClientState.of(sideId);
                String status = SystemSwitches.rocoBattleSystem() ? globalbattle$statusName(actor) : null;
-               int freezeStacks = globalbattle$markStacks(marks, "freezemark");
                ClientBattlePokemon shown = actor.getBattlePokemon();
                float maxHp = shown == null ? 0.0F : shown.getMaxHp();
                float hpRatio = shown == null ? 0.0F : (shown.isHpFlat() ? shown.getHpValue() / maxHp : shown.getHpValue());
                Species shownSpecies = shown == null ? null : shown.getSpecies();
-               boolean freezeImmune = freezeStacks > 0 && MarkCatalog.immuneOnField("freezemark", shownSpecies);
-               int barStacks = freezeImmune ? 0 : freezeStacks;
-               int freezeCells = FreezeBarRenderer.draw(context, tileX, tileY, leftSide, compact, barStacks, hpRatio);
+               int line = globalbattle$markStacks(personal, "freezeline");
+               float freezePercent = FreezeBarRenderer.ratio(freezeStacks, line,
+                     line == 0 && freezeStacks > 0 && MarkCatalog.immuneOnField("freezemark", shownSpecies));
+               boolean freezeImmune = freezeStacks > 0 && freezePercent == 0;
+               int freezeCells = FreezeBarRenderer.draw(context, tileX, tileY, leftSide, compact, freezePercent, hpRatio);
+               // In doubles the shared rows are drawn only once. Pin this ability to its holder.
+               if (partner && hpRatio > 0) {
+                  int x = leftSide ? tileX + tileW + MarkChipRenderer.GAP : tileX - MarkChipRenderer.GAP;
+                  int y = tileY + (tileH - MarkChipRenderer.ROW_H) / 2;
+                  for (BattleMarksClientState.View v : personal) {
+                     if ("partnermark".equals(v.id())) {
+                        MarkChipRenderer.drawRow(context, x, y, List.of(v), null, null, rightAligned, globalbattle$chips);
+                        break;
+                     }
+                  }
+               }
+               // Every tile has its own freeze bar. Side-wide badges are drawn once.
+               if (index != 0) return;
                StringBuilder types = new StringBuilder();
                if (shownSpecies != null) {
                   for(ElementalType t : shownSpecies.getTypes()) {
@@ -189,10 +251,9 @@ public abstract class BattleOverlayMarksMixin {
                }
 
                if ((freezeCells > 0 || freezeImmune) && (Integer)globalbattle$freezeLog.merge(sideId, 1, Integer::sum) <= 2) {
-                  GlobalBattleCoreMod.LOGGER.info("[Rocomon] 冻结条 side={} 层={} 免疫={} 种={} 系={} 免={} 冻={}% 血={}/{} flat={} 卡=({},{}) 位置={} 条=({},{}) 画了 {} 格 ={} 实像素 compact={}", new Object[]{sideId, freezeStacks, freezeImmune, shownSpecies == null ? "?" : shownSpecies.getName(), types.toString(), MarkCatalog.immuneTypeOf("freezemark"), FreezeBarRenderer.ratio(barStacks), shown == null ? "?" : shown.getHpValue(), maxHp, shown == null ? "?" : shown.isHpFlat(), tileX, tileY, leftSide ? "(我方)" : "(对面)", tileX + (compact ? (leftSide ? 26 : 5) : (leftSide ? 38 : 5)), tileY + (compact ? 16 : 22), freezeCells, freezeCells * FreezeBarRenderer.pixelsPerGuiUnit(), compact});
+                  GlobalBattleCoreMod.LOGGER.info("[Rocomon] 冻结条 side={} 层={} 免疫={} 种={} 系={} 免={} 冻={}% 血={}/{} flat={} 卡=({},{}) 位置={} 条=({},{}) 画了 {} 格 ={} 实像素 compact={}", new Object[]{sideId, freezeStacks, freezeImmune, shownSpecies == null ? "?" : shownSpecies.getName(), types.toString(), MarkCatalog.immuneTypeOf("freezemark"), freezePercent, shown == null ? "?" : shown.getHpValue(), maxHp, shown == null ? "?" : shown.isHpFlat(), tileX, tileY, leftSide ? "(我方)" : "(对面)", tileX + (compact ? (leftSide ? 26 : 5) : (leftSide ? 38 : 5)), tileY + (compact ? 16 : 22), freezeCells, freezeCells * FreezeBarRenderer.pixelsPerGuiUnit(), compact});
                }
 
-               String slot = EnergyClientState.slotOf(sideId, index);
                Map<String, Integer> stages = StatStageSource.forSlot(SystemSwitches.rocoBattleSystem() ? slot : "roco:" + slot);
                String from = "roco";
                if (stages.isEmpty() && SystemSwitches.rocoBattleSystem()) {
@@ -200,15 +261,18 @@ public abstract class BattleOverlayMarksMixin {
                   from = "cobblemon";
                }
 
-               int shift = SystemSwitches.rocoBattleSystem() ? 22 : 0;
                EnergyClientState.Snap e = EnergyClientState.forSlot(sideId, index, leftSide);
                int badgeY = rowY - 2;
-               int badgeX = leftSide ? tileX + portraitInset : tileX + tileW - portraitInset - 22;
+               int badgeEdge = BattleHudLayout.edge(leftSide, leftSide ? rowX : rowX + portraitD, badgeY, badgeY + 22, width);
+               int badgeX = leftSide ? badgeEdge : badgeEdge - 22;
+               int markX = shortPanel ? (leftSide ? Math.max(anchorX, badgeEdge + 61) : Math.min(anchorX, badgeEdge - 61)) : anchorX;
                if (SystemSwitches.rocoBattleSystem()) EnergyUiRenderer.drawBadge(context, badgeX, badgeY, e.energy(), e.max(), e.pending(), !leftSide);
                List<BattleMarksClientState.View> markRow = new ArrayList(marks.size());
                List<BattleMarksClientState.View> statusRow = new ArrayList();
 
                for(BattleMarksClientState.View v : marks) {
+                  if (!MarkCatalog.showChip(v.id(), v.stacks())) continue;
+                  if (freezeImmune && "freezemark".equals(v.id())) continue;
                   if (MarkCatalog.kindOf(v.id()) == MarkCatalog.Kind.MARK) {
                      markRow.add(v);
                   } else {
@@ -216,9 +280,13 @@ public abstract class BattleOverlayMarksMixin {
                   }
                }
 
+               for (BattleMarksClientState.View v : personal) {
+                  if (MarkCatalog.showChip(v.id(), v.stacks()) && !(partner && "partnermark".equals(v.id()))) statusRow.add(v);
+               }
                FieldClientState.Current field = FieldClientState.current();
-               String fieldId = field.present() ? field.id() : null;
-               if (marks.isEmpty() && status == null && fieldId == null) {
+               // Weather is already shown by Cobblemon's WeatherInstruction.
+               String fieldId = field.present() && BattleFieldS2CPayload.TERRAIN.equals(field.kind()) ? field.id() : null;
+               if (marks.isEmpty() && statusRow.isEmpty() && status == null && fieldId == null) {
                   if (BattleMarksClientState.everReceived() && (Integer)globalbattle$emptyLog.merge(sideId, 1, Integer::sum) <= 2) {
                      GlobalBattleCoreMod.LOGGER.info("[Rocomon] 印记行为空 side={}", sideId);
                   }
@@ -236,7 +304,7 @@ public abstract class BattleOverlayMarksMixin {
                      var10000.info("[Rocomon] chip 行 side={} 锚点={} 印记行={} 印记清单={} 状态行={} 状态清单={} 状态={} 全场={} 能量条={}", var10002);
                   }
 
-                  MarkChipRenderer.drawRow(context, anchorX, rowY + shift, markRow, (String)null, (String)null, rightAligned, globalbattle$chips);
+                  MarkChipRenderer.drawRow(context, markX, rowY + shift, markRow, (String)null, (String)null, rightAligned, globalbattle$chips);
                   MarkChipRenderer.drawRow(context, anchorX, statusY + shift, statusRow, status, fieldId, rightAligned, globalbattle$chips);
                   if (fieldId != null && globalbattle$fieldLog < 3) {
                      ++globalbattle$fieldLog;
@@ -245,7 +313,7 @@ public abstract class BattleOverlayMarksMixin {
                }
 
                int statCells = MarkChipRenderer.drawStatRow(context, anchorX, statY + shift, stages, rightAligned, globalbattle$chips);
-               if (SystemSwitches.rocoBattleSystem()) MarkChipRenderer.drawStatRow(context, anchorX, statY + shift + 20, StatStageSource.forSlot("roco:" + slot), rightAligned, globalbattle$chips);
+               if (SystemSwitches.rocoBattleSystem()) MarkChipRenderer.drawStatRow(context, anchorX, statY + shift + step, StatStageSource.forSlot("roco:" + slot), rightAligned, globalbattle$chips);
                if (globalbattle$statRowLog < 6 && !stages.equals(globalbattle$lastStatLog.get(leftSide))) {
                   ++globalbattle$statRowLog;
                   globalbattle$lastStatLog.put(leftSide, new LinkedHashMap(stages));
@@ -267,6 +335,7 @@ public abstract class BattleOverlayMarksMixin {
       at = @At("HEAD")
    )
    private void globalbattle$beginFrame(GuiGraphics context, DeltaTracker counter, CallbackInfo ci) {
+      BattleHudLayout.beginFrame();
       MarkHover.beginFrame();
       globalbattle$resetIfNewBattle();
    }

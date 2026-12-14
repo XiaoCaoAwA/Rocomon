@@ -32,7 +32,7 @@ repositories {
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
-    modCompileOnly files("libs/cobblemon-fabric-1.8.2+1.21.1.jar")
+    modCompileOnly files(findProperty("cobblemonJar") ?: "libs/cobblemon-fabric-1.8.2+1.21.1.jar")
     modCompileOnly "maven.modrinth:SszvX85I:TKdAixuR"
     modCompileOnly "com.terraformersmc:modmenu:11.0.3"
     compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.kotlin_version}"
@@ -46,6 +46,16 @@ dependencies {
 
 processResources {
     inputs.property 'version', project.version
+
+    // Mega Showdown joins all input lines with spaces before evaluating them.
+    // A line comment then hides the rest of the object at world load.
+    filesMatching('data/*/mega_showdown/showdown/**/*.js') { entry ->
+        entry.file.eachLine('UTF-8') { line, number ->
+            if (line.trim().startsWith('//')) {
+                throw new GradleException("${entry.path}:${number} use a block comment in Showdown data")
+            }
+        }
+    }
 
     filesMatching('fabric.mod.json') {
         expand version: project.version
@@ -66,4 +76,3 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-proc:none']
 }
-

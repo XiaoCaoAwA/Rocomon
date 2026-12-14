@@ -12,35 +12,57 @@
     "huadie": [[1,'furycutter'], [1,'lifedew'], [1,'protect'], [2,'bugbite'], [7,'poisonpowder'], [11,'strugglebug'], [17,'growth'], [20,'irondefense'], [21,'batonpass'], [27,'drainingkiss'], [34,'leechlife'], [35,'aircutter'], [35,'playrough'], [37,'recover'], [40,'bugbuzz'], [45,'quiverdance'], [49,'doubleedge'], [50,'hypervoice'], [56,'moonblast']],
     "jixiefangfang": [[1,'metalclaw'], [1,'protect'], [1,'recycle'], [4,'quickattack'], [6,'autotomize'], [12,'geargrind'], [21,'swordsdance'], [23,'ironhead'], [32,'irondefense'], [34,'focusenergy'], [38,'shiftgear'], [39,'facade'], [50,'recover']],
     "juhuali": [[1,'fairywind'], [1,'growth'], [1,'pound'], [10,'headbutt'], [13,'protect'], [18,'psychoshift'], [27,'drainingkiss'], [34,'haze'], [35,'dazzlinggleam'], [40,'agility'], [41,'playrough'], [49,'batonpass'], [50,'hypervoice'], [56,'moonblast']],
-    "lifangren": [[1,'metalclaw'], [1,'protect'], [1,'razorleaf'], [1,'recycle'], [4,'quickattack'], [6,'autotomize'], [12,'geargrind'], [16,'irondefense'], [21,'swordsdance'], [23,'ironhead'], [24,'seedbomb'], [28,'magnetrise'], [28,'powerwhip'], [30,'spikyshield'], [33,'bulletpunch'], [34,'focusenergy'], [38,'shiftgear'], [39,'facade'], [40,'heavyslam'], [41,'leafblade'], [46,'synthesis'], [50,'recover'], [56,'meteormash']],
+    "lifangren": [[1,'protect'], [1,'metalclaw'], [1,'recycle'], [4,'quickattack'], [6,'autotomize'], [12,'geargrind'], [21,'swordsdance'], [23,'ironhead'], [28,'magnetrise'], [32,'irondefense'], [34,'focusenergy'], [38,'shiftgear'], [39,'facade'], [40,'heavyslam'], [50,'recover'], [56,'meteormash']],
+    "guoshilifangren": [[1,'metalclaw'], [1,'razorleaf'], [5,'recycle'], [8,'protect'], [16,'irondefense'], [20,'geargrind'], [24,'seedbomb'], [28,'powerwhip'], [30,'spikyshield'], [33,'bulletpunch'], [41,'leafblade'], [44,'heavyslam'], [46,'synthesis']],
     "maodouwawa": [[1,'mist'], [1,'powdersnow'], [1,'protect'], [8,'headbutt'], [9,'lifedew'], [11,'playrough'], [14,'iceshard'], [17,'haze'], [22,'reflect'], [26,'icepunch'], [29,'workup'], [32,'lightscreen'], [35,'drainingkiss'], [36,'snowscape'], [37,'iciclecrash'], [40,'freezedry'], [45,'dazzlinggleam'], [48,'icebeam']],
     "maomao": [[1,'furycutter'], [1,'lifedew'], [1,'protect'], [2,'bugbite'], [7,'poisonpowder'], [11,'strugglebug'], [17,'growth'], [21,'batonpass'], [27,'drainingkiss'], [34,'leechlife'], [35,'playrough'], [37,'recover'], [40,'bugbuzz'], [49,'doubleedge'], [50,'hypervoice']],
     "papa": [[1,'furycutter'], [1,'lifedew'], [1,'protect'], [2,'bugbite'], [7,'poisonpowder'], [11,'strugglebug'], [17,'growth'], [20,'irondefense'], [21,'batonpass'], [27,'drainingkiss'], [34,'leechlife'], [35,'playrough'], [37,'recover'], [40,'bugbuzz'], [49,'doubleedge'], [50,'hypervoice']],
-    "xueyingwawa": [[1,'magicalleaf'], [1,'mist'], [1,'powdersnow'], [1,'protect'], [8,'headbutt'], [9,'lifedew'], [10,'ingrain'], [11,'playrough'], [14,'iceshard'], [17,'haze'], [18,'icywind'], [20,'strengthsap'], [22,'reflect'], [26,'icepunch'], [26,'yawn'], [29,'workup'], [32,'chillyreception'], [32,'lightscreen'], [35,'drainingkiss'], [36,'snowscape'], [37,'iciclecrash'], [40,'freezedry'], [40,'icebeam'], [42,'gigadrain'], [45,'dazzlinggleam'], [48,'growth'], [54,'moonblast'], [56,'auroraveil']],
+    "xueyingwawa": [[1,'mist'], [1,'powdersnow'], [1,'protect'], [8,'headbutt'], [9,'lifedew'], [11,'playrough'], [14,'iceshard'], [17,'haze'], [22,'reflect'], [26,'icepunch'], [29,'workup'], [32,'lightscreen'], [35,'drainingkiss'], [36,'snowscape'], [37,'iciclecrash'], [40,'freezedry'], [45,'dazzlinggleam'], [48,'icebeam'], [54,'moonblast'], [56,'auroraveil']],
+    "shuilingxueyingwawa": [[1,'magicalleaf'], [1,'powdersnow'], [1,'protect'], [7,'mist'], [10,'ingrain'], [18,'icywind'], [20,'strengthsap'], [26,'yawn'], [32,'chillyreception'], [40,'icebeam'], [42,'gigadrain'], [46,'freezedry'], [48,'growth']],
     "xueyuanguagua": [[1,'pound'], [1,'protect'], [4,'nastyplot'], [7,'machpunch'], [13,'swordsdance'], [16,'vacuumwave'], [19,'workup'], [23,'focusenergy']],
-    "yajiji": [[1,'howl'], [1,'tackle'], [6,'tailslap'], [8,'protect'], [10,'roost'], [12,'furyattack'], [21,'nobleroar'], [25,'roar'], [28,'facade'], [34,'focusenergy'], [35,'honeclaws'], [38,'bodyslam'], [39,'agility'], [44,'doubleedge'], [50,'lastresort']]
+    "yajiji1": [[1,'howl'], [1,'tackle'], [6,'tailslap'], [8,'protect'], [10,'roost'], [12,'furyattack'], [21,'nobleroar'], [25,'roar'], [28,'facade'], [34,'focusenergy'], [35,'honeclaws'], [38,'bodyslam'], [39,'agility'], [44,'doubleedge'], [50,'lastresort']],
+    "yajiji2": [[1,'howl'], [1,'tackle'], [6,'tailslap'], [8,'protect'], [10,'roost'], [12,'furyattack'], [21,'nobleroar'], [25,'roar'], [28,'facade'], [34,'focusenergy'], [35,'honeclaws'], [38,'bodyslam'], [39,'agility'], [44,'doubleedge'], [50,'lastresort']]
   },
 
   ROCO_DISK: {
-    "daermaodou": ["fengchuixue", "shuangjiang"],
-    "dimo": ["zhexianchongji", "hongguangchongji", "guangren", "tianguang"],
-    "dingdingemo": ["chengfeng", "mozua"],
+    "daermaodou": ["fangyu", "shuangjiang", "fengchuixue"],
+    "dimo": ["mengliezhuangji", "fangyu", "shanguang"],
+    "dingdingemo": ["mozua", "chengfeng"],
     "dongyuque": ["lianglianzengxiao", "zhuoji"],
-    "duocaifangfang": ["xiedou", "gangqianzhihuan"],
-    "emoding": ["chengfeng", "mozua"],
+    "dongyuquechun": ["lianglianzengxiao", "zhuoji"],
+    "dongyuqueqiu": ["lianglianzengxiao", "zhuoji"],
+    "dongyuquexia": ["lianglianzengxiao", "zhuoji"],
+    "duocaifangfang": ["fangyu", "xiedou", "gangqianzhihuan"],
+    "emoding": ["mozua", "chengfeng"],
     "emolang": ["bianfu", "siyao", "tanlan"],
-    "huadie": ["zhezhen", "shixin", "chongci", "meihuo"],
-    "jixiefangfang": ["xiedou", "gangqianzhihuan"],
-    "juhuali": [],
+    "guoshilifangren": ["feiye", "chaixie"],
+    "huadie": ["zhezhen", "chongjian", "fangyu"],
+    "huadiemiaomiao": ["zhezhen", "chongjian", "fangyu"],
+    "huadieqilihua": ["zhezhen", "chongjian", "fangyu"],
+    "huadieyoumingyan": ["zhezhen", "chongjian", "fangyu"],
+    "jixiefangfang": ["fangyu", "xiedou", "gangqianzhihuan"],
+    "juhuali": ["pengzhua", "mofazengxiao"],
     "lanniao": ["lianglianzengxiao", "zhuoji"],
-    "lifangren": ["xiedou", "gangqianzhihuan", "yingchao", "guangbo"],
-    "maodouwawa": ["fengchuixue", "shuangjiang"],
-    "maomao": ["zhezhen", "shixin", "chongci", "meihuo"],
-    "papa": ["zhezhen", "shixin", "chongci", "meihuo"],
-    "xuerongniao": ["zhuoji", "xianfazhiren", "fuchongmengji", "shuangjiang"],
-    "xueyingwawa": ["fengchuixue", "shuangjiang"],
-    "xueyuanguagua": ["luoxing"],
-    "yajiji": ["mengliezhuangji", "niehechuandi", "xuanzhuantuji"]
+    "lanniaochun": ["lianglianzengxiao", "zhuoji"],
+    "lanniaoqiu": ["lianglianzengxiao", "zhuoji"],
+    "lanniaoxia": ["lianglianzengxiao", "zhuoji"],
+    "lifangren": ["fangyu", "xiedou", "gangqianzhihuan"],
+    "maodouwawa": ["fangyu", "shuangjiang", "fengchuixue"],
+    "maomao": ["zhezhen", "chongjian", "fangyu"],
+    "papa": ["zhezhen", "chongjian", "fangyu"],
+    "shuilingxueyingwawa": ["fangyu", "huaxiang", "fengchuixue"],
+    "xuerongniao": ["lianglianzengxiao", "zhuoji"],
+    "xuerongniaochun": ["lianglianzengxiao", "zhuoji"],
+    "xuerongniaoqiu": ["lianglianzengxiao", "zhuoji"],
+    "xuerongniaoxia": ["lianglianzengxiao", "zhuoji"],
+    "xueyingwawa": ["fangyu", "shuangjiang", "fengchuixue"],
+    "xueyuanguagua": ["fangyu", "luoxing"],
+    "yajiji1": ["mengliezhuangji", "lianglianzengxiao"],
+    "yajiji1dengyidengya": ["mofazengxiao", "yinbordan"],
+    "yajiji2jijijiya": ["mengliezhuangji", "lianglianzengxiao"],
+    "yajiji2": ["mofazengxiao", "yinbordan"],
+    "yajiji1qilaiya": ["mofazengxiao", "yinbordan"],
+    "yajiji1ranleya": ["mengliezhuangji", "lianglianzengxiao"]
   },
 
   FORM_ALIAS: {
@@ -49,10 +71,11 @@
     "dongyuquedong": "dongyuque",
     "dongyuqueqiu": "dongyuque",
     "dongyuquexia": "dongyuque",
-    "guoshilifangren": "lifangren",
+    "lifangrenguoshi": "guoshilifangren",
     "huadie": "huadie",
     "miaomiao": "huadie",
     "huadiepingchang": "huadie",
+    "huadiemiaomiao": "huadie",
     "huadieqilihua": "huadie",
     "huadieyoumingyan": "huadie",
     "lanniao": "lanniao",
@@ -61,28 +84,34 @@
     "lanniaoqiu": "lanniao",
     "lanniaoxia": "lanniao",
     "lifangren": "lifangren",
-    "shuilingxueyingwawa": "xueyingwawa",
+    "xueyingwawashuiling": "shuilingxueyingwawa",
     "xuerongniao": "xuerongniao",
     "xuerongniaochun": "xuerongniao",
     "xuerongniaodong": "xuerongniao",
     "xuerongniaoqiu": "xuerongniao",
     "xuerongniaoxia": "xuerongniao",
     "xueyingwawa": "xueyingwawa",
-    "yajiji": "yajiji",
-    "yajijidengyidengya": "yajiji",
-    "yajijijijiya": "yajiji",
-    "yajijijingshi": "yajiji",
-    "yajijipengsong": "yajiji",
-    "yajijiqilaiya": "yajiji",
-    "yajijiranleya": "yajiji"
+    "yajiji1": "yajiji1",
+    "yajiji1dengyidengya": "yajiji1",
+    "yajiji2jijijiya": "yajiji2",
+    "yajiji2": "yajiji2",
+    "yajiji1pengsong": "yajiji1",
+    "yajiji2jinshi": "yajiji2",
+    "yajiji1qilaiya": "yajiji1",
+    "yajiji1ranleya": "yajiji1"
   },
 
   NATIVE_VANILLA: ["accelerock", "allyswitch", "aquajet", "babydolleyes", "banefulbunker", "batonpass", "bide", "bulletpunch", "burningbulwark", "chillyreception", "coil", "craftyshield", "detect", "doubleteam", "endure", "extremespeed", "fakeout", "feint", "firstimpression", "flash", "flipturn", "followme", "glaiverush", "gravity", "helpinghand", "honeclaws", "iceshard", "iondeluge", "jetpunch", "kinesis", "kingsshield", "leaftornado", "machpunch", "magiccoat", "matblock", "maxguard", "minimize", "mirrorshot", "mudbomb", "muddywater", "mudslap", "nightdaze", "obstruct", "octazooka", "partingshot", "powder", "protect", "quickattack", "quickguard", "ragepowder", "revivalblessing", "sandattack", "shadowsneak", "shedtail", "silktrap", "smokescreen", "snatch", "spikyshield", "spotlight", "suckerpunch", "sweetscent", "telekinesis", "teleport", "thunderclap", "upperhand", "uturn", "vacuumwave", "voltswitch", "watershuriken", "wideguard", "zippyzap"],
 
-  slugKey(pokemon) {
-    const raw = String((pokemon && pokemon.species) || "");
+  formKey(pokemon) {
+    const species = pokemon?.species;
+    const raw = String(species?.id || species?.name || species || "");
     const bare = raw.indexOf(":") >= 0 ? raw.slice(raw.lastIndexOf(":") + 1) : raw;
-    const key = bare.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return bare.toLowerCase().replace(/[^a-z0-9]/g, "");
+  },
+
+  slugKey(pokemon) {
+    const key = this.formKey(pokemon);
     return this.FORM_ALIAS[key] || key;
   },
 
@@ -130,9 +159,13 @@
 
   applyDisk(battle, pokemon) {
     if (!pokemon || !pokemon.moveSlots || !pokemon.moveSlots.length) return;
+    if (battle.__gbRocoEnabled && pokemon.m?.rocoExchangeBase) return;
+    /* Preserve server-validated player moves, including shared moves and wish replacements. */
+    if (battle?.__gbModeEffects?.playerLoadouts?.[pokemon.uuid] === true ||
+        battle?.__gbModeEffects?.pollutedWild?.[pokemon.uuid] === true) return;
     const en = this.enOf(battle);
     if (!en || !en.rocoMon(pokemon)) return;
-    if (en.rocoOn() !== false) {
+    if (en.rocoOn(battle) !== false) {
       this.pinDisk(battle, pokemon);
       this.stripDisk(battle, pokemon, "vanilla");
       return;
@@ -148,8 +181,47 @@
     return en;
   },
 
+  profileDisk(battle, pokemon, key) {
+    /* Wild Pokemon can spawn with moves from both profiles. Keep valid slots,
+       and use the active datapack to replace legacy or over-level moves. */
+    if (pokemon.m?.rocoWishSlot || pokemon.transformed) return;
+    const data = battle.__gbModeEffects?.namespaceData;
+    const form = this.formKey(pokemon);
+    /* Resolve named defaults and prefixed forms the same way as ModeProfileResolver. */
+    const id = ["lanniaodong", "dongyuquedong", "xuerongniaodong", "huadiepingchang", "miaomiao",
+                "yajiji1pengsong", "yajiji2jinshi", "lifangrenguoshi", "xueyingwawashuiling"].includes(form) ? key : form;
+    const profile = data?.species?.[id] || data?.species_modes?.[id];
+    const moves = profile?.moves;
+    const list = Array.isArray(moves) ? moves.map(x => x.split(":"))
+      .filter(x => x.length === 2 && Number(x[0]) <= (pokemon.level || 1))
+      .map(([level, id]) => [Number(level), id]) : (this.ROCO_DISK[id] || this.ROCO_DISK[key]).map(id => [1,id]);
+    const allowed = new Set(list.map(e => e[1]));
+    for (const ids of Object.values(profile?.bloodlineMoves || {})) {
+      for (const id of ids) allowed.add(id);
+    }
+    const current = pokemon.moveSlots.filter(s => s?.id && s.id !== "jueneng");
+    const kept = current.filter(s => allowed.has(s.id));
+    if (current.length && current.length === kept.length) return;
+    const slots = kept.slice(0,4);
+    for (const entry of this.pickSlots(battle, pokemon, list)) {
+      if (slots.length >= 4) break;
+      if (!slots.some(s => s.id === entry.id)) slots.push(this.slotOf(entry));
+    }
+    if (!slots.length) return;
+    const charge = pokemon.moveSlots.find(s => s?.id === "jueneng");
+    if (charge) slots.push(charge);
+    pokemon.moveSlots = slots;
+    if (pokemon.baseMoveSlots) pokemon.baseMoveSlots = slots.map(s => Object.assign({}, s));
+  },
+
   pinDisk(battle, pokemon) {
-    const want = this.ROCO_DISK[this.slugKey(pokemon)];
+    const key = this.slugKey(pokemon);
+    if (["dimo", "lanniao", "yajiji1", "yajiji2", "emolang", "jixiefangfang", "duocaifangfang", "lifangren", "guoshilifangren",
+         "daermaodou", "maodouwawa", "xueyingwawa", "shuilingxueyingwawa", "xuerongniao", "dongyuque",
+         "juhuali", "emoding", "dingdingemo", "maomao", "papa", "huadie", "xueyuanguagua"].includes(key)) {
+      return this.profileDisk(battle, pokemon, key);
+    }
+    const want = this.ROCO_DISK[key];
     if (!want || !want.length) return;
     const en = this.enOf(battle);
     if (!en) return;

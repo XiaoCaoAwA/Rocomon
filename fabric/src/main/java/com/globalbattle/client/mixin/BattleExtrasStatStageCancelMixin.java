@@ -1,7 +1,7 @@
 package com.globalbattle.client.mixin;
 
 import com.globalbattle.GlobalBattleCoreMod;
-import com.globalbattle.rules.SystemSwitches;
+import com.globalbattle.client.RocoBattleUiState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,7 +21,7 @@ public abstract class BattleExtrasStatStageCancelMixin {
       remap = false
    )
    private static void globalbattle$hideBattleExtrasStatStage(CallbackInfo ci) {
-      if (!SystemSwitches.rocoBattleSystem()) {
+      if (!RocoBattleUiState.rocoBattle()) {
          if (!globalbattle$loggedOff) {
             globalbattle$loggedOff = true;
             GlobalBattleCoreMod.LOGGER.info("[Rocomon] 洛克玩法闸=关 battle-extras 增减益栏交回原生");

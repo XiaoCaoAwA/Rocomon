@@ -1,8 +1,13 @@
 package com.globalbattle.battle;
 
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
+import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.globalbattle.GlobalBattleCoreMod;
-import com.globalbattle.settings.BattleSystemAccess;
+import com.globalbattle.config.ModeEffectsConfig;
+import com.globalbattle.settings.ModePolicy;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.util.UUID;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -11,64 +16,100 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import com.globalbattle.settings.PlayerModes;
-import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
 public final class RocoGateSync {
-   static final String LINE_PREFIX = ">eval globalThis.__gbRocoOn=";
-   static final String NIGHT_PREFIX = ">eval globalThis.__gbRocoNight=";
-   static final String GRASS_PREFIX = ">eval globalThis.__gbRocoGrass=";
    private static final TagKey<Biome>[] GRASS_TAGS;
-   private static final Map<PokemonBattle, Integer> SEEN;
-   private static int logged;
-   private static int broken;
+   // Only the embedded engine has a receiver for live control messages.
+   private static final Map<PokemonBattle, Integer> SEEN = Collections.synchronizedMap(new WeakHashMap<>());
 
-   private RocoGateSync() {
+   private RocoGateSync() {}
+
+   private static int flags(PokemonBattle battle) {
+      return (ModePolicy.roco(battle.getFormat()) ? 1 : 0)
+         | (night(battle) ? 2 : 0) | (grassland(battle) ? 4 : 0);
    }
 
-   public static void sync(PokemonBattle var0) {
-      if (var0 != null) {
-         boolean var1 = com.globalbattle.settings.ModePolicy.roco(var0.getFormat());
+   private static JsonObject environment(int flags) {
+      JsonObject data = new JsonObject();
+      data.addProperty("enabled", (flags & 1) != 0);
+      data.addProperty("night", (flags & 2) != 0);
+      data.addProperty("grass", (flags & 4) != 0);
+      return data;
+   }
 
-         try {
-            int var2 = (var1 ? 1 : 0) | (night(var0) ? 2 : 0) | (grassland(var0) ? 4 : 0);
-            Integer var3 = (Integer)SEEN.get(var0);
-            if (var3 != null && var3 == var2) {
-               return;
+   public static String[] bootstrap(PokemonBattle battle, String[] messages, boolean embedded) {
+      for (int i = 0; i < messages.length; i++) {
+         String[] lines = messages[i].split("\n", -1);
+         for (int k = 0; k < lines.length; k++) {
+            if (!lines[k].startsWith(">start ")) continue;
+            JsonObject start = JsonParser.parseString(lines[k].substring(7)).getAsJsonObject();
+            int flags = flags(battle);
+            JsonObject data = environment(flags);
+            data.add("effects", JsonParser.parseString(ModeEffectsConfig.snapshot(battle, (flags & 1) != 0)));
+            if (embedded) {
+               start.add("rocomon", data);
+               SEEN.put(battle, flags);
+            } else if (start.has("format") && start.get("format").isJsonObject()) {
+               start.getAsJsonObject("format").add("rocomon", data);
             }
-
-            SEEN.put(var0, var2);
-            if (var3 == null) var0.writeShowdownAction(new String[]{">eval battle.__gbModeEffects=" + com.globalbattle.config.ModeEffectsConfig.snapshot(var0, var1)});
-            StringBuilder sides = new StringBuilder("{");
-            int sideIndex = 1;
-            for (var side : var0.getSides()) {
-               boolean roco = var1;
-               for (var actor : side.getActors()) {
-                  if (actor instanceof PlayerBattleActor player && player.getEntity() instanceof ServerPlayer serverPlayer) {
-                     roco = var1;
-                     break;
-                  }
-               }
-               if (sideIndex > 1) sides.append(',');
-               sides.append("p").append(sideIndex).append(':').append(roco);
-               sideIndex++;
-            }
-            sides.append('}');
-            var0.writeShowdownAction(new String[]{">eval (()=>{battle.__gbRocoSides=" + sides + ";battle.__gbRocoEnabled=" + var1 + ";battle.__gbRocoNight=" + ((var2 & 2) != 0) + ";battle.__gbRocoGrass=" + ((var2 & 4) != 0) + ";const gate=battle.dex.conditions.get('rocosystemgate');if(gate.exists)gate.install(battle);})()"});
-            if (logged++ < 6) {
-               GlobalBattleCoreMod.LOGGER.info("[Rocomon] 总闸与环境已推进引擎 洛克玩法={} 入夜={} 草系环境={} 累计={} 场", new Object[]{(var2 & 1) != 0, (var2 & 2) != 0, (var2 & 4) != 0, SEEN.size()});
-            }
-         } catch (Throwable var4) {
-            SEEN.remove(var0);
-            if (broken++ < 2) {
-               GlobalBattleCoreMod.LOGGER.warn("[Rocomon] 总闸推进引擎失败，这一场按洛克玩法照旧处理、两份环境按「不是」处理。原因: {}", String.valueOf(var4));
-            }
+            lines[k] = ">start " + start;
+            String[] out = messages.clone();
+            out[i] = String.join("\n", lines);
+            return out;
          }
-
       }
+      GlobalBattleCoreMod.LOGGER.warn("[Rocomon] Missing Showdown start message, leaving stream unchanged");
+      return messages;
+   }
+
+   public static void sync(PokemonBattle battle) {
+      if (!supportsControl(battle)) return;
+      Integer previous = SEEN.get(battle);
+      if (previous == null) return;
+      int current = flags(battle);
+      if (previous == current) return;
+      JsonObject data = environment(current);
+      data.addProperty("kind", "environment");
+      SEEN.put(battle, current);
+      battle.writeShowdownAction(">rocomon " + data);
+   }
+
+   public static boolean supportsWish(PokemonBattle battle) {
+      return supportsControl(battle);
+   }
+
+   public static void echo(PokemonBattle battle, UUID id, int turn, String move, boolean dark) {
+      if (!supportsControl(battle)) return;
+      JsonObject data = new JsonObject();
+      data.addProperty("kind", "echo");
+      data.addProperty("move", move);
+      data.addProperty("uuid", id.toString());
+      data.addProperty("turn", turn);
+      data.addProperty("dark", dark);
+      battle.writeShowdownAction(">rocomon " + data);
+   }
+
+   public static boolean supportsControl(PokemonBattle battle) {
+      // Pending interpreter callbacks can run after end() has disposed of the Showdown stream.
+      if (battle == null) return false;
+      if (battle.getEnded() || BattleRegistry.getBattle(battle.getBattleId()) != battle) {
+         SEEN.remove(battle);
+         return false;
+      }
+      return SEEN.containsKey(battle);
+   }
+
+   public static void wish(PokemonBattle battle, UUID id, String type, int turn) {
+      if (!supportsWish(battle)) return;
+      JsonObject data = new JsonObject();
+      data.addProperty("kind", "wish");
+      data.addProperty("uuid", id.toString());
+      data.addProperty("type", type);
+      data.addProperty("turn", turn);
+      battle.writeShowdownAction(">rocomon " + data);
    }
 
    private static ServerPlayer anchor(PokemonBattle var0) {
@@ -119,7 +160,6 @@ public final class RocoGateSync {
 
    static {
       GRASS_TAGS = new TagKey[]{TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("cobblemon", "is_grassland")), TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("cobblemon", "is_floral")), TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("cobblemon", "is_shrubland")), TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("cobblemon", "is_lush"))};
-      SEEN = Collections.synchronizedMap(new WeakHashMap());
    }
 }
 

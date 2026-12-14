@@ -6,6 +6,9 @@ import com.cobblemon.mod.common.api.types.tera.TeraTypes;
 import com.cobblemon.mod.common.api.types.tera.elemental.ElementalTypeTeraType;
 import java.lang.reflect.Field;
 import java.util.HashMap;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +17,11 @@ public final class RocoTypes {
    private static final Logger LOG = LoggerFactory.getLogger("globalbattle/roco-types");
    private static final String TINTS = "普通=#3F89B4 草=#4EBC73 火=#DF561E 水=#62A8FF 光=#4FC0FF 地=#987D44 冰=#63AEDA 龙=#E84A60 电=#E5CA00 毒=#BA62E0 虫=#9ECE21 武=#FF9531 翼=#3EC7CA 萌=#FF7CB1 幽=#9446EC 恶=#CF467A 机械=#24B9A3 幻=#4A3AD8";
    private static boolean registered = false;
+   private static final Set<ResourceLocation> TERA_IDS = ConcurrentHashMap.newKeySet();
+
+   public static boolean isRocoTera(ResourceLocation id) {
+      return id != null && TERA_IDS.contains(id);
+   }
 
    private RocoTypes() {
    }
@@ -55,6 +63,7 @@ public final class RocoTypes {
          field.setAccessible(true);
          HashMap<Object, Object> map = (HashMap)field.get(null);
          ElementalTypeTeraType tera = new ElementalTypeTeraType(type);
+         TERA_IDS.add(tera.getId());
          map.put(tera.getId(), tera);
          return TeraTypes.forElementalType(type) == tera;
       } catch (Throwable e) {

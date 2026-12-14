@@ -23,11 +23,13 @@
   },
 
   isMarkImmune(side) {
-    return side.active.filter(Boolean).some((pokemon) => this.isImmunePokemon(pokemon));
+    return side.active.every((p) => !p || !p.hp || this.isImmunePokemon(p));
   },
 
-  freezeRatio(stacks) {
-    return Math.min(this.markFreezeCap, this.markFreezePercent * (stacks || 0));
+  freezeRatio(battle, target, stacks) {
+    if (!target || !target.hp || !stacks || this.isImmunePokemon(target)) return 0;
+    /* Freeze is an HP threshold, independent of Ice effectiveness. */
+    return Math.min(this.markFreezeCap, this.markFreezePercent * stacks);
   },
 
   markStackTotal(sourceEffect, current) {
@@ -36,12 +38,12 @@
     return Math.min(cap, (current || 0) + want);
   },
 
-  askLanded(handler, side, source, markId) {
+  askLanded(handler, side, source, markId, effect) {
     if (!source || !source.ability) return;
 
     const ab = side.battle.dex.abilities.get(source.ability);
     if (ab && ab.exists && typeof ab.rocoMarkLanded === "function") {
-      ab.rocoMarkLanded(handler, side, source, markId);
+      ab.rocoMarkLanded(handler, side, source, markId, effect);
     }
   },
 
@@ -59,10 +61,13 @@
             && other.markPolarity === this.effect.markPolarity) side.removeSideCondition(other.id);
       }
     }
+    const previous = this.effectState.stacks || 0;
     this.effectState.stacks = this.effect.markStackTotal(sourceEffect, 0);
+    if (this.__gbRocoEnabled) this.dex.conditions.get("rocoacademy").applied(side,source,sourceEffect,this.effect.id,this.effectState.stacks - previous);
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
 
-    this.effect.askLanded(this, side, source, this.effect.id);
+    if (!sourceEffect?.rocoMarkRestore) this.effect.askLanded(this, side, source, this.effect.id, sourceEffect);
+    for (const target of side.active) this.effect.checkThreshold(this, target);
   },
 
   onSideRestart(side, source, sourceEffect) {
@@ -72,26 +77,37 @@
         && gateNow.rocoOn() === false) return false;
     if (this.effect.isMarkImmune(side)) return false;
     if (this.effectState.stacks >= this.effect.markMaxStacks) return false;
+    const previous = this.effectState.stacks || 0;
     this.effectState.stacks = this.effect.markStackTotal(sourceEffect, this.effectState.stacks);
+    if (this.__gbRocoEnabled) this.dex.conditions.get("rocoacademy").applied(side,source,sourceEffect,this.effect.id,this.effectState.stacks - previous);
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
 
-    this.effect.askLanded(this, side, source, this.effect.id);
+    if (!sourceEffect?.rocoMarkRestore) this.effect.askLanded(this, side, source, this.effect.id, sourceEffect);
+    for (const target of side.active) this.effect.checkThreshold(this, target);
     return true;
   },
 
-  onSideResidualOrder: 26,
-  onSideResidualSubOrder: 9,
-  onSideResidual(side) {
-
-    if (this.effect.isMarkImmune(side)) return;
-    const ratio = this.effect.freezeRatio(this.effectState.stacks);
-    if (!ratio) return;
-    for (const pokemon of side.active) {
-      if (!pokemon || !pokemon.hp) continue;
-      if (pokemon.hp > Math.floor(pokemon.maxhp * ratio / 100)) continue;
-
-      this.damage(pokemon.hp, pokemon, pokemon, this.effect);
+  /* A stack gain and a drop in HP are separate ways to cross the line.
+     Resolve before any further hit, healing, switch or action can occur. */
+  checkThreshold(battle, target) {
+    if (!battle.__gbRocoEnabled || !target?.isActive || !target.hp || target.faintQueued ||
+        target.m.rocoPollution?.turn === battle.turn) return;
+    const state = target.side.sideConditions.freezemark;
+    if (!state || state.checking === target) return;
+    const ratio = this.freezeRatio(battle, target, state.stacks);
+    if (!ratio || target.hp * 100 > target.maxhp * ratio) return;
+    /* Damage may itself report another HP change (survival, devolution). */
+    const previous = state.checking;
+    state.checking = target;
+    try {
+      battle.singleEvent("FreezeCheck", this, state, target);
+    } finally {
+      state.checking = previous;
     }
+  },
+
+  onFreezeCheck(target) {
+    this.damage(target.hp, target, target, this.effect);
   },
 
   onSideEnd(side) {

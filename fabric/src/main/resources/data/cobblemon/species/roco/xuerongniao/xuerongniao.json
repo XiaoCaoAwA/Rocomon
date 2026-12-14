@@ -3,11 +3,11 @@
   "nationalPokedexNumber": 30018,
   "primaryType": "rocofly",
   "baseStats": {
-    "hp": 56,
+    "hp": 54,
     "attack": 77,
-    "defence": 58,
-    "special_attack": 26,
-    "special_defence": 49,
+    "defence": 65,
+    "special_attack": 33,
+    "special_defence": 44,
     "speed": 69
   },
   "abilities": [
@@ -15,8 +15,7 @@
   ],
   "aspects": [],
   "eggGroups": [
-    "flying",
-    "dragon"
+    "flying"
   ],
   "eggCycles": 20,
   "catchRate": 190,
@@ -31,23 +30,33 @@
     "special_defence": 0,
     "speed": 1
   },
+  "baseScale": 0.6,
   "maleRatio": 0.5,
   "height": 4,
   "weight": 364,
   "hitbox": {
     "fixed": false,
-    "height": 0.53,
-    "width": 0.5
+    "height": 1.5,
+    "width": 0.6
   },
   "implemented": true,
   "labels": [
     "roco"
   ],
   "moves": [
+    "1:lianglianzengxiao",
     "1:zhuoji",
-    "1:xianfazhiren",
-    "1:fuchongmengji",
-    "1:shuangjiang",
+    "6:xianfazhiren",
+    "8:chengfeng",
+    "10:fangyu",
+    "13:shanfeng",
+    "18:yuhuajiasu",
+    "21:shanji",
+    "29:fengqi",
+    "30:fuchongmengji",
+    "37:kuaisuyidong",
+    "38:yuren",
+    "40:longjuanfeng",
     "1:wingattack",
     "1:quickattack",
     "1:steelwing",
@@ -63,7 +72,7 @@
   ],
   "evolutions": [
     {
-      "id": "xuerongniaochun_dongyuquechun",
+      "id": "xuerongniaodong_dongyuquedong",
       "variant": "level_up",
       "requirements": [
         {
@@ -71,65 +80,33 @@
           "minLevel": 5
         }
       ],
-      "result": "cobblemon:dongyuque chun",
+      "result": "cobblemon:dongyuque",
       "learnableMoves": [],
       "consumeHeldItem": false
     }
   ],
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "44-64",
-          "SKILL": "40-60",
-          "SPEED": "48-68",
-          "STAMINA": "31-51",
-          "JUMP": "11-31"
-        }
-      },
-      "AIR": {
-        "key": "cobblemon:air/bird",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "44-64",
-          "SKILL": "40-60",
-          "SPEED": "48-68",
-          "STAMINA": "31-51",
-          "JUMP": "11-31"
-        }
-      }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
-  },
   "features": [
-    "dong",
+    "chun",
     "qiu",
     "xia"
   ],
   "forms": [
     {
       "aspects": [
-        "dong"
+        "chun"
       ],
-      "name": "Dong",
-      "baseScale": 1.0,
+      "name": "Chun",
       "baseStats": {
-        "hp": 54,
+        "hp": 56,
         "attack": 77,
-        "defence": 65,
-        "special_attack": 33,
-        "special_defence": 44,
+        "defence": 58,
+        "special_attack": 26,
+        "special_defence": 49,
         "speed": 69
       },
       "evolutions": [
         {
-          "id": "xuerongniaodong_dongyuquedong",
+          "id": "xuerongniaochun_dongyuquechun",
           "variant": "level_up",
           "requirements": [
             {
@@ -137,61 +114,45 @@
               "minLevel": 5
             }
           ],
-          "result": "cobblemon:dongyuque",
+          "result": "cobblemon:dongyuque chun",
           "learnableMoves": [],
           "consumeHeldItem": false
         }
       ],
-      "hitbox": {
-        "fixed": false,
-        "height": 0.5,
-        "width": 0.5
-      },
       "moves": [
         "1:lianglianzengxiao",
-        "1:zhuoji"
+        "1:zhuoji",
+        "7:xianfazhiren",
+        "13:chengfeng",
+        "16:fangyu",
+        "25:shanfeng",
+        "33:yuhuajiasu",
+        "34:shanji",
+        "37:fengqi",
+        "40:fuchongmengji",
+        "43:kuaisuyidong",
+        "48:yuren",
+        "50:longjuanfeng",
+        "1:wingattack",
+        "1:quickattack",
+        "1:steelwing",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
       ],
-      "riding": {
-        "behaviours": {
-          "LAND": {
-            "key": "cobblemon:land/horse",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "29-49",
-              "JUMP": "10-30"
-            }
-          },
-          "AIR": {
-            "key": "cobblemon:air/bird",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "29-49",
-              "JUMP": "10-30"
-            }
-          }
-        },
-        "seats": [
-          {
-            "locator": "seat_1"
-          }
-        ]
-      },
       "pokedex": [
-        "cobblemon.species.xuerongniao-dong.desc"
-      ]
+        "cobblemon.species.xuerongniao-chun.desc"
+      ],
+      "shoulderMountable": true
     },
     {
       "aspects": [
         "qiu"
       ],
       "name": "Qiu",
-      "baseScale": 1.0,
       "baseStats": {
         "hp": 54,
         "attack": 76,
@@ -215,56 +176,40 @@
           "consumeHeldItem": false
         }
       ],
-      "hitbox": {
-        "fixed": false,
-        "height": 0.5,
-        "width": 0.5
-      },
       "moves": [
         "1:lianglianzengxiao",
-        "1:zhuoji"
+        "1:zhuoji",
+        "6:xianfazhiren",
+        "8:chengfeng",
+        "10:fangyu",
+        "12:shanfeng",
+        "16:yuhuajiasu",
+        "27:shanji",
+        "34:fengqi",
+        "35:fuchongmengji",
+        "37:kuaisuyidong",
+        "38:yuren",
+        "46:longjuanfeng",
+        "1:wingattack",
+        "1:quickattack",
+        "1:steelwing",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
       ],
-      "riding": {
-        "behaviours": {
-          "LAND": {
-            "key": "cobblemon:land/horse",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "29-49",
-              "JUMP": "10-30"
-            }
-          },
-          "AIR": {
-            "key": "cobblemon:air/bird",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "29-49",
-              "JUMP": "10-30"
-            }
-          }
-        },
-        "seats": [
-          {
-            "locator": "seat_1"
-          }
-        ]
-      },
       "pokedex": [
         "cobblemon.species.xuerongniao-qiu.desc"
-      ]
+      ],
+      "shoulderMountable": true
     },
     {
       "aspects": [
         "xia"
       ],
       "name": "Xia",
-      "baseScale": 1.0,
       "baseStats": {
         "hp": 59,
         "attack": 80,
@@ -288,49 +233,35 @@
           "consumeHeldItem": false
         }
       ],
-      "hitbox": {
-        "fixed": false,
-        "height": 0.5,
-        "width": 0.5
-      },
       "moves": [
         "1:lianglianzengxiao",
-        "1:zhuoji"
+        "1:zhuoji",
+        "8:xianfazhiren",
+        "13:chengfeng",
+        "23:fangyu",
+        "28:shanfeng",
+        "34:yuhuajiasu",
+        "35:shanji",
+        "37:fengqi",
+        "40:fuchongmengji",
+        "41:kuaisuyidong",
+        "42:yuren",
+        "47:longjuanfeng",
+        "1:wingattack",
+        "1:quickattack",
+        "1:steelwing",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
       ],
-      "riding": {
-        "behaviours": {
-          "LAND": {
-            "key": "cobblemon:land/horse",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "33-53",
-              "JUMP": "10-30"
-            }
-          },
-          "AIR": {
-            "key": "cobblemon:air/bird",
-            "rideSounds": [],
-            "stats": {
-              "ACCELERATION": "44-64",
-              "SKILL": "40-60",
-              "SPEED": "48-68",
-              "STAMINA": "33-53",
-              "JUMP": "10-30"
-            }
-          }
-        },
-        "seats": [
-          {
-            "locator": "seat_1"
-          }
-        ]
-      },
       "pokedex": [
         "cobblemon.species.xuerongniao-xia.desc"
-      ]
+      ],
+      "shoulderMountable": true
     }
-  ]
+  ],
+  "shoulderMountable": true
 }

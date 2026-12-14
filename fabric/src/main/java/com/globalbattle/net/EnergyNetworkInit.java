@@ -20,6 +20,8 @@ public class EnergyNetworkInit implements ModInitializer, ClientModInitializer {
    private static boolean registered;
 
    public void onInitialize() {
+      com.globalbattle.battle.EnergySync.init();
+      Echo.init();
       register();
       ServerPlayConnectionEvents.JOIN.register((ServerPlayConnectionEvents.Join)(handler, sender, server) -> SystemSync.onJoin(handler.player));
       ServerTickEvents.END_SERVER_TICK.register(SystemSync::observe);
@@ -27,7 +29,10 @@ public class EnergyNetworkInit implements ModInitializer, ClientModInitializer {
    }
 
    public void onInitializeClient() {
+      com.globalbattle.client.WishButton.init();
+      com.globalbattle.client.EchoButton.init();
       register();
+      com.globalbattle.client.MoveDetailsClient.init();
 
       try {
          ClientPlayNetworking.registerGlobalReceiver(BattleEnergyS2CPayload.ID, (payload, context) -> EnergyClientState.replace(payload.slots()));
@@ -58,6 +63,7 @@ public class EnergyNetworkInit implements ModInitializer, ClientModInitializer {
 
          try {
             PayloadTypeRegistry.playS2C().register(BattleEnergyS2CPayload.ID, BattleEnergyS2CPayload.CODEC);
+            PayloadTypeRegistry.playS2C().register(MoveDetailsS2CPayload.ID, MoveDetailsS2CPayload.CODEC);
             PayloadTypeRegistry.playS2C().register(BattleStageS2CPayload.ID, BattleStageS2CPayload.CODEC);
             PayloadTypeRegistry.playS2C().register(BattleFieldS2CPayload.ID, BattleFieldS2CPayload.CODEC);
             PayloadTypeRegistry.playS2C().register(SystemSyncS2CPayload.ID, SystemSyncS2CPayload.CODEC);

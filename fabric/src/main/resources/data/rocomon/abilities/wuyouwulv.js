@@ -15,7 +15,7 @@
   onDamagePriority: -30,
   menghuaUnbounded: 1,
   onDamage(damage, target, source, effect) {
-    const roco = target.side && target.side.battle && target.side.battle.__gbRocoSides && target.side.battle.__gbRocoSides[target.side.id] === true;
+    const roco = this.__gbRocoEnabled ?? this.__gbRocoSides?.[target.side.id];
     if (effect && effect.effectType === "Move" && source && source !== target && damage > 0 && !roco) {
       this.boost({spe: 1}, target, target, this.effect);
       this.boost({atk: -1}, source, target, this.effect);

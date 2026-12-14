@@ -21,6 +21,9 @@
   },
 
   isMarkImmune(side) {
+    if (side.battle.__gbRocoEnabled === true) {
+      return side.active.every((p) => !p || !p.hp || this.isImmunePokemon(p));
+    }
     return side.active.filter(Boolean).some((pokemon) => this.isImmunePokemon(pokemon));
   },
 
@@ -44,7 +47,9 @@
             && other.markPolarity === this.effect.markPolarity) side.removeSideCondition(other.id);
       }
     }
+    const previous = this.effectState.stacks || 0;
     this.effectState.stacks = this.effect.markStackTotal(sourceEffect, 0);
+    if (this.__gbRocoEnabled) this.dex.conditions.get("rocoacademy").applied(side,source,sourceEffect,this.effect.id,this.effectState.stacks - previous);
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
   },
 
@@ -55,7 +60,9 @@
         && gateNow.rocoOn() === false) return false;
     if (this.effect.isMarkImmune(side)) return false;
     if (this.effectState.stacks >= this.effect.markMaxStacks) return false;
+    const previous = this.effectState.stacks || 0;
     this.effectState.stacks = this.effect.markStackTotal(sourceEffect, this.effectState.stacks);
+    if (this.__gbRocoEnabled) this.dex.conditions.get("rocoacademy").applied(side,source,sourceEffect,this.effect.id,this.effectState.stacks - previous);
     this.add("-sidestart", side, this.effect.name, this.effectState.stacks);
     return true;
   },
@@ -69,8 +76,10 @@
     const percent = this.effect.markPercent;
     for (const pokemon of side.active) {
       if (!pokemon || !pokemon.hp) continue;
+      if (this.__gbRocoEnabled === true && this.effect.isImmunePokemon(pokemon)) continue;
 
-      this.damage(Math.max(1, Math.floor(pokemon.maxhp * percent * stacks / 100)), pokemon, pokemon, this.effect);
+      const damage = this.dex.conditions.get("rocochart").statusDamage(this, pokemon, "rocofire", percent, stacks);
+      this.damage(damage, pokemon, pokemon, this.effect);
     }
 
     const left = Math.max(1, Math.floor(stacks / 2));

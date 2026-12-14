@@ -16,11 +16,11 @@
   "aspects": [],
   "baseExperienceYield": 154,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 90,
   "eggCycles": 20,
   "eggGroups": [
-    "field"
+    "mineral"
   ],
   "evYield": {
     "attack": 2,
@@ -35,16 +35,27 @@
   "weight": 2918,
   "hitbox": {
     "fixed": false,
-    "height": 0.96,
-    "width": 0.8
+    "height": 1.5,
+    "width": 0.9
   },
   "implemented": true,
   "labels": [
     "roco"
   ],
   "moves": [
+    "1:fangyu",
     "1:xiedou",
     "1:gangqianzhihuan",
+    "4:xianfazhiren",
+    "6:niehechuandi",
+    "12:chilunniuju",
+    "21:lianglianzengxiao",
+    "23:gangtiehongliu",
+    "32:zhouchengzhicheng",
+    "34:zhuchangyoushi",
+    "38:liandongzhuangzhi",
+    "39:jianzhaochaizhao",
+    "50:yingjifanying",
     "1:protect",
     "1:metalclaw",
     "1:recycle",
@@ -94,17 +105,56 @@
   ],
   "maleRatio": 0.5,
   "preEvolution": "cobblemon:jixiefangfang",
+  "evolutions": [
+    {
+      "id": "duocaifangfang_lifangren",
+      "variant": "level_up",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 40
+        }
+      ],
+      "result": "lifangren",
+      "learnableMoves": [],
+      "consumeHeldItem": false
+    },
+    {
+      "id": "duocaifangfang_lifangren-guoshi",
+      "variant": "item_interact",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 40
+        },
+        {
+          "variant": "time_range",
+          "range": "day"
+        }
+      ],
+      "result": "lifangren guoshi",
+      "learnableMoves": [],
+      "requiredContext": "cobblemon:grassy_seed"
+    }
+  ],
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.082
+      }
+    }
+  },
   "riding": {
     "behaviours": {
       "LAND": {
         "key": "cobblemon:land/horse",
         "rideSounds": [],
         "stats": {
-          "ACCELERATION": "43-63",
-          "SKILL": "40-60",
-          "SPEED": "47-67",
-          "STAMINA": "50-70",
-          "JUMP": "32-52"
+          "ACCELERATION": "55-75",
+          "SKILL": "37-57",
+          "SPEED": "42-62",
+          "STAMINA": "56-76",
+          "JUMP": "61-81"
         }
       }
     },

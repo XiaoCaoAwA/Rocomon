@@ -15,7 +15,8 @@
   ],
   "aspects": [],
   "eggGroups": [
-    "grass"
+    "grass",
+    "fairy"
   ],
   "eggCycles": 20,
   "catchRate": 60,
@@ -30,19 +31,32 @@
     "special_defence": 2,
     "speed": 0
   },
+  "baseScale": 0.8,
   "maleRatio": 0.5,
   "height": 8,
   "weight": 500,
   "hitbox": {
     "fixed": false,
-    "height": 0.92,
-    "width": 0.77
+    "height": 1.8,
+    "width": 0.93
   },
   "implemented": true,
   "labels": [
     "roco"
   ],
   "moves": [
+    "1:pengzhua",
+    "1:mofazengxiao",
+    "10:zhongji",
+    "13:fangyu",
+    "18:fantan",
+    "27:sajiao",
+    "34:shaitaiyang",
+    "35:poguanposhuai",
+    "40:shiruo",
+    "41:yueguanghezou",
+    "49:jiguchuanhua",
+    "50:zuduan",
     "1:tackle",
     "1:growl",
     "1:protect",
@@ -105,11 +119,11 @@
         "key": "cobblemon:land/horse",
         "rideSounds": [],
         "stats": {
-          "ACCELERATION": "40-60",
-          "SKILL": "40-60",
-          "SPEED": "40-60",
-          "STAMINA": "78-98",
-          "JUMP": "32-52"
+          "ACCELERATION": "35-55",
+          "SKILL": "72-92",
+          "SPEED": "36-56",
+          "STAMINA": "76-96",
+          "JUMP": "34-54"
         }
       }
     },

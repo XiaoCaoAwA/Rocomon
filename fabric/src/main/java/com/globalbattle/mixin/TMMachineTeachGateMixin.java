@@ -1,38 +1,37 @@
 package com.globalbattle.mixin;
 
-import com.cobblemon.mod.common.api.moves.MoveTemplate;
+import com.cobblemon.mod.common.api.storage.PokemonStore;
+import com.cobblemon.mod.common.block.tmmachine.TMMachineMenu;
+import com.cobblemon.mod.common.item.components.TMMoveComponent;
 import com.cobblemon.mod.common.net.messages.server.block.TMMachineTeachMovePacket;
 import com.cobblemon.mod.common.net.serverhandling.block.TMMachineTeachMoveHandler;
-import com.globalbattle.rules.RocoMoveGate;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.cobblemon.mod.common.util.PlayerExtensionsKt;
+import com.globalbattle.rules.ModeLoadouts;
+import com.globalbattle.rules.ModeMovePool;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin({TMMachineTeachMoveHandler.class})
+@Mixin(TMMachineTeachMoveHandler.class)
 public abstract class TMMachineTeachGateMixin {
-   @Inject(
-      method = {"handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V"},
-      at = @At("HEAD"),
-      cancellable = true,
-      require = 0
-   )
-   private void rocomon$blockRocoMoveFromTmMachine(TMMachineTeachMovePacket packet, MinecraftServer server, ServerPlayer player, CallbackInfo ci) {
-      MoveTemplate tmMove;
-      try {
-         tmMove = packet.getMoveTemplate();
-      } catch (Throwable var7) {
-         return;
-      }
-
-      if (RocoMoveGate.blocked(tmMove)) {
-         RocoMoveGate.noteBlocked("技能机方块", tmMove.getName());
-         player.displayClientMessage(Component.literal("关掉「洛克王国对战系统」时不能学这条招：").withStyle(ChatFormatting.RED).append(tmMove.getDisplayName()), false);
-         ci.cancel();
-      }
-   }
+    @WrapMethod(method = "handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/level/ServerPlayer;)V", require = 1)
+    private void rocomon$teachTM(TMMachineTeachMovePacket packet, MinecraftServer server, ServerPlayer player, Operation<Void> original) {
+        PokemonStore<?> store = packet.isParty() ? PlayerExtensionsKt.party(player) : PlayerExtensionsKt.pc(player);
+        var mon = store.get(packet.getUuid());
+        var move = packet.getMoveTemplate();
+        if (mon == null || !ModeMovePool.canTeachTM(player, mon, move)) return;
+        if (!ModeMovePool.managed(mon)) {
+            original.call(packet, server, player);
+            return;
+        }
+        // Do not switch an inactive page for a stale menu or a mismatched TM.
+        if (!(player.containerMenu instanceof TMMachineMenu menu) || menu.getInventory() == null
+                || menu.getCarried().isEmpty() || !ItemStack.matches(menu.getCarried(), packet.getHeldStack())
+                || !move.equals(TMMoveComponent.Companion.getTMMove(menu.getCarried()))
+                || !mon.getForm().getMoves().tmLearnableMoves().contains(move)) return;
+        ModeLoadouts.withPage(mon, false, () -> original.call(packet, server, player));
+    }
 }

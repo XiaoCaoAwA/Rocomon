@@ -1,6 +1,52 @@
 {
   "rootBone": "xuerongniao",
   "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('xuerongniao', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('xuerongniao', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('xuerongniao', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('xuerongniao', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
     "standing": {
       "poseTypes": [
         "STAND",
@@ -15,8 +61,7 @@
     },
     "walking": {
       "poseTypes": [
-        "WALK",
-        "SWIM"
+        "WALK"
       ],
       "animations": [
         "q.look('head')",
@@ -34,25 +79,66 @@
     },
     "hover": {
       "poseTypes": [
-        "HOVER",
-        "FLOAT"
+        "HOVER"
       ],
       "animations": [
         "q.look('head')",
         "q.bedrock('xuerongniao', 'air_idle')"
       ]
+    },
+    "shoulder_left": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "animations": [
+        "q.bedrock('xuerongniao', 'shoulder_left')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            -0.09431,
+            -0.96667
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "animations": [
+        "q.bedrock('xuerongniao', 'shoulder_right')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            -0.09431,
+            -0.96667
+          ]
+        }
+      ]
     }
   },
-  "portraitScale": 2.1,
+  "portraitScale": 1.98,
   "portraitTranslation": [
-    -0.33,
-    -0.5,
-    0.0
+    -0.2911,
+    -0.3539,
+    0
   ],
   "profileScale": 0.7,
   "profileTranslation": [
     0.02,
     0.76,
-    0.0
+    0
+  ],
+  "profileSummaryScale": 0.7,
+  "profileSummaryTranslation": [
+    0.055,
+    0.6674,
+    0
   ]
 }

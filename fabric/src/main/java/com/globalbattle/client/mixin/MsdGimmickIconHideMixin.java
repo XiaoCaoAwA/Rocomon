@@ -2,7 +2,7 @@ package com.globalbattle.client.mixin;
 
 import com.github.yajatkaul.mega_showdown.utils.KotlinHelper;
 import com.globalbattle.GlobalBattleCoreMod;
-import com.globalbattle.rules.SystemSwitches;
+import com.globalbattle.client.RocoBattleUiState;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
@@ -40,7 +40,7 @@ public class MsdGimmickIconHideMixin {
          }
 
          ci.cancel();
-      } else if (SystemSwitches.rocoBattleSystem()) {
+      } else if (RocoBattleUiState.rocoDisplay()) {
          if (!globalbattle$logged) {
             globalbattle$logged = true;
             GlobalBattleCoreMod.LOGGER.info("[Rocomon] MSD 的钛金/极巨角标已屏蔽（gimmikInfo 直接返回，summary 与 PC 两个界面一起生效）");

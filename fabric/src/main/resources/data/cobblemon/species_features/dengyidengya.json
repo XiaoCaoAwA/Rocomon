@@ -1,8 +1,8 @@
 {
- "default": false,
- "isAspect": true,
- "keys": [
-  "dengyidengya"
- ],
- "type": "flag"
+  "default": false,
+  "isAspect": true,
+  "keys": [
+    "dengyidengya"
+  ],
+  "type": "flag"
 }

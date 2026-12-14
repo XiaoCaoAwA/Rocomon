@@ -20,7 +20,8 @@ public final class SummaryModeDataAdapter {
 
    public static Profile profile(Pokemon pokemon) {
       if (pokemon == null || pokemon.getSpecies() == null) return null;
-      return ModeProfileResolver.get(pokemon.getSpecies().getResourceIdentifier().getPath(), mode());
+      String species = pokemon.getSpecies().getResourceIdentifier().getPath();
+      return ModeProfileResolver.get(ModeProfileResolver.formId(species, pokemon.getForm().getName()), mode());
    }
 
    public static Map<String, Integer> stats(Pokemon pokemon) {

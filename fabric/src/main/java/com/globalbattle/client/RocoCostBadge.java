@@ -15,7 +15,7 @@ public final class RocoCostBadge {
    private static final int GOLD = -1328619;
    private static final int RED = -1289642;
    static final String[] STAR = new String[]{"...#...", "...#...", "..###..", "#######", "..###..", "...#...", "...#..."};
-   static final String[][] DIGIT = new String[][]{{"###", "#.#", "#.#", "#.#", "###"}, {".#.", "##.", ".#.", ".#.", "###"}, {"###", "..#", "###", "#..", "###"}, {"###", "..#", "###", "..#", "###"}, {"#.#", "#.#", "###", "..#", "..#"}, {"###", "#..", "###", "..#", "###"}, {"###", "#..", "###", "#.#", "###"}, {"###", "..#", "..#", ".#.", ".#."}, {"###", "#.#", "###", "#.#", "###"}};
+   static final String[][] DIGIT = new String[][]{{"###", "#.#", "#.#", "#.#", "###"}, {".#.", "##.", ".#.", ".#.", "###"}, {"###", "..#", "###", "#..", "###"}, {"###", "..#", "###", "..#", "###"}, {"#.#", "#.#", "###", "..#", "..#"}, {"###", "#..", "###", "..#", "###"}, {"###", "#..", "###", "#.#", "###"}, {"###", "..#", "..#", ".#.", ".#."}, {"###", "#.#", "###", "#.#", "###"}, {"###", "#.#", "###", "..#", "###"}};
 
    private RocoCostBadge() {
    }
@@ -36,10 +36,15 @@ public final class RocoCostBadge {
       int hx = (int)Math.round((double)6.0F * Math.cos((Math.PI / 6D)));
       line(ctx, tileX, tileY, 81 - hx, 13, 81, 10, shade(col, 1.55));
       line(ctx, tileX, tileY, 81, 22, 81 + hx, 19, shade(col, 0.6));
-      sprite(ctx, tileX, tileY, STAR, 68 - STAR.length / 2, 16 - STAR.length / 2, -197380, true);
-      String[] g = cost < DIGIT.length ? DIGIT[cost] : null;
-      if (g != null) {
-         sprite(ctx, tileX, tileY, g, 81 - g[0].length() / 2, 16 - g.length / 2, -197380, true);
+      // Temporary surcharges and Fearless Heart can exceed the base 0-8 range.
+      String price = Integer.toString(Math.max(0, cost));
+      int width = 4 * price.length() - 1;
+      int left = Math.min(STONE_X - width / 2, STONE_X + STONE_R - width);
+      int star = Math.min(STAR_X, left - 6);
+      sprite(ctx, tileX, tileY, STAR, star - STAR.length / 2, STAR_Y - STAR.length / 2, WHITE, true);
+      for (int i = 0; i < price.length(); i++) {
+         String[] digit = DIGIT[price.charAt(i) - '0'];
+         sprite(ctx, tileX, tileY, digit, left + i * 4, STONE_Y - digit.length / 2, WHITE, true);
       }
 
    }

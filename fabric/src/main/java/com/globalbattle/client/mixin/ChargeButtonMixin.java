@@ -35,19 +35,21 @@ public abstract class ChargeButtonMixin {
       if (SystemSwitches.rocoBattleSystem()) {
          try {
             ChargeButton.Rect r = ChargeButton.anchor(this.moveTiles);
-            if (r == null || !r.has((int)mx, (int)my)) {
+            if(com.globalbattle.client.EchoButton.click((BattleMoveSelection)(Object)this,r,mx,my)){cir.setReturnValue(true);return;}
+            if(com.globalbattle.client.WishButton.click((BattleMoveSelection)(Object)this,r,mx,my)){cir.setReturnValue(true);return;}
+            if (r == null || !r.hasCharge((int)mx, (int)my)) {
                return;
             }
 
             BattleMoveSelection.MoveTile tile = ChargeButton.chargeTile(this.moveTiles);
-            boolean usable = ChargeButton.usable();
+            boolean usable = ChargeButton.usable() && tile != null && tile.getSelectable();
             if (globalbattle$clickLog < 6) {
                ++globalbattle$clickLog;
-               GlobalBattleCoreMod.LOGGER.info("[Rocomon] 聚能点击 鼠标=({},{}) 圆心=({},{}) 可用={} 有格={}", new Object[]{(int)mx, (int)my, r.cx(), r.cy(), usable, tile != null});
+               GlobalBattleCoreMod.LOGGER.info("[Rocomon] 聚能点击 鼠标=({},{}) 中心=({},{}) 可用={} 有格={}", new Object[]{(int)mx, (int)my, r.cx(), r.cy(), usable, tile != null});
             }
 
-            cir.setReturnValue(usable && tile != null);
-            if (usable && tile != null) {
+            cir.setReturnValue(true);
+            if (usable) {
                tile.onClick();
             }
          } catch (Throwable t) {

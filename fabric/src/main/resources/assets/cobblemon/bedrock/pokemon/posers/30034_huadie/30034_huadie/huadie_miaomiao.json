@@ -41,14 +41,20 @@
   },
   "portraitScale": 1.25,
   "portraitTranslation": [
-    -0.0553,
-    0.8,
-    0.0
+    -0.1703,
+    0.7539,
+    0
   ],
   "profileScale": 0.5,
   "profileTranslation": [
-    0.0,
+    0,
     1.15,
-    0.0
+    0
+  ],
+  "profileSummaryScale": 0.46,
+  "profileSummaryTranslation": [
+    0.07,
+    1.1362,
+    0
   ]
 }

@@ -26,19 +26,23 @@ public final class FreezeBarRenderer {
    private FreezeBarRenderer() {
    }
 
-   public static int ratio(int stacks) {
-      return Math.min(100, 5 * stacks);
+   // A positive snapshot stores 1 + the threshold in quarter-percent units.
+   // Fall back to the original bar when connected to a server without this field.
+   public static float ratio(int stacks, int snapshot, boolean immune) {
+      if (stacks <= 0) return 0;
+      if (snapshot > 0) return Math.min(CAP, (snapshot - 1) / 4.0F);
+      return immune ? 0 : Math.min(CAP, PER_LAYER * stacks);
    }
 
-   public static int draw(GuiGraphics ctx, int tileX, int tileY, boolean ourSide, boolean compact, int stacks, float hpRatio) {
-      if (stacks <= 0) {
+   public static int draw(GuiGraphics ctx, int tileX, int tileY, boolean ourSide, boolean compact, float percent, float hpRatio) {
+      if (percent <= 0) {
          return 0;
       } else {
          int k = pixelsPerGuiUnit();
          int x0 = ourSide ? (compact ? 26 : 38) : (compact ? 5 : 5);
          int w = compact ? 97 : 97;
          int y0 = compact ? 16 : 22;
-         int grow = (int)Math.round((double)(w * ratio(stacks)) / (double)100.0F);
+         int grow = Math.round(w * percent / 100.0F);
          if (grow <= 0) {
             return 0;
          } else {

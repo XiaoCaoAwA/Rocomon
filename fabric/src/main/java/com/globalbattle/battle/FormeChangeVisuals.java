@@ -121,7 +121,7 @@ public final class FormeChangeVisuals {
 
    private static void clearMock(PokemonEntity entity) {
       try {
-         if (entity.getEffects().getMockEffect() == null) {
+         if (!(entity.getEffects().getMockEffect() instanceof MenghuaFormEffect)) {
             return;
          }
 
@@ -170,6 +170,10 @@ public final class FormeChangeVisuals {
             return;
          }
 
+         Pokemon eff = pokemon.getEffectedPokemon();
+         if (eff == null) return;
+         // Cobblemon dispatches the same event for Mega and ordinary forms.
+         // A form-only change must never replace the renderer with our devolution mock.
          String raw = target.getSpecies();
          Species resolved = lookup(raw);
          if (resolved == null) {
@@ -181,11 +185,15 @@ public final class FormeChangeVisuals {
             target.setSpecies(resolved.getResourceIdentifier().toString());
          }
 
+         Species current = eff.getSpecies();
+         Pending active = PENDING_RESTORE.get(eff.getUuid());
+         boolean tracked = active != null && active.battle() == battle;
+         boolean reverting = tracked && resolved == (wild ? current : active.before());
+         if (!reverting && (current == resolved || !lowerStage(eff, resolved))) return;
          FormData devolvedForm = resolved.getStandardForm();
-         Pokemon eff = pokemon.getEffectedPokemon();
-         int beforeMax = eff == null ? 0 : eff.getMaxHealth();
-         Species preSpecies = eff == null ? null : eff.getSpecies();
-         if (!wild && eff != null && eff.getSpecies() != resolved) {
+         int beforeMax = eff.getMaxHealth();
+         Species preSpecies = eff.getSpecies();
+         if (!wild && eff.getSpecies() != resolved) {
             eff.setSpecies(resolved);
             int afterMax = eff.getMaxHealth();
             if (afterMax > 0 && eff.getCurrentHealth() > afterMax) {
@@ -193,9 +201,7 @@ public final class FormeChangeVisuals {
             }
          }
 
-         if (eff != null) {
-            PENDING_RESTORE.putIfAbsent(eff.getUuid(), new Pending(battle, eff, wild ? null : preSpecies));
-         }
+         PENDING_RESTORE.putIfAbsent(eff.getUuid(), new Pending(battle, eff, wild ? null : preSpecies));
 
          PokemonEntity entity = pokemon.getEntity();
          if (entity == null) {
@@ -216,12 +222,24 @@ public final class FormeChangeVisuals {
 
          entity.refreshDimensions();
          BattleInitializePacket.ActiveBattlePokemonDTO card = (new BattleTransformPokemonPacket(pnx, pokemon, target, true)).getUpdatedPokemon();
-         GlobalBattleCoreMod.LOGGER.info("[Rocomon] 形变 {} → {}：退化前 Java 上限={} 退化后 Java 上限={} 当前血量={} 卡片血条={}/{} 碰撞盒 {}x{} → {}x{}（假身缩放 {}）", new Object[]{pnx, forme, beforeMax, eff == null ? 0 : eff.getMaxHealth(), eff == null ? 0 : eff.getCurrentHealth(), card.getHpValue(), card.getMaxHp(), beforeWidth, beforeHeight, entity.getBbWidth(), entity.getBbHeight(), mockScale});
+         GlobalBattleCoreMod.LOGGER.info("[Rocomon] 形变 {} → {}：退化前 Java 上限={} 退化后 Java 上限={} 当前血量={} 卡片血条={}/{} 碰撞盒 {}x{} → {}x{}（假身缩放 {}）", new Object[]{pnx, forme, beforeMax, eff.getMaxHealth(), eff.getCurrentHealth(), card.getHpValue(), card.getMaxHp(), beforeWidth, beforeHeight, entity.getBbWidth(), entity.getBbHeight(), mockScale});
          battle.sendSidedUpdate(actor, new BattleTransformPokemonPacket(pnx, pokemon, target, true), new BattleTransformPokemonPacket(pnx, pokemon, target, false), false);
       } catch (Exception e) {
          GlobalBattleCoreMod.LOGGER.warn("[Rocomon] 形变外观同步失败 {}", pnx, e);
       }
 
+   }
+
+   private static boolean lowerStage(Pokemon pokemon, Species target) {
+      var previous = pokemon.getPreEvolution();
+      // Wild opponents keep their original species through consecutive stages.
+      var seen = new java.util.HashSet<Species>();
+      while (previous != null && previous.getSpecies() != null && seen.add(previous.getSpecies())) {
+         if (previous.getSpecies() == target) return true;
+         var form = previous.getForm();
+         previous = form == null ? null : form.getPreEvolution();
+      }
+      return false;
    }
 
    private static Species lookup(String name) {

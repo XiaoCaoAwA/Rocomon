@@ -1,1 +1,140 @@
-{"rootBone": "daermaodou", "poses": {"standing": {"poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"], "animations": ["q.look('head')", "q.bedrock('daermaodou', 'ground_idle')"]}, "walking": {"poseTypes": ["WALK", "SWIM"], "animations": ["q.look('head')", "q.bedrock('daermaodou', 'ground_walk')"]}}, "portraitScale": 1.9458, "portraitTranslation": [-0.1, -0.5, 0.0], "profileScale": 0.9, "profileTranslation": [0.0, 0.45, 0.0]}
+{
+  "rootBone": "daermaodou",
+  "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('daermaodou', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('daermaodou', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('daermaodou', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('daermaodou', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('daermaodou', 'ground_idle')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('daermaodou', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.024",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('daermaodou', 'ground_walk')"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "shoulder_left": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "animations": [
+        "q.bedrock('daermaodou', 'shoulder_left')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            -0.68,
+            -0.1,
+            0.45
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "animations": [
+        "q.bedrock('daermaodou', 'shoulder_right')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0.68,
+            -0.1,
+            0.45
+          ]
+        }
+      ]
+    }
+  },
+  "portraitScale": 1.9458,
+  "portraitTranslation": [
+    -0.1543,
+    -0.5923,
+    0
+  ],
+  "profileScale": 0.9,
+  "profileTranslation": [
+    0,
+    0.45,
+    0
+  ],
+  "profileSummaryScale": 0.7461,
+  "profileSummaryTranslation": [
+    0.07,
+    0.6265,
+    0
+  ]
+}

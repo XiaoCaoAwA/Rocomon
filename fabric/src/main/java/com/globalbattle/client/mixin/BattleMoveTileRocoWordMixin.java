@@ -22,6 +22,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
    priority = 1100
 )
 public class BattleMoveTileRocoWordMixin {
+   // Both the fresh and cached Battle Extras tooltips use this queue in 6.1.
+   @ModifyArg(method = "renderTooltipAtPosition(Lnet/minecraft/class_332;III[I)V", remap = false,
+         require = 0, index = 0, at = @At(value = "INVOKE",
+         target = "Lname/modid/client/MoveTooltipOverlayState;queue(Ljava/util/List;ILcom/cobblemon/mod/common/api/types/ElementalType;Lcom/cobblemon/mod/common/api/moves/categories/DamageCategory;III[I)V"))
+   private java.util.List<Component> rocomon$privateDetails(java.util.List<Component> lines) {
+      return com.globalbattle.client.MoveDetailsClient.details(
+            (com.cobblemon.mod.common.client.gui.battle.subscreen.BattleMoveSelection.MoveTile)(Object)this, lines);
+   }
+
    @Shadow(
       remap = false
    )

@@ -42,7 +42,9 @@
   onBasePower(basePower, attacker, defender, move) {
     if (move.category === "Status" || !defender || defender.fainted) return;
 
-    const first = move.priority > 0 || attacker.getStat("spe") > defender.getStat("spe");
+    const first = this.__gbRocoEnabled
+      ? this.dex.conditions.get("rocooptics").movedFirst(this, attacker, defender, move)
+      : move.priority > 0 || attacker.getStat("spe") > defender.getStat("spe");
     if (!first) return;
     const stacks = this.effectState.stacks || 1;
     return this.chainModify(1 + stacks / 5);

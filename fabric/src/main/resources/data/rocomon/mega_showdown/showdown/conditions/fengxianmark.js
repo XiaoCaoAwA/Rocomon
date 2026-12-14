@@ -11,6 +11,17 @@
 
   fxCoef: { lifesteal: 10, power: 20, poison: 2, cost: -2, combo: 1 },
 
+  offerRandom(battle, user, move, count) {
+    const rules = battle.dex.conditions.get("rocoacademy");
+    for (let i = 0; i < count; i++) rules.offer(user,move,battle.sample(this.fxKeys));
+  },
+
+  onAfterMoveSecondarySelf(user, target, move) {
+    if (!this.__gbRocoEnabled || !target?.hp || target.side === user.side || !move?.rocoFengxianUser || !move.totalDamage) return;
+    const n = this.effect.fxBonus(this,user,"poison");
+    if (n) this.dex.conditions.get("rocoacademy").grant(this,user,target,move,"poisonmark",n);
+  },
+
   fxOf(state) {
     if (!state.fx) state.fx = { lifesteal: 0, power: 0, poison: 0, cost: 0, combo: 0 };
     return state.fx;
@@ -57,8 +68,9 @@
         const mv = side.battle.dex.moves.get(s.id);
         const rise = mv && mv.rocoFengxianRise;
         if (!rise) continue;
-        if (!mon.m.fxRise) mon.m.fxRise = {};
-        mon.m.fxRise[s.id] = (mon.m.fxRise[s.id] || 0) + rise * gained;
+        const own = s.rocoSlotState || mon.m;
+        if (!own.fxRise) own.fxRise = {};
+        own.fxRise[s.id] = (own.fxRise[s.id] || 0) + rise * gained;
         touched++;
       }
     }

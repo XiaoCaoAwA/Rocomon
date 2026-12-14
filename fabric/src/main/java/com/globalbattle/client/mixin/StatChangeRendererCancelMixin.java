@@ -2,7 +2,7 @@ package com.globalbattle.client.mixin;
 
 import com.github.yajatkaul.mega_showdown.client.battle.hud.StatChangeRenderer;
 import com.globalbattle.GlobalBattleCoreMod;
-import com.globalbattle.rules.SystemSwitches;
+import com.globalbattle.client.RocoBattleUiState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +20,7 @@ public abstract class StatChangeRendererCancelMixin {
       remap = false
    )
    private static void globalbattle$hideTextStatBadges(CallbackInfo ci) {
-      if (!SystemSwitches.rocoBattleSystem()) {
+      if (!RocoBattleUiState.rocoBattle()) {
          if (!globalbattle$loggedOff) {
             globalbattle$loggedOff = true;
             GlobalBattleCoreMod.LOGGER.info("[Rocomon] 洛克玩法闸=关 MSD 文字属性徽章交回原生");

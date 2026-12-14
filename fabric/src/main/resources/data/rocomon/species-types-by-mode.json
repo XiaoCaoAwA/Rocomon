@@ -25,7 +25,8 @@
       "dark"
     ],
     "huadie": [
-      "bug"
+      "bug",
+      "fairy"
     ],
     "jixiefangfang": [
       "steel"
@@ -34,6 +35,15 @@
       "fairy"
     ],
     "lanniao": [
+      "flying"
+    ],
+    "lanniaochun": [
+      "flying"
+    ],
+    "lanniaoxia": [
+      "flying"
+    ],
+    "lanniaoqiu": [
       "flying"
     ],
     "lifangren": [
@@ -59,8 +69,57 @@
     "xueyuanguagua": [
       "fighting"
     ],
-    "yajiji": [
+    "yajiji1": [
       "normal"
+    ],
+    "yajiji2": [
+      "normal"
+    ],
+    "yajiji1dengyidengya": [
+      "normal"
+    ],
+    "yajiji1qilaiya": [
+      "normal"
+    ],
+    "yajiji2jijijiya": [
+      "normal"
+    ],
+    "yajiji1ranleya": [
+      "normal"
+    ],
+    "shuilingxueyingwawa": [
+      "ice",
+      "fairy"
+    ],
+    "huadiemiaomiao": [
+      "bug",
+      "fairy"
+    ],
+    "huadieqilihua": [
+      "bug",
+      "fairy"
+    ],
+    "huadieyoumingyan": [
+      "bug",
+      "fairy"
+    ],
+    "dongyuquechun": [
+      "flying"
+    ],
+    "dongyuqueqiu": [
+      "flying"
+    ],
+    "dongyuquexia": [
+      "flying"
+    ],
+    "xuerongniaochun": [
+      "flying"
+    ],
+    "xuerongniaoqiu": [
+      "flying"
+    ],
+    "xuerongniaoxia": [
+      "flying"
     ]
   },
   "roco": {
@@ -89,7 +148,8 @@
       "rocodark"
     ],
     "huadie": [
-      "rocobug"
+      "rocobug",
+      "rococute"
     ],
     "jixiefangfang": [
       "rocomachine"
@@ -100,6 +160,15 @@
     "lanniao": [
       "rocofly"
     ],
+    "lanniaochun": [
+      "rocofly"
+    ],
+    "lanniaoxia": [
+      "rocofly"
+    ],
+    "lanniaoqiu": [
+      "rocofly"
+    ],
     "lifangren": [
       "rocomachine"
     ],
@@ -108,10 +177,12 @@
       "rococute"
     ],
     "maomao": [
-      "rocobug"
+      "rocobug",
+      "rococute"
     ],
     "papa": [
-      "rocobug"
+      "rocobug",
+      "rococute"
     ],
     "xuerongniao": [
       "rocofly"
@@ -123,8 +194,61 @@
     "xueyuanguagua": [
       "rocofight"
     ],
-    "yajiji": [
+    "yajiji1": [
       "roconormal"
+    ],
+    "yajiji2": [
+      "roconormal"
+    ],
+    "yajiji1dengyidengya": [
+      "roconormal"
+    ],
+    "yajiji1qilaiya": [
+      "roconormal"
+    ],
+    "yajiji2jijijiya": [
+      "roconormal"
+    ],
+    "yajiji1ranleya": [
+      "roconormal"
+    ],
+    "guoshilifangren": [
+      "rocomachine",
+      "rocograss"
+    ],
+    "shuilingxueyingwawa": [
+      "rocoice",
+      "rocograss"
+    ],
+    "huadiemiaomiao": [
+      "rocobug",
+      "rococute"
+    ],
+    "huadieqilihua": [
+      "rocobug",
+      "rococute"
+    ],
+    "huadieyoumingyan": [
+      "rocobug",
+      "rococute"
+    ],
+    "dongyuquechun": [
+      "rocofly"
+    ],
+    "dongyuqueqiu": [
+      "rocofly"
+    ],
+    "dongyuquexia": [
+      "rocofly"
+    ],
+    "xuerongniaochun": [
+      "rocofly"
+    ],
+    "xuerongniaoqiu": [
+      "rocofly"
+    ],
+    "xuerongniaoxia": [
+      "rocofly"
     ]
   }
 }

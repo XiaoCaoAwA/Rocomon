@@ -33,8 +33,8 @@
 
     const t = String(move.type || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
-    this.add("-ability", attacker, "特性发动了");
     if (t !== "rocomachine" && t !== "steel") return;
+    this.add("-ability", attacker, this.effect.name);
     return this.chainModify(1.5, 1);
   },
 }

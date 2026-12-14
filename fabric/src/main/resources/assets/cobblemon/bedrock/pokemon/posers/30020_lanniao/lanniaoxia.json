@@ -1,6 +1,52 @@
 {
   "rootBone": "lanniao",
   "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('lanniao', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('lanniao', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('lanniao', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('lanniao', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
     "standing": {
       "poseTypes": [
         "STAND",
@@ -15,8 +61,7 @@
     },
     "walking": {
       "poseTypes": [
-        "WALK",
-        "SWIM"
+        "WALK"
       ],
       "animations": [
         "q.look('head')",
@@ -34,8 +79,7 @@
     },
     "hover": {
       "poseTypes": [
-        "HOVER",
-        "FLOAT"
+        "HOVER"
       ],
       "animations": [
         "q.look('head')",
@@ -43,16 +87,22 @@
       ]
     }
   },
-  "portraitScale": 1.88,
+  "portraitScale": 1.78,
   "portraitTranslation": [
-    -0.5,
-    1.2,
-    0.0
+    -0.6266,
+    1.1641,
+    0
   ],
   "profileScale": 0.6,
   "profileTranslation": [
-    0.0,
+    0,
     0.9,
-    0.0
+    0
+  ],
+  "profileSummaryScale": 0.54,
+  "profileSummaryTranslation": [
+    0.05,
+    0.8715,
+    0
   ]
 }

@@ -4,20 +4,19 @@ import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.globalbattle.GlobalBattleCoreMod;
 import com.globalbattle.net.BattleFieldS2CPayload;
 import com.globalbattle.settings.BattleSystemAccess;
+import com.globalbattle.settings.ModePolicy;
 import com.globalbattle.util.Ids;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import kotlin.Unit;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class FieldSync {
-   private static final String WEATHER = "|-weather|";
    private static final String FIELD_START = "|-fieldstart|";
    private static final String FIELD_END = "|-fieldend|";
-   private static final String NONE = "none";
-   private static final String UPKEEP = "[upkeep]";
    private static final Map<UUID, String> BY_BATTLE = new LinkedHashMap();
    private static final int MAX_BATTLES = 16;
    private static int logged;
@@ -26,47 +25,47 @@ public final class FieldSync {
    private FieldSync() {
    }
 
-   public static void observe(PokemonBattle var0, String var1) {
-      if (var0 != null && var1 != null) {
-         if (!BattleSystemAccess.enabled(var0)) {
-            pushEmptyOnce(var0);
-         } else {
-            String var2;
-            if (var1.startsWith("|-weather|")) {
-               String var3 = segment(var1, "|-weather|".length());
-               if (var3.isEmpty()) {
-                  return;
-               }
+   public static void observe(PokemonBattle battle, String message) {
+      if (battle == null || message == null) return;
+      if (!BattleSystemAccess.enabled(battle)) {
+         pushEmptyOnce(battle);
+         return;
+      }
+      queueTerrain(battle, message);
+   }
 
-               if ("[upkeep]".equalsIgnoreCase(var3) || var1.contains("[upkeep]")) {
-                  return;
-               }
+   static void queueTerrain(PokemonBattle battle, String message) {
+      // Weather has its own instructions and must not overwrite the terrain chip.
+      final String next;
+      if (message.startsWith(FIELD_START)) {
+         String id = Ids.toId(stripFrom(segment(message, FIELD_START.length())));
+         if (id.isEmpty()) return;
+         next = BattleFieldS2CPayload.TERRAIN + ":" + id;
+      } else if (message.startsWith(FIELD_END)) {
+         next = "";
+      } else {
+         return;
+      }
 
-               var2 = "none".equalsIgnoreCase(var3) ? "" : "weather:" + Ids.toId(var3);
-            } else if (var1.startsWith("|-fieldstart|")) {
-               String var4 = stripFrom(segment(var1, "|-fieldstart|".length()));
-               if (var4.isEmpty()) {
-                  return;
-               }
-
-               var2 = "terrain:" + Ids.toId(var4);
-            } else {
-               if (!var1.startsWith("|-fieldend|")) {
-                  return;
-               }
-
-               var2 = "";
-            }
-
-            pushIfChanged(var0, var2, var1);
+      // FieldStart/EndInstruction.invoke only queues the native announcement.
+      // Advance the HUD cache at playback, after that same action reaches the queue.
+      battle.dispatchGo(() -> {
+         if (!battle.getEnded() && ModePolicy.roco(battle.getFormat())) {
+            pushIfChanged(battle, next, message);
          }
+         return Unit.INSTANCE;
+      });
+   }
+
+   static String terrain(PokemonBattle battle) {
+      synchronized (BY_BATTLE) {
+         return BY_BATTLE.getOrDefault(battle.getBattleId(), "");
       }
    }
 
    private static void pushIfChanged(PokemonBattle var0, String var1, String var2) {
       synchronized(BY_BATTLE) {
-         String var3 = (String)BY_BATTLE.get(var0.getBattleId());
-         if (var1.equals(var3 == null ? "" : var3)) {
+         if (var1.equals(terrain(var0))) {
             return;
          }
 
@@ -80,6 +79,7 @@ public final class FieldSync {
          }
       }
 
+      if (var0.getPlayers().isEmpty()) return;
       int var4 = var1.indexOf(58);
       BattleFieldS2CPayload var8 = var4 <= 0 ? BattleFieldS2CPayload.none() : new BattleFieldS2CPayload(var1.substring(0, var4), var1.substring(var4 + 1));
       int var6 = send(var0, var8);

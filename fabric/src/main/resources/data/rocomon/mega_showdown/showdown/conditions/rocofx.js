@@ -46,7 +46,7 @@
       if (en.exists && en.addEnergy && en.getEnergy && from && from.isActive && from.hp && to) {
         const got = Math.min(spec.steal, en.getEnergy(battle, from));
         if (got > 0) en.addEnergy(battle, from, -got);
-        if (got > 0) en.addEnergy(battle, to, got);
+        if (got > 0) { en.addEnergy(battle, to, got); to.m.stoleEnergy = true; }
       }
     }
     if (spec.boost) {
@@ -54,15 +54,18 @@
       battle.boost(spec.boost, foe, source, move);
     }
     if (spec.speedPermanent && foe) {
-      foe.m.rocoPermanentSpe = (foe.m.rocoPermanentSpe || 0) + spec.speedPermanent;
+      if (battle.__gbRocoEnabled) cond("rocooptics").addPermanent(foe.m, "spe", spec.speedPermanent, "rocoPermanentSpe");
+      else foe.m.rocoPermanentSpe = (foe.m.rocoPermanentSpe || 0) + spec.speedPermanent;
     }
     if (spec.powerPermanent && foe) {
-      foe.m.rocoPermanentPower = (foe.m.rocoPermanentPower || 0) + spec.powerPermanent;
+      if (battle.__gbRocoEnabled) cond("rocooptics").addPermanent(foe.m, "power", spec.powerPermanent, "rocoPermanentPower");
+      else foe.m.rocoPermanentPower = (foe.m.rocoPermanentPower || 0) + spec.powerPermanent;
     }
     if (spec.mark) {
 
       const s = side(foe);
-      if (s && (!foe.hp || !target || target.hp)) s.addSideCondition(spec.mark, source, move);
+      if (spec.mark === "menghua" && battle.__gbRocoEnabled) cond("menghua").gain(battle, foe, move);
+      else if (s && (!foe.hp || !target || target.hp)) s.addSideCondition(spec.mark, source, move);
     }
     if (spec.fengxian) {
 
@@ -158,10 +161,18 @@
     let layers = 0;
     for (const s of sides) {
       if (!s) continue;
+      if (battle.__gbRocoEnabled && s.active.length > 1 && (!spec.kind || ["any","debuff"].includes(spec.kind))) {
+        const holder = s === source.side ? source : target;
+        if (holder?.m.rocoMenghua) {
+          const took = Math.min(holder.m.rocoMenghua, spec.layers ?? 99);
+          holder.m.rocoMenghua -= took;
+          layers += took;
+        }
+      }
       for (const id in s.sideConditions) {
         const st = s.sideConditions[id];
         const cond = battle.dex.conditions.getByID(id);
-        if (!cond || !cond.exists || !cond.markKind) continue;
+        if (!cond || !cond.exists || !cond.markKind || cond.markPermanent || cond.markKind === "ability") continue;
         if (spec.kind && spec.kind !== "any" && cond.markKind !== spec.kind) continue;
         const want = typeof spec.layers === "number" ? spec.layers : 99;
         const have = st.stacks || 1;

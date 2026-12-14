@@ -1,39 +1,104 @@
 {
-    "rootBone": "lifangren",
-    "poses": {
-        "standing": {
-            "poseTypes": [
-                "STAND",
-                "NONE",
-                "PORTRAIT",
-                "PROFILE"
-            ],
-            "animations": [
-                "q.look('head')",
-                "q.bedrock('lifangren', 'ground_idle')"
-            ]
-        },
-        "walking": {
-            "poseTypes": [
-                "WALK",
-                "SWIM"
-            ],
-            "animations": [
-                "q.look('head')",
-                "q.bedrock('lifangren', 'ground_walk')"
-            ]
-        }
+  "rootBone": "lifangren",
+  "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('lifangren', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
     },
-    "portraitScale": 1.2,
-    "portraitTranslation": [
-        -0.1,
-        2.3,
-        0.0
-    ],
-    "profileScale": 0.3505,
-    "profileTranslation": [
-        0.0,
-        1.2091,
-        0.0
-    ]
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('lifangren', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('lifangren', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('lifangren', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('lifangren', 'ground_idle')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('lifangren', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.064",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('lifangren', 'ground_walk')"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    }
+  },
+  "portraitScale": 1.2,
+  "portraitTranslation": [
+    -0.1,
+    2.3,
+    0
+  ],
+  "profileScale": 0.3505,
+  "profileTranslation": [
+    0,
+    1.2091,
+    0
+  ],
+  "profileSummaryScale": 0.2839,
+  "profileSummaryTranslation": [
+    -0.075,
+    1.3073,
+    0
+  ]
 }

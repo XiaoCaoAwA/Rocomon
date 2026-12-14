@@ -54,8 +54,9 @@ public class PartyExtrasWeaknessMixin {
       if (b != null) {
          Object out = newResult("party.extras.cobblemon.client.gui.PokemonWeaknessHelper$WeaknessResult");
          if (out != null) {
-            put(out, "x4Weaknesses", b.x4Weaknesses);
-            put(out, "x2Weaknesses", b.x2Weaknesses);
+            boolean custom=net.minecraft.client.Minecraft.getInstance().screen instanceof com.cobblemon.mod.common.client.gui.summary.Summary;
+            put(out, "x4Weaknesses", custom?List.of():b.x4Weaknesses);
+            put(out, "x2Weaknesses", custom?List.of():b.x2Weaknesses);
             note(b.x2Weaknesses.size() + b.x4Weaknesses.size(), b.x2Weaknesses.size(), b.x4Weaknesses.size());
             cir.setReturnValue(out);
          }
@@ -81,7 +82,7 @@ public class PartyExtrasWeaknessMixin {
    private static void note(int total, int x2, int x4) {
       if (logged < 6) {
          ++logged;
-         GlobalBattleCoreMod.LOGGER.info("[Rocomon] 弱点那一栏接管 克=共{}项（×2={} ×4={}）", new Object[]{total, x2, x4});
+         GlobalBattleCoreMod.LOGGER.info("[Rocomon] 弱点那一栏接管 克=共{}项（×2={} 高倍={}）", new Object[]{total, x2, x4});
       }
    }
 

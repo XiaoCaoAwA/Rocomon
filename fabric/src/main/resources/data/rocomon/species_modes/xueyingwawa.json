@@ -15,7 +15,95 @@
     "zhuomicang"
   ],
   "moves": [
-    "fengchuixue",
-    "shuangjiang"
-  ]
+    "1:fangyu",
+    "1:shuangjiang",
+    "1:fengchuixue",
+    "8:dangtoubanghe",
+    "9:tianxinxuhang",
+    "11:chaojitangguo",
+    "17:wuqihuanrao",
+    "22:bingqiang",
+    "26:baofengxue",
+    "29:shengridangao",
+    "35:sajiao",
+    "36:dongzhi",
+    "37:bingjingzhui",
+    "40:bingdian",
+    "45:poguanposhuai",
+    "48:suibingbing"
+  ],
+  "skillStoneMoves": [
+    "lianglianzengxiao",
+    "yingjifanying",
+    "wuweizhixin",
+    "jiagu",
+    "jieyong",
+    "shuangtian",
+    "lengfeng",
+    "bingkunfu",
+    "shunjianlingdu",
+    "baomihuabaopo",
+    "chizizhixin",
+    "jiguchuanhua",
+    "tansuo",
+    "erlubeifan",
+    "xingguiliebian",
+    "shuangxing"
+  ],
+  "bloodlineMoves": {
+    "roconormal": [
+      "xingxingzhuangji"
+    ],
+    "rocograss": [
+      "tuzhang"
+    ],
+    "rocofire": [
+      "yinran"
+    ],
+    "rocowater": [
+      "xushui"
+    ],
+    "rocolight": [
+      "hongguangchongji"
+    ],
+    "rocoground": [
+      "nijiangkaijia"
+    ],
+    "rocoice": [
+      "bingzhua"
+    ],
+    "rocodragon": [
+      "shenglongpaoxiao"
+    ],
+    "rocoelectric": [
+      "mabi"
+    ],
+    "rocopoison": [
+      "dubaozi"
+    ],
+    "rocobug": [
+      "jiamei"
+    ],
+    "rocofight": [
+      "huajin"
+    ],
+    "rocofly": [
+      "yuhuajiasu"
+    ],
+    "rococute": [
+      "feiwen"
+    ],
+    "rocoghost": [
+      "gouhun"
+    ],
+    "rocodark": [
+      "tanlan"
+    ],
+    "rocomachine": [
+      "niehechuandi"
+    ],
+    "rocomagic": [
+      "chaoweitoushe"
+    ]
+  }
 }

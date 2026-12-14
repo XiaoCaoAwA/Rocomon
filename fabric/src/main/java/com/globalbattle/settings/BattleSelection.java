@@ -9,16 +9,24 @@ import com.cobblemon.mod.common.battles.BattleSide;
 import com.cobblemon.mod.common.battles.BattleStartError;
 import com.cobblemon.mod.common.battles.BattleStartResult;
 import com.cobblemon.mod.common.battles.ErroredBattleStart;
+import com.cobblemon.mod.common.battles.SuccessfulBattleStart;
+import com.cobblemon.mod.common.battles.actor.MultiPokemonBattleActor;
 import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
+import com.cobblemon.mod.common.battles.actor.PokemonBattleActor;
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.globalbattle.rules.ModeLoadouts;
+import com.globalbattle.rules.ModeMovePool;
+import com.globalbattle.rules.Pollution;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import kotlin.Unit;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -77,40 +85,108 @@ public final class BattleSelection {
       }
    }
 
-   private static BattleStartResult start(BattleFormat var0, BattleSide var1, BattleSide var2, boolean var3, boolean var4) {
-      if (var4) {
-         String var5 = (String)ModePolicy.with(true, () -> {
-            for(BattleSide side : List.of(var1, var2)) {
-               for(BattleActor var7 : side.getActors()) {
-                  for(BattlePokemon var9 : var7.getPokemonList()) {
-                     Pokemon var10 = var9 == null ? null : var9.getOriginalPokemon();
-                     if (var10 != null) {
-                        String var11 = BattleSystemAccess.problem(var10);
-                        if (var11 != null) {
-                           return var11;
+   private static BattleStartResult start(BattleFormat format, BattleSide a, BattleSide b, boolean checks, boolean roco) {
+      List<BattleSide> sides = List.of(a, b);
+      for (BattleSide side : sides) {
+         for (BattleActor actor : side.getActors()) {
+            if (actor instanceof PlayerBattleActor && BattleRegistry.getBattleByParticipatingPlayerId(actor.getUuid()) != null) {
+               return error("参战玩家已在另一场对战中。");
+            }
+         }
+      }
+
+      // Original Pokemon drive rule checks. Cobblemon packs the effected Pokemon,
+      // which can be a separate, level-adjusted copy with a different UUID.
+      Map<Pokemon, UUID> players = new IdentityHashMap<>();
+      boolean started = false;
+      try {
+         BattleStartResult result = ModePolicy.with(roco, () -> {
+            for (BattleSide side : sides) {
+               for (BattleActor actor : side.getActors()) {
+                  for (BattlePokemon bp : actor.getPokemonList()) {
+                     Pokemon original = bp == null ? null : bp.getOriginalPokemon();
+                     if (original == null) continue;
+                     // Wild moveset builders read the combined learnset. Resolve
+                     // the active profile before legality checks, which run before Showdown.
+                     boolean wild = (actor instanceof PokemonBattleActor || actor instanceof MultiPokemonBattleActor)
+                             && original.isWild();
+                     boolean polluted = wild && Pollution.isPolluted(original);
+                     if (polluted) {
+                        // An already-open capture window belongs to the first challenger.
+                        var entity = original.getEntity();
+                        var existing = entity == null ? null : entity.getBattle();
+                        if (existing != null && !existing.getEnded()) return error("这只污染精灵正在另一场战斗中。");
+                        if (!Pollution.beginEncounter(original, bp.getEffectedPokemon()))
+                           return error("无法初始化污染精灵的配招，请检查洛克技能数据。");
+                     }
+                     boolean wildProfile = wild && (polluted || ModeMovePool.usesProfileLevels(original));
+                     if ((actor instanceof PlayerBattleActor || wildProfile) && ModeMovePool.managed(original)) {
+                        if (actor instanceof PlayerBattleActor player) {
+                           UUID owner = original.getOwnerUUID();
+                           if (owner != null && !owner.equals(player.getUuid())) {
+                              return error("精灵归属已改变，请重新发起对战。");
+                           }
+                           players.put(original, actor.getUuid());
                         }
+                        if (!ModeLoadouts.apply(original, roco)) {
+                           String issue = original.getDisplayName(false).getString() + " 在" + (roco ? "洛克" : "宝可梦")
+                              + "模式下没有已解锁的可用招式，请更换队伍或切换模式。";
+                           // Forced encounters have no error callback in Cobblemon.
+                           ServerPlayer entity = actor instanceof PlayerBattleActor player ? player.getEntity() : null;
+                           if (entity != null) entity.displayClientMessage(Component.literal(issue), true);
+                           return error(issue);
+                        }
+                        Pokemon effected = bp.getEffectedPokemon();
+                        if (effected != original) {
+                           ModeLoadouts.copyToBattle(original, effected, roco);
+                           // BattleBuilder heals adjusted-level copies before this hook.
+                           if (format.getAdjustLevel() > 0) {
+                              for (var move : effected.getMoveSet().getMoves()) move.setCurrentPp(move.getMaxPp());
+                           }
+                        }
+                     }
+                     if (roco) {
+                        String issue = BattleSystemAccess.problem(original);
+                        if (issue != null) return error(issue);
                      }
                   }
                }
             }
-
-            return null;
+            BYPASS.set(true);
+            try {
+               return BattleRegistry.startBattle(ModePolicy.format(format, roco), a, b, checks);
+            } finally {
+               BYPASS.remove();
+            }
          });
-         if (var5 != null) {
-            return error(var5);
+         if (result instanceof SuccessfulBattleStart success) {
+            started = true;
+            if (!players.isEmpty()) {
+               success.getBattle().getOnEndHandlers().add(battle -> {
+                  restore(players);
+                  return Unit.INSTANCE;
+               });
+            }
          }
-      }
-
-      BYPASS.set(true);
-
-      BattleStartResult var9;
-      try {
-         var9 = (BattleStartResult)ModePolicy.with(var4, () -> BattleRegistry.startBattle(ModePolicy.format(var0, var4), var1, var2, var3));
+         return result;
       } finally {
-         BYPASS.remove();
+         if (!started) restore(players);
       }
+   }
 
-      return var9;
+   private static void restore(Map<Pokemon, UUID> players) {
+      // In normal battles the original has already paid PP. In safe-copy
+      // battles Cobblemon deliberately discards changes to the temporary copy.
+      players.forEach((mon, owner) -> {
+         try {
+            UUID current = mon.getOwnerUUID();
+            boolean preferred = PlayerModes.roco(current == null ? owner : current);
+            ModePolicy.with(preferred, () -> ModeLoadouts.apply(mon, preferred));
+         } catch (RuntimeException ex) {
+            LoggerFactory.getLogger("rocomon").error("[Rocomon] 恢复战外配招失败 {}", mon.getUuid(), ex);
+         }
+      });
+      players.clear();
    }
 
    public static void answer(ServerPlayer var0, ModeAnswer var1) {
@@ -156,8 +232,16 @@ public final class BattleSelection {
                PENDING.remove(var2.token());
 
                try {
-                  PlayerModes.save(var0.getUUID(), var1.roco(), var1.remember());
-                  var2.result().resolve(start(var2.format(), var2.a(), var2.b(), var2.checks(), var1.roco()));
+                  BattleStartResult result = start(var2.format(), var2.a(), var2.b(), var2.checks(), var1.roco());
+                  if (var1.remember() && result instanceof SuccessfulBattleStart) {
+                     try {
+                        PlayerModes.save(var0.getUUID(), var1.roco(), true);
+                     } catch (RuntimeException ex) {
+                        LoggerFactory.getLogger("rocomon").error("[Rocomon] 保存对战模式偏好失败", ex);
+                        var0.sendSystemMessage(Component.literal("本次模式仅对这场战斗生效，未能保存偏好。"));
+                     }
+                  }
+                  var2.result().resolve(result);
                } catch (Exception var12) {
                   var2.result().resolve(error("模式选择失败，请查看服务端日志。"));
                   LoggerFactory.getLogger("rocomon").error("[Rocomon] 对战模式选择失败", var12);

@@ -1,11 +1,11 @@
 {
   "stats": {
-    "spdef": 49,
-    "speed": 69,
+    "hp": 54,
     "atk": 77,
-    "spatk": 26,
-    "hp": 56,
-    "def": 58
+    "def": 65,
+    "spatk": 33,
+    "spdef": 44,
+    "speed": 69
   },
   "types": [
     "flying"

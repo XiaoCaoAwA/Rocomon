@@ -5,7 +5,7 @@
   shortDesc: "造成物伤，敌方获得1层引电。",
 
   accuracy: true,
-  basePower: 75,
+  basePower: 85,
   category: "Physical",
   pp: 15,
   priority: 0,

@@ -109,6 +109,36 @@
     "h:telepathy"
    ]
   },
+  "lanniaochun": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "lanniaoxia": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "lanniaoqiu": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
   "lifangren": {
    "roco": [
     "mangning"
@@ -183,7 +213,7 @@
     "h:moldbreaker"
    ]
   },
-  "yajiji": {
+  "yajiji1": {
    "roco": [
     "tingqixiongpu"
    ],
@@ -191,6 +221,157 @@
     "keeneye",
     "innerfocus",
     "h:defiant"
+   ]
+  },
+  "yajiji2": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  },
+  "yajiji1dengyidengya": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  },
+  "yajiji1qilaiya": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  },
+  "yajiji2jijijiya": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  },
+  "yajiji1ranleya": {
+   "roco": [
+    "tingqixiongpu"
+   ],
+   "native": [
+    "keeneye",
+    "innerfocus",
+    "h:defiant"
+   ]
+  },
+  "guoshilifangren": {
+   "native": [],
+   "roco": [
+    "qiushou"
+   ]
+  },
+  "shuilingxueyingwawa": {
+   "roco": [
+    "anmian"
+   ],
+   "native": [
+    "pmmodezhuazhunile"
+   ]
+  },
+  "huadiemiaomiao": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "h:tintedlens"
+   ]
+  },
+  "huadieqilihua": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "h:tintedlens"
+   ]
+  },
+  "huadieyoumingyan": {
+   "roco": [
+    "huadie"
+   ],
+   "native": [
+    "swarm",
+    "h:tintedlens"
+   ]
+  },
+  "dongyuquechun": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "keeneye",
+    "unnerve",
+    "h:bigpecks"
+   ]
+  },
+  "dongyuqueqiu": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "keeneye",
+    "unnerve",
+    "h:bigpecks"
+   ]
+  },
+  "dongyuquexia": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "keeneye",
+    "unnerve",
+    "h:bigpecks"
+   ]
+  },
+  "xuerongniaochun": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "xuerongniaoqiu": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
+   ]
+  },
+  "xuerongniaoxia": {
+   "roco": [
+    "shunfeng"
+   ],
+   "native": [
+    "frisk",
+    "infiltrator",
+    "h:telepathy"
    ]
   }
  }

@@ -1,1 +1,104 @@
-{"rootBone": "emolang", "poses": {"standing": {"poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"], "animations": ["q.look('head')", "q.bedrock('emolang', 'ground_idle')"]}, "walking": {"poseTypes": ["WALK", "SWIM"], "animations": ["q.look('head')", "q.bedrock('emolang', 'ground_walk')"]}}, "portraitScale": 1.8, "portraitTranslation": [-0.5, 0.95, 0.0], "profileScale": 0.6, "profileTranslation": [0.0, 0.8, 0.0]}
+{
+  "rootBone": "emolang",
+  "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('emolang', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('emolang', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('emolang', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('emolang', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('emolang', 'ground_idle')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('emolang', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.0941",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('emolang', 'ground_walk')"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    }
+  },
+  "portraitScale": 1.8,
+  "portraitTranslation": [
+    -0.5652,
+    0.9164,
+    0
+  ],
+  "profileScale": 0.6,
+  "profileTranslation": [
+    0,
+    0.8,
+    0
+  ],
+  "profileSummaryScale": 0.6,
+  "profileSummaryTranslation": [
+    0.0375,
+    0.7916,
+    0
+  ]
+}

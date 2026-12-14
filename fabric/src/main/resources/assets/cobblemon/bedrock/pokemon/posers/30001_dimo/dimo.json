@@ -1,1 +1,140 @@
-{"rootBone": "dimo", "poses": {"standing": {"poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"], "animations": ["q.look('head')", "q.bedrock('dimo', 'ground_idle')"]}, "walking": {"poseTypes": ["WALK", "SWIM"], "animations": ["q.look('head')", "q.bedrock('dimo', 'ground_walk')"]}}, "portraitScale": 1.94, "portraitTranslation": [-0.32, -0.41, 0.0], "profileScale": 0.77, "profileTranslation": [0.0, 0.6, 0.0]}
+{
+  "rootBone": "dimo",
+  "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('dimo', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('dimo', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('dimo', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('dimo', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('dimo', 'ground_idle')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('dimo', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.0364",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('dimo', 'ground_walk')"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "shoulder_left": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "animations": [
+        "q.bedrock('dimo', 'shoulder_left')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            1.81384,
+            -0.52
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "animations": [
+        "q.bedrock('dimo', 'shoulder_right')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0,
+            1.81384,
+            -0.52
+          ]
+        }
+      ]
+    }
+  },
+  "portraitScale": 1.94,
+  "portraitTranslation": [
+    -0.4282,
+    -0.4748,
+    0
+  ],
+  "profileScale": 0.77,
+  "profileTranslation": [
+    0,
+    0.6,
+    0
+  ],
+  "profileSummaryScale": 0.77,
+  "profileSummaryTranslation": [
+    0.05,
+    0.5503,
+    0
+  ]
+}

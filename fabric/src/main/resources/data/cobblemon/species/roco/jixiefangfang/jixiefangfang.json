@@ -16,16 +16,15 @@
   "aspects": [],
   "baseExperienceYield": 133,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 45,
   "eggCycles": 20,
   "eggGroups": [
-    "field",
-    "fairy"
+    "mineral"
   ],
   "evYield": {
     "attack": 1,
-    "defence": 1,
+    "defence": 0,
     "hp": 0,
     "special_attack": 0,
     "special_defence": 0,
@@ -36,16 +35,27 @@
   "weight": 950,
   "hitbox": {
     "fixed": false,
-    "height": 0.6,
-    "width": 0.5
+    "height": 1.2,
+    "width": 0.8
   },
   "implemented": true,
   "labels": [
     "roco"
   ],
   "moves": [
+    "1:fangyu",
     "1:xiedou",
     "1:gangqianzhihuan",
+    "4:xianfazhiren",
+    "6:niehechuandi",
+    "12:chilunniuju",
+    "21:lianglianzengxiao",
+    "23:gangtiehongliu",
+    "32:zhouchengzhicheng",
+    "34:zhuchangyoushi",
+    "38:liandongzhuangzhi",
+    "39:jianzhaochaizhao",
+    "50:yingjifanying",
     "1:protect",
     "1:metalclaw",
     "1:recycle",
@@ -91,25 +101,28 @@
   "pokedex": [
     "cobblemon.species.jixiefangfang.desc"
   ],
-  "maleRatio": 0.5,
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "36-56",
-          "SKILL": "40-60",
-          "SPEED": "32-52",
-          "STAMINA": "36-56",
-          "JUMP": "16-36"
+  "evolutions": [
+    {
+      "id": "jixiefangfang_duocaifangfang",
+      "variant": "level_up",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 28
         }
+      ],
+      "result": "duocaifangfang",
+      "learnableMoves": [],
+      "consumeHeldItem": false
+    }
+  ],
+  "maleRatio": 0.5,
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.083
       }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
-  }
+    }
+  },
+  "shoulderMountable": true
 }

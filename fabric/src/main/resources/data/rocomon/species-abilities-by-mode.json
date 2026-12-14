@@ -25,6 +25,15 @@
     "lanniao": [
       "pmmodeshunfeng"
     ],
+    "lanniaochun": [
+      "pmmodeshunfeng"
+    ],
+    "lanniaoxia": [
+      "pmmodeshunfeng"
+    ],
+    "lanniaoqiu": [
+      "pmmodeshunfeng"
+    ],
     "lifangren": [],
     "maodouwawa": [
       "pmmodezhuazhunile"
@@ -38,7 +47,36 @@
       "pmmodezhuazhunile"
     ],
     "xueyuanguagua": [],
-    "yajiji": []
+    "yajiji1": [],
+    "yajiji2": [],
+    "yajiji1dengyidengya": [],
+    "yajiji1qilaiya": [],
+    "yajiji2jijijiya": [],
+    "yajiji1ranleya": [],
+    "shuilingxueyingwawa": [
+      "pmmodezhuazhunile"
+    ],
+    "huadiemiaomiao": [],
+    "huadieqilihua": [],
+    "huadieyoumingyan": [],
+    "dongyuquechun": [
+      "pmmodeshunfeng"
+    ],
+    "dongyuqueqiu": [
+      "pmmodeshunfeng"
+    ],
+    "dongyuquexia": [
+      "pmmodeshunfeng"
+    ],
+    "xuerongniaochun": [
+      "pmmodeshunfeng"
+    ],
+    "xuerongniaoqiu": [
+      "pmmodeshunfeng"
+    ],
+    "xuerongniaoxia": [
+      "pmmodeshunfeng"
+    ]
   },
   "roco": {
     "daermaodou": [
@@ -74,6 +112,15 @@
     "lanniao": [
       "shunfeng"
     ],
+    "lanniaochun": [
+      "shunfeng"
+    ],
+    "lanniaoxia": [
+      "shunfeng"
+    ],
+    "lanniaoqiu": [
+      "shunfeng"
+    ],
     "lifangren": [
       "mangning"
     ],
@@ -95,8 +142,56 @@
     "xueyuanguagua": [
       "liuxuesheng"
     ],
-    "yajiji": [
+    "yajiji1": [
       "tingqixiongpu"
+    ],
+    "yajiji2": [
+      "tingqixiongpu"
+    ],
+    "yajiji1dengyidengya": [
+      "tingqixiongpu"
+    ],
+    "yajiji1qilaiya": [
+      "tingqixiongpu"
+    ],
+    "yajiji2jijijiya": [
+      "tingqixiongpu"
+    ],
+    "yajiji1ranleya": [
+      "tingqixiongpu"
+    ],
+    "guoshilifangren": [
+      "qiushou"
+    ],
+    "shuilingxueyingwawa": [
+      "anmian"
+    ],
+    "huadiemiaomiao": [
+      "huadie"
+    ],
+    "huadieqilihua": [
+      "huadie"
+    ],
+    "huadieyoumingyan": [
+      "huadie"
+    ],
+    "dongyuquechun": [
+      "shunfeng"
+    ],
+    "dongyuqueqiu": [
+      "shunfeng"
+    ],
+    "dongyuquexia": [
+      "shunfeng"
+    ],
+    "xuerongniaochun": [
+      "shunfeng"
+    ],
+    "xuerongniaoqiu": [
+      "shunfeng"
+    ],
+    "xuerongniaoxia": [
+      "shunfeng"
     ]
   }
 }

@@ -45,11 +45,18 @@
   },
 
   onModifyAtk(atk) {
+    if (this.__gbRocoEnabled) return;
     return this.chainModify(this.effect.markMultiplier.call(this));
   },
 
   onModifySpA(spa) {
+    if (this.__gbRocoEnabled) return;
     return this.chainModify(this.effect.markMultiplier.call(this));
+  },
+
+  onBasePower(basePower, attacker, defender, move) {
+    if (!this.__gbRocoEnabled || !basePower || move.category === "Status") return;
+    return this.chainModify([10 + this.effectState.stacks, 10]);
   },
 
   onSideEnd(side) {

@@ -22,9 +22,12 @@
 
     for (const side of this.sides) {
       if (!side || !side.active.some((p) => p && p.hp)) continue;
-      for (let i = 0; i < this.effect.rocoStacksPerTurn; i++) {
-        side.addSideCondition(this.effect.rocoMark, side.active[0], this.effect);
-      }
+      /* One weather application adds two layers. Only an active opposing
+         Hide and Seek holder can claim it, even if someone else set the weather.
+         Freeze itself rejects immune targets and a full stack. */
+      const owner = side.foe?.active.find(p => p?.hp && p.ability === "zhuomicang" && !p.ignoringAbility());
+      const weather = {...this.effect, rocoMarkStacks:this.effect.rocoStacksPerTurn};
+      side.addSideCondition(this.effect.rocoMark, owner || side.active.find(p => p?.hp), weather);
     }
   },
 

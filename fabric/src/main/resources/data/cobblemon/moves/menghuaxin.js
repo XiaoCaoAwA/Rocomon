@@ -9,6 +9,7 @@
   priority: 0,
   rocoEnergy: 2,
   rocoBattleSide: "both",
+  ignoreImmunity: true,
   target: "self",
   type: "rococute",
   onHit(source) {
@@ -16,6 +17,7 @@
     if (!battle) return;
     const cond = battle.dex.conditions.get("menghua");
     if (!cond || !cond.exists) return;
+    if (battle.__gbRocoEnabled) return cond.gain(battle, source, this.effect);
     const side = source.side;
     if (!side.sideConditions.menghua) {
       side.addSideCondition("menghua", source, this.effect || cond);

@@ -1,63 +1,43 @@
 package com.globalbattle.mixin;
 
 import com.cobblemon.mod.common.api.moves.MoveTemplate;
+import com.cobblemon.mod.common.api.pokemon.moves.Learnset;
 import com.cobblemon.mod.common.pokemon.Pokemon;
-import com.globalbattle.rules.RocoMoveGate;
-import com.globalbattle.rules.ModeProfileResolver;
-import com.globalbattle.rules.SystemSwitches;
-import java.util.ArrayList;
-import java.util.List;
+import com.globalbattle.rules.ModeMovePool;
+import java.util.Set;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin({Pokemon.class})
+@Mixin(Pokemon.class)
 public abstract class RocoRelearnableGateMixin {
-   @Inject(
-      method = {"getRelearnableMoves()Ljava/lang/Iterable;"},
-      at = @At("RETURN"),
-      cancellable = true,
-      remap = false,
-      require = 0
-   )
-   private void rocomon$hideBlockedRelearnables(CallbackInfoReturnable<Iterable<MoveTemplate>> cir) {
-      Iterable<MoveTemplate> got = (Iterable)cir.getReturnValue();
-      if (got != null) {
-         Pokemon pokemon = (Pokemon)(Object)this;
-         ModeProfileResolver.Mode mode = SystemSwitches.rocoBattleSystem()
-               ? ModeProfileResolver.Mode.ROCO : ModeProfileResolver.Mode.POKEMON;
-         var profile = pokemon.getSpecies() == null ? null
-               : ModeProfileResolver.get(pokemon.getSpecies().getResourceIdentifier().getPath(), mode);
-         if (mode == ModeProfileResolver.Mode.POKEMON && pokemon.getForm() != null && pokemon.getSpecies() != null) {
-            String base = pokemon.getSpecies().getResourceIdentifier().getPath();
-            String form = pokemon.getForm().getName();
-            String formId = base.equals("lifangren") && form.equalsIgnoreCase("Guoshi") ? "guoshilifangren"
-                  : base.equals("xueyingwawa") && form.equalsIgnoreCase("Shuiling") ? "shuilingxueyingwawa" : null;
-            if (formId != null) profile = ModeProfileResolver.get(formId, mode);
-         }
-         java.util.Set<String> allowed = profile == null ? java.util.Set.of()
-               : new java.util.HashSet<>(profile.moves());
-         List<MoveTemplate> kept = new ArrayList();
-         boolean blockedAny = false;
+    @Redirect(method = {"addExperience", "initializeMoveset"},
+            at = @At(value = "INVOKE", target = "Lcom/cobblemon/mod/common/api/pokemon/moves/Learnset;getLevelUpMovesUpTo(I)Ljava/util/Set;", remap = false),
+            remap = false, require = 3)
+    private Set<MoveTemplate> rocomon$modeLevelMoves(Learnset learnset, int level) {
+        return ModeMovePool.levelUpMoves((Pokemon)(Object)this, learnset, level);
+    }
 
-         for(MoveTemplate t : got) {
-            if (t != null) {
-               String id = t.getName() == null ? "" : t.getName().toLowerCase(java.util.Locale.ROOT);
-               if ((profile != null && !allowed.isEmpty() && !allowed.contains(id)) || RocoMoveGate.blocked(t)) {
-                  blockedAny = true;
-                  RocoMoveGate.noteBlocked("回忆候选表", t.getName());
-               } else {
-                  kept.add(t);
-               }
-            }
-         }
+    // External learnsets may contain Roco skills too. Do not edit a shared
+    // Cobblemon collection or remove an equipped legacy move from the Pokemon.
+    @Inject(method = "getAllAccessibleMoves()Ljava/util/Set;", at = @At("RETURN"),
+            cancellable = true, remap = false, require = 1)
+    private void rocomon$filterSignatures(CallbackInfoReturnable<Set<MoveTemplate>> cir) {
+        var available = cir.getReturnValue();
+        if (available == null || available.stream().noneMatch(m -> com.globalbattle.rules.RocoMoveGate.signature(m.getName()))) return;
+        var filtered = new java.util.LinkedHashSet<>(available);
+        filtered.removeIf(m -> com.globalbattle.rules.RocoMoveGate.signature(m.getName()));
+        cir.setReturnValue(filtered);
+    }
 
-         if (blockedAny) {
-            cir.setReturnValue(kept);
-         }
-
-      }
-   }
+    // getRelearnableMoves subtracts the equipped moves from this same set.
+    @Inject(method = "getAllAccessibleMoves()Ljava/util/Set;", at = @At("HEAD"),
+            cancellable = true, remap = false, require = 1)
+    private void rocomon$modePool(CallbackInfoReturnable<Set<MoveTemplate>> cir) {
+        Pokemon mon = (Pokemon)(Object)this;
+        if (ModeMovePool.managed(mon))
+            cir.setReturnValue(ModeMovePool.unlocked(mon, ModeMovePool.mode(mon)));
+    }
 }
-

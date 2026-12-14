@@ -25,11 +25,12 @@
   "evYield": {
     "attack": 0,
     "defence": 0,
-    "hp": 0,
+    "hp": 1,
     "special_attack": 0,
-    "special_defence": 1,
+    "special_defence": 0,
     "speed": 0
   },
+  "baseScale": 0.6,
   "maleRatio": 0.5,
   "height": 4,
   "weight": 375,
@@ -44,9 +45,20 @@
   ],
   "moves": [
     "1:zhezhen",
-    "1:shixin",
-    "1:chongci",
-    "1:meihuo",
+    "1:chongjian",
+    "1:fangyu",
+    "2:shixin",
+    "7:kunfu",
+    "11:chongci",
+    "17:shengridangao",
+    "21:yanhu",
+    "27:meihuo",
+    "34:shifu",
+    "35:chaojitangguo",
+    "37:tianxinxuhang",
+    "40:chonggu",
+    "49:baomihuabaopo",
+    "50:dahan",
     "1:furycutter",
     "1:lifedew",
     "1:protect",
@@ -111,24 +123,5 @@
       "consumeHeldItem": false
     }
   ],
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "40-60",
-          "SKILL": "40-60",
-          "SPEED": "40-60",
-          "STAMINA": "14-34",
-          "JUMP": "11-31"
-        }
-      }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
-  }
+  "shoulderMountable": true
 }

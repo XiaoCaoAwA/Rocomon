@@ -1,8 +1,8 @@
 {
   name: "Dampen",
   rating: 2,
-  desc: "The user dampens itself, gaining 1 stack of Wet Mark. While a Wet Mark is on the slot, every move there costs 1 less energy.",
-  shortDesc: "Gains the user's side 1 Wet Mark stack: all moves in the slot cost 1 less energy.",
+  desc: "The user dampens itself, gaining 1 stack of Wet Mark. In Roco mode each stack reduces move costs by 1, to a minimum of 0. Up to 99 stacks.",
+  shortDesc: "Gains 1 Wet Mark. In Roco mode each stack reduces move costs by 1.",
 
   accuracy: true,
   basePower: 0,

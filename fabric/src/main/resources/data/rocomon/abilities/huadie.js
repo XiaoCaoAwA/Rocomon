@@ -2,7 +2,7 @@
   name: "Huadie",
   num: -20260921,
   rating: 4,
-  desc: "化茧 (Roco Kingdom): when a move would knock this Pokemon out, it gains 1 stack of Menghua and takes no damage from that hit. Each stack reverts it one evolution stage at the end of the turn, its stats dropping with it. Triggers at most twice per battle, and never if this Pokemon has no previous evolution.",
+  desc: "化茧 (Roco Kingdom): when damage would knock this Pokemon out, it gains 1 stack of Menghua and takes no damage from that hit. Each stack reverts it one evolution stage immediately, its stats dropping with it. Triggers at most twice per battle, and never if this Pokemon has no previous evolution.",
   shortDesc: "Nullifies a lethal hit and reverts one evolution stage (Menghua stack in the Roco system). Max 2 per battle.",
   rocoBattleSide: "both",
   rocoNativeDesc: true,
@@ -74,15 +74,22 @@
   onDamagePriority: -100,
 
   rocoOn(pokemon) {
-    const battle = pokemon && pokemon.battle;
-    if (!battle) return true;
-    const gateNow = battle.dex.conditions.get("rocoenergy");
-    return true;
+    return pokemon?.battle?.__gbRocoEnabled !== false || pokemon?.battle?.__gbModeEffects?.fallbackAbilities?.includes("huadie");
   },
 
   onDamage(damage, target, source, effect) {
+    if (!target.hp || damage < target.hp || target.transformed) return;
+    if (this.__gbRocoEnabled) {
+      /* Charge usage to this holder, independent of the removable mark.
+         Devolve immediately so the next hit sees the new stats and stage. */
+      const mh = this.dex.conditions.get("menghua");
+      if ((target.abilityState.huadieStacks || 0) >= 2 || !mh.huadiePrevo(this, target)) return;
+      if (!mh.gain(this, target, {id:"huadie", rocoMarkStacks:1})) return;
+      target.abilityState.huadieStacks = (target.abilityState.huadieStacks || 0) + 1;
+      this.add("-activate", target, "ability: Huadie");
+      return 0;
+    }
     if (!effect || effect.effectType !== "Move") return;
-    if (damage < target.hp) return;
     if ((target.abilityState.huadieStacks || 0) >= 2) return;
     if (!this.effect.huadiePrevo(this, target)) return;
 
@@ -94,7 +101,8 @@
   },
 
   onSwitchIn(pokemon) {
-    const stacks = pokemon.abilityState.huadieStacks;
+    if (this.__gbRocoEnabled) return;
+    const stacks = pokemon.abilityState.huadieStacks || 0;
     if (!stacks) return;
 
     if (pokemon.species.name === pokemon.baseSpecies.name) {

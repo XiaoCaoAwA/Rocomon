@@ -12,6 +12,7 @@
   },
 
   onSideRestart() {
+    if (this.effectState.plus >= 99) return false;
     this.effectState.plus = (this.effectState.plus || 0) + 1;
     return true;
   },

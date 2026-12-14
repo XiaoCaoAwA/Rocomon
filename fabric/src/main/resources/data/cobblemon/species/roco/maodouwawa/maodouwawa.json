@@ -16,16 +16,17 @@
   "aspects": [],
   "baseExperienceYield": 158,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 75,
   "eggCycles": 20,
   "eggGroups": [
-    "field"
+    "human_like",
+    "fairy"
   ],
   "evYield": {
-    "attack": 1,
+    "attack": 0,
     "defence": 0,
-    "hp": 1,
+    "hp": 2,
     "special_attack": 0,
     "special_defence": 0,
     "speed": 0
@@ -35,7 +36,7 @@
   "weight": 2292,
   "hitbox": {
     "fixed": false,
-    "height": 0.6,
+    "height": 1.1,
     "width": 0.5
   },
   "implemented": true,
@@ -43,8 +44,22 @@
     "roco"
   ],
   "moves": [
-    "1:fengchuixue",
+    "1:fangyu",
     "1:shuangjiang",
+    "1:fengchuixue",
+    "8:dangtoubanghe",
+    "9:tianxinxuhang",
+    "11:chaojitangguo",
+    "17:wuqihuanrao",
+    "22:bingqiang",
+    "26:baofengxue",
+    "29:shengridangao",
+    "35:sajiao",
+    "36:dongzhi",
+    "37:bingjingzhui",
+    "40:bingdian",
+    "45:poguanposhuai",
+    "48:suibingbing",
     "1:mist",
     "1:powdersnow",
     "1:protect",
@@ -103,7 +118,7 @@
   "pokedex": [
     "cobblemon.species.maodouwawa.desc"
   ],
-  "maleRatio": 0.5,
+  "maleRatio": 0,
   "secondaryType": "rococute",
   "preEvolution": "cobblemon:daermaodou",
   "evolutions": [
@@ -119,26 +134,31 @@
       "result": "cobblemon:xueyingwawa",
       "learnableMoves": [],
       "consumeHeldItem": false
+    },
+    {
+      "id": "maodouwawa_xueyingwawa-shuiling",
+      "variant": "item_interact",
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 48
+        },
+        {
+          "variant": "time_range",
+          "range": "night"
+        }
+      ],
+      "result": "xueyingwawa shuiling",
+      "learnableMoves": [],
+      "requiredContext": "minecraft:lily_of_the_valley"
     }
   ],
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "45-65",
-          "SKILL": "40-60",
-          "SPEED": "50-70",
-          "STAMINA": "66-86",
-          "JUMP": "16-36"
-        }
+  "shoulderMountable": true,
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.055
       }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
+    }
   }
 }

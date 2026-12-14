@@ -1,6 +1,52 @@
 {
   "rootBone": "shuilingxueyingwawa",
   "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('shuilingxueyingwawa', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('shuilingxueyingwawa', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('shuilingxueyingwawa', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('shuilingxueyingwawa', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
     "standing": {
       "poseTypes": [
         "STAND",
@@ -13,27 +59,46 @@
         "q.bedrock('shuilingxueyingwawa', 'ground_idle')"
       ]
     },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('shuilingxueyingwawa', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.0279",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
     "walking": {
       "poseTypes": [
-        "WALK",
-        "SWIM"
+        "WALK"
       ],
       "animations": [
         "q.look('head')",
         "q.bedrock('shuilingxueyingwawa', 'ground_walk')"
-      ]
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
     }
   },
   "portraitScale": 1.9458,
   "portraitTranslation": [
-    -0.2,
-    0,
-    0.0
+    -0.1962,
+    -0.1723,
+    0
   ],
   "profileScale": 0.85,
   "profileTranslation": [
-    0.0,
+    0,
     0.5,
-    0.0
+    0
+  ],
+  "profileSummaryScale": 0.7395,
+  "profileSummaryTranslation": [
+    0.0125,
+    0.5692,
+    0
   ]
 }

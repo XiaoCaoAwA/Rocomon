@@ -1,8 +1,8 @@
 {
- "default": false,
- "isAspect": true,
- "keys": [
-  "qilaiya"
- ],
- "type": "flag"
+  "default": false,
+  "isAspect": true,
+  "keys": [
+    "qilaiya"
+  ],
+  "type": "flag"
 }

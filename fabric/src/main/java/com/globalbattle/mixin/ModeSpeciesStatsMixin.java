@@ -17,7 +17,9 @@ public abstract class ModeSpeciesStatsMixin {
       HashMap<Stat, Integer> source = cir.getReturnValue();
       if (source == null || source.isEmpty()) return;
       HashMap<Stat, Integer> result = new HashMap<>(source);
-      String species = ((Species)(Object)this).getResourceIdentifier().getPath();
+      var key = ((Species)(Object)this).getResourceIdentifier();
+      if (!"cobblemon".equals(key.getNamespace()) && com.globalbattle.rules.ChromaRoll.supported(key.getPath(),"",java.util.Set.of())) return;
+      String species = key.getPath();
       for (Map.Entry<Stat, Integer> entry : source.entrySet()) {
          String id = entry.getKey().getShowdownId();
          int value = ModeProfileResolver.stat(species, id, entry.getValue());

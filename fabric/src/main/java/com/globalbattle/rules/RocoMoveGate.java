@@ -1,8 +1,6 @@
 package com.globalbattle.rules;
 
-import com.cobblemon.mod.common.api.moves.Move;
 import com.cobblemon.mod.common.api.moves.MoveTemplate;
-import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.globalbattle.GlobalBattleCoreMod;
 import com.globalbattle.data.RocoScripts;
 import java.util.HashSet;
@@ -14,6 +12,16 @@ public final class RocoMoveGate {
    private static final Set<String> LOGGED = new HashSet();
    private static int logged;
 
+   // These moves remain executable for existing saves. Keep this acquisition
+   // rule separate from blockedByName(), which is also used to admit a battle.
+   private static final Set<String> SIGNATURE = Set.of(
+         "jifenglianxi", "jifengwolun", "menghuitongnian", "wanduzhenyu", "guoshanche",
+         "enianjiaohuan", "huangwuzhishi", "shenglongkuangzhan", "zuohaoshi", "chidushi");
+
+   public static boolean signature(String id) {
+      return id != null && SIGNATURE.contains(id.toLowerCase(Locale.ROOT));
+   }
+
    private RocoMoveGate() {
    }
 
@@ -22,11 +30,15 @@ public final class RocoMoveGate {
    }
 
    public static boolean blockedByName(String name) {
+      return blockedByName(name, SystemSwitches.rocoBattleSystem());
+   }
+
+   public static boolean blockedByName(String name, boolean roco) {
       try {
          if (name != null && !name.isEmpty()) {
             String id = name.toLowerCase(Locale.ROOT);
-            RocoScripts.MoveMeta meta = RocoScripts.move(id);
-            boolean roco = SystemSwitches.rocoBattleSystem();
+            if(id.equals("yuanlichongji") || id.equals("jueneng"))return true;
+            RocoScripts.MoveMeta meta = RocoScripts.move(id, roco ? ModeProfileResolver.Mode.ROCO : ModeProfileResolver.Mode.POKEMON);
             if (meta != null) {
                if (roco) {
                   if (meta.vanillaOnly()) {
@@ -43,29 +55,6 @@ public final class RocoMoveGate {
          }
       } catch (Throwable var4) {
          return false;
-      }
-   }
-
-   public static MoveTemplate hiddenIn(Pokemon pokemon) {
-      try {
-         if (pokemon != null && !SystemSwitches.rocoBattleSystem()) {
-            for(Move m : pokemon.getMoveSet().getMovesWithNulls()) {
-               if (m == null) {
-                  return null;
-               }
-
-               MoveTemplate t = m.getTemplate();
-               if (t != null && blockedByName(t.getName())) {
-                  return t;
-               }
-            }
-
-            return null;
-         } else {
-            return null;
-         }
-      } catch (Throwable var5) {
-         return null;
       }
    }
 

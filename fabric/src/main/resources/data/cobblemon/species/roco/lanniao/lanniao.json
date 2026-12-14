@@ -16,12 +16,11 @@
   "aspects": [],
   "baseExperienceYield": 187,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1.1,
   "catchRate": 45,
   "eggCycles": 20,
   "eggGroups": [
-    "flying",
-    "dragon"
+    "flying"
   ],
   "evYield": {
     "attack": 0,
@@ -36,7 +35,7 @@
   "weight": 2989,
   "hitbox": {
     "fixed": false,
-    "height": 2.04,
+    "height": 2.15,
     "width": 1.7
   },
   "implemented": true,
@@ -46,6 +45,17 @@
   "moves": [
     "1:lianglianzengxiao",
     "1:zhuoji",
+    "6:xianfazhiren",
+    "8:chengfeng",
+    "10:fangyu",
+    "13:shanfeng",
+    "18:yuhuajiasu",
+    "21:shanji",
+    "29:fengqi",
+    "30:fuchongmengji",
+    "37:kuaisuyidong",
+    "38:yuren",
+    "40:longjuanfeng",
     "1:bravebird",
     "1:uturn",
     "1:closecombat",
@@ -67,22 +77,22 @@
         "key": "cobblemon:land/horse",
         "rideSounds": [],
         "stats": {
-          "ACCELERATION": "63-83",
-          "SKILL": "40-60",
-          "SPEED": "86-100",
-          "STAMINA": "56-76",
-          "JUMP": "79-99"
+          "ACCELERATION": "82-100",
+          "SKILL": "51-71",
+          "SPEED": "78-98",
+          "STAMINA": "60-80",
+          "JUMP": "84-100"
         }
       },
       "AIR": {
         "key": "cobblemon:air/bird",
         "rideSounds": [],
         "stats": {
-          "ACCELERATION": "63-83",
-          "SKILL": "40-60",
-          "SPEED": "86-100",
-          "STAMINA": "56-76",
-          "JUMP": "79-99"
+          "ACCELERATION": "82-100",
+          "SKILL": "51-71",
+          "SPEED": "78-98",
+          "STAMINA": "60-80",
+          "JUMP": "84-100"
         }
       }
     },
@@ -118,22 +128,22 @@
             "key": "cobblemon:land/horse",
             "rideSounds": [],
             "stats": {
-              "ACCELERATION": "63-83",
-              "SKILL": "40-60",
-              "SPEED": "86-100",
-              "STAMINA": "58-78",
-              "JUMP": "75-95"
+              "ACCELERATION": "82-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "84-100"
             }
           },
           "AIR": {
             "key": "cobblemon:air/bird",
             "rideSounds": [],
             "stats": {
-              "ACCELERATION": "63-83",
-              "SKILL": "40-60",
-              "SPEED": "86-100",
-              "STAMINA": "58-78",
-              "JUMP": "75-95"
+              "ACCELERATION": "82-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "84-100"
             }
           }
         },
@@ -145,6 +155,30 @@
       },
       "pokedex": [
         "cobblemon.species.lanniao-chun.desc"
+      ],
+      "moves": [
+        "1:lianglianzengxiao",
+        "1:zhuoji",
+        "7:xianfazhiren",
+        "13:chengfeng",
+        "16:fangyu",
+        "25:shanfeng",
+        "33:yuhuajiasu",
+        "34:shanji",
+        "37:fengqi",
+        "40:fuchongmengji",
+        "43:kuaisuyidong",
+        "48:yuren",
+        "50:longjuanfeng",
+        "1:bravebird",
+        "1:uturn",
+        "1:closecombat",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
       ]
     },
     {
@@ -163,7 +197,62 @@
       "preEvolution": "cobblemon:dongyuque qiu",
       "pokedex": [
         "cobblemon.species.lanniao-qiu.desc"
-      ]
+      ],
+      "moves": [
+        "1:lianglianzengxiao",
+        "1:zhuoji",
+        "6:xianfazhiren",
+        "8:chengfeng",
+        "10:fangyu",
+        "12:shanfeng",
+        "16:yuhuajiasu",
+        "27:shanji",
+        "34:fengqi",
+        "35:fuchongmengji",
+        "37:kuaisuyidong",
+        "38:yuren",
+        "46:longjuanfeng",
+        "1:bravebird",
+        "1:uturn",
+        "1:closecombat",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
+      ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "82-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "84-100"
+            }
+          },
+          "AIR": {
+            "key": "cobblemon:air/bird",
+            "rideSounds": [],
+            "stats": {
+              "ACCELERATION": "82-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "84-100"
+            }
+          }
+        },
+        "seats": [
+          {
+            "locator": "seat_1"
+          }
+        ]
+      }
     },
     {
       "aspects": [
@@ -185,22 +274,22 @@
             "key": "cobblemon:land/horse",
             "rideSounds": [],
             "stats": {
-              "ACCELERATION": "63-83",
-              "SKILL": "40-60",
-              "SPEED": "86-100",
-              "STAMINA": "62-82",
-              "JUMP": "75-95"
+              "ACCELERATION": "84-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "87-100"
             }
           },
           "AIR": {
             "key": "cobblemon:air/bird",
             "rideSounds": [],
             "stats": {
-              "ACCELERATION": "63-83",
-              "SKILL": "40-60",
-              "SPEED": "86-100",
-              "STAMINA": "62-82",
-              "JUMP": "75-95"
+              "ACCELERATION": "84-100",
+              "SKILL": "49-69",
+              "SPEED": "78-98",
+              "STAMINA": "60-80",
+              "JUMP": "87-100"
             }
           }
         },
@@ -212,6 +301,30 @@
       },
       "pokedex": [
         "cobblemon.species.lanniao-xia.desc"
+      ],
+      "moves": [
+        "1:lianglianzengxiao",
+        "1:zhuoji",
+        "8:xianfazhiren",
+        "13:chengfeng",
+        "23:fangyu",
+        "28:shanfeng",
+        "34:yuhuajiasu",
+        "35:shanji",
+        "37:fengqi",
+        "40:fuchongmengji",
+        "41:kuaisuyidong",
+        "42:yuren",
+        "47:longjuanfeng",
+        "1:bravebird",
+        "1:uturn",
+        "1:closecombat",
+        "1:roost",
+        "1:aerialace",
+        "1:tailwind",
+        "1:featherdance",
+        "1:protect",
+        "1:facade"
       ]
     }
   ]

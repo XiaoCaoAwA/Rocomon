@@ -12,7 +12,7 @@
     }
   },
 
-  rocoWeather: ["rocorain", "rocosandstorm", "rocosnowstorm", "rocostorm", "rocosunnyday"],
+  rocoWeather: ["rocorain", "rocosandstorm", "rocosnowstorm", "rocostorm", "rocosunnyday", "rocodream"],
 
   onSetWeather(target, source, weather) {
 

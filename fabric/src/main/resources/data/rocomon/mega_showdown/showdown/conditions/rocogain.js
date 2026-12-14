@@ -8,7 +8,7 @@
   },
 
   setDrain(battle, pokemon, pct) {
-    pokemon.m.rocoDrain = Math.max(0, pct);
+    pokemon.m.rocoDrain = Math.min(990,Math.max(0, pct));
   },
 
   getDrainOnce(pokemon) {
@@ -21,7 +21,9 @@
 
   onAfterMoveSecondarySelf(source, target, move) {
     if (!source || !move || move.category === "Status") return;
-    const drain = this.effect.getDrain(source) + this.effect.getDrainOnce(source);
+    /* Passive healing belongs to the ability, never to transferable stacks. */
+    const passive = this.__gbRocoEnabled && source.hasAbility("keqiu") ? 50 : 0;
+    const drain = passive + this.effect.getDrain(source) + this.effect.getDrainOnce(source) + 10*(source.m.permanentStats?.drain || 0);
     source.m.rocoDrainOnce = 0;
     if (drain <= 0) return;
     const total = move.totalDamage || 0;
@@ -37,20 +39,25 @@
   },
 
   addCombo(battle, pokemon, n) {
-    pokemon.m.rocoCombo = this.getCombo(pokemon) + n;
+    pokemon.m.rocoCombo = Math.max(-99,Math.min(99,this.getCombo(pokemon) + n));
   },
 
-  getMoveCombo(pokemon, moveid) {
-    return (pokemon.m.rocoMoveCombo || {})[moveid] || 0;
+  getMoveCombo(pokemon, moveid, roll) {
+    return ((roll || pokemon.m).rocoMoveCombo || {})[moveid] || 0;
   },
 
-  addMoveCombo(battle, pokemon, moveid, n) {
-    if (!pokemon.m.rocoMoveCombo) pokemon.m.rocoMoveCombo = {};
-    pokemon.m.rocoMoveCombo[moveid] = this.getMoveCombo(pokemon, moveid) + n;
+  addMoveCombo(battle, pokemon, moveid, n, roll) {
+    const own = roll || pokemon.m;
+    if (!own.rocoMoveCombo) own.rocoMoveCombo = {};
+    own.rocoMoveCombo[moveid] = this.getMoveCombo(pokemon, moveid, roll) + n;
   },
 
-  setComboDouble(pokemon) {
-    pokemon.m.rocoComboDouble = true;
+  doubleComboBuffs(pokemon) {
+    /* Only visible positive combo stacks. Do not multiply a move's own
+       hits, a ledger bonus, a fixed combo count, or negative modifiers. */
+    if (pokemon.m.rocoCombo > 0) pokemon.m.rocoCombo = Math.min(99, pokemon.m.rocoCombo * 2);
+    const permanent = pokemon.m.permanentStats;
+    if (permanent?.combo > 0) permanent.combo = Math.min(99, permanent.combo * 2);
   },
 
   fixedCombo(battle) {
@@ -76,11 +83,7 @@
       move.multihit = fixed;
       return;
     }
-    let hits = move.multihit + this.effect.getCombo(pokemon) + this.effect.getMoveCombo(pokemon, move.id);
-    if (pokemon.m.rocoComboDouble) {
-      hits *= 2;
-      pokemon.m.rocoComboDouble = false;
-    }
+    const hits = move.multihit + this.effect.getCombo(pokemon) + (pokemon.m.permanentStats?.combo || 0) + this.effect.getMoveCombo(pokemon, move.id, move.rocoSlotState);
 
     move.multihit = Math.max(1, hits + this.effect.fengxianCombo(pokemon.battle, pokemon, move));
   },
@@ -89,7 +92,6 @@
     pokemon.m.rocoDrain = 0;
     pokemon.m.rocoDrainOnce = 0;
     pokemon.m.rocoCombo = 0;
-    pokemon.m.rocoComboDouble = false;
   },
 
   installBothSides(battle, source) {

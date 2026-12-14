@@ -21,6 +21,9 @@ public final class SettingsClient implements ClientModInitializer {
 
       });
       ClientPlayNetworking.registerGlobalReceiver(ModeOffer.ID, (var0, var1x) -> var1x.client().execute(() -> var1x.client().setScreen(new ModeOfferScreen(var0))));
+      ClientPlayNetworking.registerGlobalReceiver(WildRatesNetwork.State.ID, (payload, context) -> context.client().execute(() -> {
+         if (context.client().screen instanceof SystemsConfigScreen settings) settings.receiveRates(payload);
+      }));
       ClientPlayNetworking.registerGlobalReceiver(SettingsState.ID, (var0, var1x) -> var1x.client().execute(() -> {
             Screen var3 = var1x.client().screen;
             if (var3 instanceof SystemsConfigScreen var2) {

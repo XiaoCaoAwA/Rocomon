@@ -32,7 +32,7 @@ public abstract class ShowdownMessageProbeMixin {
       remap = false
    )
    private static void globalbattle$probe(PokemonBattle battle, String message, CallbackInfoReturnable<Object> ci) {
-      if (message != null) {
+      if (message != null && !message.contains("|-rocoslots|") && !message.contains("|-rocoenergy|")) {
          ++globalbattle$total;
          int size = -1;
 

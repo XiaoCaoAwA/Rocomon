@@ -22,13 +22,9 @@
   rocoDrive: 1,
 
   onHit(target, source, move) {
-    let n = 0, on = false;
-    for (const s of source.moveSlots) {
-      if (!s || s.id === "jueneng") continue;
-      n++;
-      if (s.id === move.id) { on = n === 1 || n === 3; break; }
-    }
-    this.boost({spe: 3}, source, source, move);
+    const on = [0, 2].includes(move.rocoSlotIndex ?? source.moveSlots.findIndex(s => s.id === move.id));
+    const st = this.dex.conditions.get("rocooptics").state(source, source, move);
+    if (st) this.dex.conditions.get("rocooptics").addLayers(st, "speed", 30);
     if (on) this.boost({atk: 8}, source, source, move);
   },
 }

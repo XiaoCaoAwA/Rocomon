@@ -1,8 +1,8 @@
 {
   name: "Jueneng",
   rating: 2,
-  desc: "Charge energy. This turn is spent charging; at the start of your next turn, recover 5 energy. Every Pokemon has this in its own skill slot. Usable even at 0 energy.",
-  shortDesc: "Spend the turn; next turn +5 energy. Always available.",
+  desc: "Fixed status move outside the four equipped moves. Can trigger status counters. Restores 5 energy by the next turn.",
+  shortDesc: "Fixed status move. Restore 5 energy by the next turn.",
 
   accuracy: true,
   basePower: 0,

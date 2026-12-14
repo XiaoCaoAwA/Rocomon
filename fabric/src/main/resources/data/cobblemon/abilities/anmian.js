@@ -34,10 +34,7 @@
   },
 
   rocoOn(pokemon) {
-    const battle = pokemon && pokemon.battle;
-    if (!battle) return true;
-    const gateNow = battle.dex.conditions.get("rocoenergy");
-    return true;
+    return pokemon?.battle?.__gbRocoEnabled !== false;
   },
 
   rocoModifyMoveCost(battle, pokemon, move, cost) {

@@ -16,16 +16,17 @@
   "aspects": [],
   "baseExperienceYield": 50,
   "baseFriendship": 50,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 225,
   "eggCycles": 20,
   "eggGroups": [
-    "field"
+    "human_like",
+    "fairy"
   ],
   "evYield": {
-    "attack": 1,
+    "attack": 0,
     "defence": 0,
-    "hp": 0,
+    "hp": 1,
     "special_attack": 0,
     "special_defence": 0,
     "speed": 0
@@ -35,7 +36,7 @@
   "weight": 954,
   "hitbox": {
     "fixed": false,
-    "height": 0.5,
+    "height": 1,
     "width": 0.5
   },
   "implemented": true,
@@ -43,8 +44,22 @@
     "roco"
   ],
   "moves": [
-    "1:fengchuixue",
+    "1:fangyu",
     "1:shuangjiang",
+    "1:fengchuixue",
+    "8:dangtoubanghe",
+    "9:tianxinxuhang",
+    "11:chaojitangguo",
+    "17:wuqihuanrao",
+    "22:bingqiang",
+    "26:baofengxue",
+    "29:shengridangao",
+    "35:sajiao",
+    "36:dongzhi",
+    "37:bingjingzhui",
+    "40:bingdian",
+    "45:poguanposhuai",
+    "48:suibingbing",
     "1:mist",
     "1:powdersnow",
     "1:protect",
@@ -102,7 +117,7 @@
   "pokedex": [
     "cobblemon.species.daermaodou.desc"
   ],
-  "maleRatio": 0.5,
+  "maleRatio": 0,
   "secondaryType": "rococute",
   "evolutions": [
     {
@@ -119,24 +134,12 @@
       "consumeHeldItem": false
     }
   ],
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "37-57",
-          "SKILL": "40-60",
-          "SPEED": "35-55",
-          "STAMINA": "47-67",
-          "JUMP": "11-31"
-        }
+  "shoulderMountable": true,
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.056
       }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
+    }
   }
 }

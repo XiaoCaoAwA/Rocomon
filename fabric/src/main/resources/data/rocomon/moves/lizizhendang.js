@@ -22,6 +22,11 @@
   rocoDrive: 1,
 
   basePowerCallback(pokemon, _target, move) {
+    if (pokemon.battle?.__gbRocoEnabled === false) return 90;
+    if (move.rocoSlotIndex != null) return move.rocoSlotIndex === 2 ? 130 : 90;
+    if (pokemon.m?.rocoDriveTurn === pokemon.battle?.turn && pokemon.m?.rocoDriveChoices) {
+      return pokemon.m.rocoDriveChoices[2] === move.id ? 130 : 90;
+    }
     let n = 0;
     for (const s of pokemon.moveSlots) {
       if (!s || s.id === "jueneng") continue;

@@ -20,7 +20,7 @@
 
     const cond = this.dex.conditions.get("menghua");
     if (!cond.exists || !cond.huadiePrevo) return false;
-    if (!cond.huadiePrevo(this, target)) return false;
+    if (!cond.canGain(this, target)) return false;
   },
 
   onHit(target, source, move) {

@@ -16,17 +16,18 @@
   "aspects": [],
   "baseExperienceYield": 184,
   "baseFriendship": 35,
-  "baseScale": 1.0,
+  "baseScale": 1,
   "catchRate": 45,
   "eggCycles": 35,
   "eggGroups": [
-    "field"
+    "human_like",
+    "fairy"
   ],
   "evYield": {
     "attack": 0,
     "defence": 0,
-    "hp": 0,
-    "special_attack": 2,
+    "hp": 3,
+    "special_attack": 0,
     "special_defence": 0,
     "speed": 0
   },
@@ -35,7 +36,7 @@
   "weight": 3420,
   "hitbox": {
     "fixed": false,
-    "height": 0.96,
+    "height": 1.5,
     "width": 0.8
   },
   "implemented": true,
@@ -43,8 +44,22 @@
     "roco"
   ],
   "moves": [
-    "1:fengchuixue",
+    "1:fangyu",
     "1:shuangjiang",
+    "1:fengchuixue",
+    "8:dangtoubanghe",
+    "9:tianxinxuhang",
+    "11:chaojitangguo",
+    "17:wuqihuanrao",
+    "22:bingqiang",
+    "26:baofengxue",
+    "29:shengridangao",
+    "35:sajiao",
+    "36:dongzhi",
+    "37:bingjingzhui",
+    "40:bingdian",
+    "45:poguanposhuai",
+    "48:suibingbing",
     "1:mist",
     "1:powdersnow",
     "1:protect",
@@ -108,29 +123,9 @@
   "pokedex": [
     "cobblemon.species.xueyingwawa.desc"
   ],
-  "maleRatio": 0.5,
+  "maleRatio": 0,
   "secondaryType": "rococute",
   "preEvolution": "cobblemon:maodouwawa",
-  "riding": {
-    "behaviours": {
-      "LAND": {
-        "key": "cobblemon:land/horse",
-        "rideSounds": [],
-        "stats": {
-          "ACCELERATION": "52-72",
-          "SKILL": "40-60",
-          "SPEED": "65-85",
-          "STAMINA": "86-100",
-          "JUMP": "32-52"
-        }
-      }
-    },
-    "seats": [
-      {
-        "locator": "seat_1"
-      }
-    ]
-  },
   "features": [
     "shuiling"
   ],
@@ -139,6 +134,7 @@
       "aspects": [
         "shuiling"
       ],
+      "nationalPokedexNumber": 30440,
       "name": "Shuiling",
       "abilities": [
         "anmian"
@@ -155,21 +151,31 @@
       },
       "eggCycles": 20,
       "eggGroups": [
-        "water_1",
-        "field"
+        "undiscovered"
       ],
       "evYield": {
         "attack": 0,
         "defence": 0,
-        "hp": 0,
+        "hp": 3,
         "special_attack": 0,
         "special_defence": 0,
-        "speed": 1
+        "speed": 0
       },
       "experienceGroup": "fast",
       "moves": [
+        "1:fangyu",
         "1:huaxiang",
         "1:fengchuixue",
+        "7:shuangjiang",
+        "10:genxishou",
+        "18:hanfengchui",
+        "20:meinongdutiaozheng",
+        "26:dapenti",
+        "32:yihuajiemu",
+        "40:daxuezhang",
+        "42:yangfenhuiliu",
+        "46:bingdian",
+        "48:shengkai",
         "1:magicalleaf",
         "1:mist",
         "1:powdersnow",
@@ -255,17 +261,29 @@
         "7:mist",
         "46:freezedry"
       ],
+      "secondaryType": "rocograss",
+      "weight": 4800,
+      "pokedex": [
+        "cobblemon.species.xueyingwawa-shuiling.desc"
+      ],
+      "behaviour": {
+        "moving": {
+          "walk": {
+            "walkSpeed": 0.066
+          }
+        }
+      },
       "riding": {
         "behaviours": {
           "LAND": {
             "key": "cobblemon:land/horse",
             "rideSounds": [],
             "stats": {
-              "ACCELERATION": "56-76",
-              "SKILL": "40-60",
-              "SPEED": "73-93",
-              "STAMINA": "75-95",
-              "JUMP": "30-50"
+              "ACCELERATION": "49-69",
+              "SKILL": "72-92",
+              "SPEED": "67-87",
+              "STAMINA": "73-93",
+              "JUMP": "40-60"
             }
           }
         },
@@ -274,12 +292,34 @@
             "locator": "seat_1"
           }
         ]
-      },
-      "secondaryType": "rocograss",
-      "weight": 4800,
-      "pokedex": [
-        "cobblemon.species.xueyingwawa-shuiling.desc"
-      ]
+      }
     }
-  ]
+  ],
+  "behaviour": {
+    "moving": {
+      "walk": {
+        "walkSpeed": 0.061
+      }
+    }
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": {
+          "ACCELERATION": "63-83",
+          "SKILL": "71-91",
+          "SPEED": "59-79",
+          "STAMINA": "78-98",
+          "JUMP": "65-85"
+        }
+      }
+    },
+    "seats": [
+      {
+        "locator": "seat_1"
+      }
+    ]
+  }
 }

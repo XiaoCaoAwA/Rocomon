@@ -14,17 +14,48 @@
     "bestpartner"
   ],
   "moves": [
-    "guangzhimao",
-    "shanguangdan",
-    "maichongguangxian",
-    "guangqiu",
-    "shanguang",
-    "shanguangchongji",
-    "toushe",
-    "zhexianchongji",
-    "hongguangchongji",
-    "guangren",
-    "tianguang",
-    "1:fangqing"
-  ]
+    "1:mengliezhuangji",
+    "1:fangyu",
+    "1:shanguang",
+    "7:mofazengxiao",
+    "9:guangqiu",
+    "11:huoyanjian",
+    "13:lianglianzengxiao",
+    "16:jitu",
+    "19:chaoyong",
+    "22:chaodao",
+    "27:shanguangchongji",
+    "30:manfanshe",
+    "32:bingzhua",
+    "34:resha",
+    "36:nianlipengzhang",
+    "40:fangqing",
+    "42:guopu",
+    "47:guangren",
+    "48:zheshe"
+  ],
+  "skillStoneMoves": [
+    "youxiaoyufang", "jieyong", "tengjiao", "yangshusong", "chouzhi", "shanran", "nuhuo", "yanda",
+    "qipao", "tianhong", "runze", "duodi", "hanfengchui", "dianhu", "konghe", "tansuo"
+  ],
+  "bloodlineMoves": {
+    "roconormal": ["xingxingzhuangji"],
+    "rocograss": ["huaxiang"],
+    "rocofire": ["huoyanchongfeng"],
+    "rocowater": ["paomo"],
+    "rocolight": ["zhexianchongji"],
+    "rocoground": ["yangsha"],
+    "rocoice": ["lengfeng"],
+    "rocodragon": ["shenglongpaoxiao"],
+    "rocoelectric": ["qiuzhuangshandian"],
+    "rocopoison": ["kuilanchupeng"],
+    "rocobug": ["shixin"],
+    "rocofight": ["chansijin"],
+    "rocofly": ["yingzhao"],
+    "rococute": ["meihuo"],
+    "rocoghost": ["huanxiang"],
+    "rocodark": ["enengliang"],
+    "rocomachine": ["lizizhendang"],
+    "rocomagic": ["xingyunxuanwo"]
+  }
 }

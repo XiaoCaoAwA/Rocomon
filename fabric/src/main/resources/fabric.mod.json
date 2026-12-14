@@ -1,18 +1,25 @@
 {
   "schemaVersion": 1,
   "id": "rocomon",
-  "version": "0.4.262",
+  "version": "1.0",
   "name": "Rocomon",
-  "description": "洛克精灵、双战斗系统、玩家模式设置与化茧战斗形态扩展",
+  "description": "在方块宝可梦中收集、培养和骑乘洛克精灵，体验洛克与宝可梦两种对战模式。",
   "authors": [
-    "XiaoCaoAwA",
-    "Rocomon团队"
+    "wuming",
+    "natusue",
+    "XiaoCaoAwA"
+  ],
+  "contributors": [
+    "JoStar",
+    "阿然",
+    "屰之月",
+    "死生如羽"
   ],
   "contact": {
     "homepage": ""
   },
-  "license": "All-Rights-Reserved",
-  "icon": "assets/rocomon/icon.png",
+  "license": "GPL-3.0",
+  "icon": "assets/rocomon/textures/item/world_tab.png",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -36,9 +43,12 @@
   },
   "mixins": [
     "rocomon.mixins.json",
+    "rocomon.star.mixins.json",
     "rocomon.core.mixins.json",
     "rocomon.core.client.mixins.json",
-    "rocomon.core.settings.mixins.json"
+    "rocomon.core.settings.mixins.json",
+    "rocomon.duck.mixins.json",
+    "rocomon.headmount.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19.0",

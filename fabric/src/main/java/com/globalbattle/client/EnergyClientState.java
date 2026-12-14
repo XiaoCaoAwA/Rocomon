@@ -1,6 +1,9 @@
 package com.globalbattle.client;
 
 import com.globalbattle.GlobalBattleCoreMod;
+import com.cobblemon.mod.common.battles.InBattleMove;
+import com.cobblemon.mod.common.client.battle.SingleActionRequest;
+import com.globalbattle.battle.RocoMoveSlots;
 import com.globalbattle.net.BattleEnergyS2CPayload;
 import java.util.HashMap;
 import java.util.List;
@@ -10,7 +13,7 @@ import java.util.Map;
 public final class EnergyClientState {
    private static final Snap DEFAULT = new Snap(10, 10, 0);
    private static volatile Map<String, Snap> BY_SLOT = Map.of();
-   private static volatile Map<String, Integer> COSTS = Map.of();
+   private static volatile Map<String, BattleEnergyS2CPayload.SlotEnergy> COSTS = Map.of();
    private static volatile String OUR_SLOT = "";
    private static volatile boolean everReceived;
    private static int gotLog;
@@ -21,7 +24,7 @@ public final class EnergyClientState {
 
    public static void replace(List<BattleEnergyS2CPayload.SlotEnergy> slots) {
       Map<String, Snap> next = new HashMap();
-      Map<String, Integer> costs = new HashMap();
+      Map<String, BattleEnergyS2CPayload.SlotEnergy> costs = new HashMap<>();
 
       for(BattleEnergyS2CPayload.SlotEnergy s : slots) {
          if (s != null) {
@@ -29,14 +32,7 @@ public final class EnergyClientState {
             if (!slot.isEmpty()) {
                int max = Math.max(1, s.max());
                next.put(slot, new Snap(Math.max(0, Math.min(max, s.energy())), max, Math.max(0, s.pending())));
-               int n = Math.min(s.moveIds().size(), s.costs().size());
-
-               for(int i = 0; i < n; ++i) {
-                  String id = (String)s.moveIds().get(i);
-                  if (id != null && !id.isEmpty()) {
-                     costs.put(slot + "|" + id.toLowerCase(Locale.ROOT), Math.max(0, (Integer)s.costs().get(i)));
-                  }
-               }
+               costs.put(slot, s);
             }
          }
       }
@@ -117,43 +113,26 @@ public final class EnergyClientState {
       return s != null ? s : DEFAULT;
    }
 
-   public static int cost(String moveId) {
-      if (moveId != null && !OUR_SLOT.isEmpty()) {
-         String var10001 = OUR_SLOT;
-         Integer c = (Integer)COSTS.get(var10001 + "|" + moveId.toLowerCase(Locale.ROOT));
-         return c == null ? -1 : c;
-      } else {
-         return -1;
-      }
+   // A copied move may have a different price. Use the request owner's PNX
+   // (not the last rendered HP card in doubles) and reject stale slot data.
+   public static int cost(SingleActionRequest request, InBattleMove move) {
+      if (move == null || request == null || request.getMoveSet() == null) return -1;
+      var row = COSTS.get(slotOf(request.getActivePokemon().getPNX()));
+      if (row == null) return -1;
+      int index = RocoMoveSlots.index(request.getMoveSet().getMoves(), move);
+      if (index < 0 || index >= row.moveIds().size() || index >= row.costs().size()
+            || !move.getId().equalsIgnoreCase(row.moveIds().get(index))) return -1;
+      return Math.max(0, row.costs().get(index));
    }
 
    public static boolean hasCosts() {
-      return !OUR_SLOT.isEmpty() && COSTS.keySet().stream().anyMatch((k) -> k.startsWith(OUR_SLOT + "|"));
+      var row = COSTS.get(OUR_SLOT);
+      return row != null && !row.moveIds().isEmpty();
    }
 
    public static String costKeysForOurSlot() {
-      if (OUR_SLOT.isEmpty()) {
-         return "";
-      } else {
-         String head = OUR_SLOT + "|";
-         StringBuilder sb = new StringBuilder();
-
-         for(String k : COSTS.keySet()) {
-            if (k.startsWith(head)) {
-               if (sb.length() > 0) {
-                  sb.append(',');
-               }
-
-               sb.append(k.substring(head.length()));
-               if (sb.length() > 96) {
-                  sb.append('…');
-                  break;
-               }
-            }
-         }
-
-         return sb.toString();
-      }
+      var row = COSTS.get(OUR_SLOT);
+      return row == null ? "" : String.join(",", row.moveIds());
    }
 
    public static record Snap(int energy, int max, int pending) {

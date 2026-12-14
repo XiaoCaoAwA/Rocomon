@@ -1,200 +1,192 @@
 package com.globalbattle.battle;
 
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
+import com.cobblemon.mod.common.battles.ShowdownInterpreter;
+import com.cobblemon.mod.common.battles.dispatch.InstructionSet;
+import com.cobblemon.mod.common.battles.interpreter.instructions.MoveInstruction;
 import com.globalbattle.GlobalBattleCoreMod;
 import com.globalbattle.net.BattleEnergyS2CPayload;
+import com.globalbattle.net.BattleEnergyS2CPayload.SlotEnergy;
+import com.globalbattle.net.Echo;
 import com.globalbattle.settings.BattleSystemAccess;
+import com.globalbattle.settings.ModePolicy;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import kotlin.Unit;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.server.level.ServerPlayer;
 
 public final class EnergySync {
    private static final String TAG = "|-rocoenergy|";
    private static final int MAX_BATTLES = 8;
-   private static final Map<UUID, Map<String, BattleEnergyS2CPayload.SlotEnergy>> BY_BATTLE = Collections.synchronizedMap(new LinkedHashMap<UUID, Map<String, BattleEnergyS2CPayload.SlotEnergy>>(4, 0.75F, false) {
-      protected boolean removeEldestEntry(Map.Entry<UUID, Map<String, BattleEnergyS2CPayload.SlotEnergy>> var1) {
-         return this.size() > 8;
-      }
-   });
-   private static int logged = 0;
-   private static UUID quotaBattle;
-   private static int skipLogged;
-   private static volatile int emptied;
-   private static volatile String LAST_SIG = "";
-   private static volatile UUID LAST_BATTLE;
-
-   private EnergySync() {
-   }
-
-   public static String capture(PokemonBattle var0, String var1) {
-      if (var0 != null && var1 != null && var1.contains("|-rocoenergy|")) {
-         try {
-            ArrayList var2 = new ArrayList();
-            int var3 = 0;
-
-            for(String var7 : var1.split("\n")) {
-               int var8 = var7.indexOf("|-rocoenergy|");
-               if (var8 < 0) {
-                  var2.add(var7);
-               } else if (parseInto(var0, var7.substring(var8))) {
-                  ++var3;
-               }
-            }
-
-            if (var3 == 0) {
-               return var1;
-            } else {
-               return String.join("\n", var2);
-            }
-         } catch (Throwable var9) {
-            GlobalBattleCoreMod.LOGGER.warn("[Rocomon] 能量行截获失败: {}", String.valueOf(var9));
-            return var1;
+   private static final Map<UUID, Map<String, SlotEnergy>> BY_BATTLE = Collections.synchronizedMap(
+      new LinkedHashMap<UUID, Map<String, SlotEnergy>>(4, 0.75F, true) {
+         @Override protected boolean removeEldestEntry(Map.Entry<UUID, Map<String, SlotEnergy>> entry) {
+            return size() > MAX_BATTLES;
          }
-      } else {
-         return var1;
-      }
-   }
+      });
 
-   private static boolean parseInto(PokemonBattle var0, String var1) {
-      String[] var2 = var1.substring("|-rocoenergy|".length()).split("\\|", -1);
-      if (var2.length < 4) {
-         return false;
-      } else {
-         String var3 = slotOf(var2[0]);
-         if (var3.isEmpty()) {
-            return false;
-         } else {
-            int var4 = num(var2[1], 0);
-            int var5 = Math.max(1, num(var2[2], 10));
-            int var6 = Math.max(0, num(var2[3], 0));
-            ArrayList var7 = new ArrayList();
-            ArrayList var8 = new ArrayList();
-            if (var2.length >= 5) {
-               for(String var12 : var2[4].split(",")) {
-                  int var13 = var12.indexOf(58);
-                  if (var13 > 0 && var7.size() < 12) {
-                     var7.add(var12.substring(0, var13).trim());
-                     var8.add(Math.max(0, num(var12.substring(var13 + 1), 0)));
-                  }
-               }
-            }
+   // Never put the move list, mode choice or Pokemon UUID into the replay.
+   // Each token belongs to just one battle and is consumed at parse time.
+   private record Snapshot(SlotEnergy row, String[] fields, boolean beforeMove) {}
+   private static final AtomicLong NEXT = new AtomicLong();
+   private static final Map<PokemonBattle, Map<String, Snapshot>> PENDING = new WeakHashMap<>();
 
-            Map var16 = (Map)BY_BATTLE.computeIfAbsent(var0.getBattleId(), (var0x) -> new LinkedHashMap());
-            synchronized(var16) {
-               var16.put(var3, new BattleEnergyS2CPayload.SlotEnergy(var3, var4, var5, var6, var7, var8));
-            }
+   private EnergySync() {}
 
-            push(var0, var16);
-            return true;
-         }
-      }
-   }
-
-   private static String slotOf(String var0) {
-      String var1 = var0 == null ? "" : var0.trim();
-      int var2 = var1.length();
-
-      for(int var3 = 0; var3 < var1.length(); ++var3) {
-         char var4 = var1.charAt(var3);
-         boolean var5 = var4 >= 'a' && var4 <= 'z' || var4 >= 'A' && var4 <= 'Z' || var4 >= '0' && var4 <= '9';
-         if (!var5) {
-            var2 = var3;
-            break;
-         }
-      }
-
-      return var1.substring(0, var2).toLowerCase(Locale.ROOT);
-   }
-
-   private static int num(String var0, int var1) {
-      try {
-         return Integer.parseInt(var0.trim());
-      } catch (RuntimeException var3) {
-         return var1;
-      }
-   }
-
-   private static void push(PokemonBattle var0, Map<String, BattleEnergyS2CPayload.SlotEnergy> var1) {
-      if (!BattleSystemAccess.enabled(var0)) {
-         pushEmptyOnce(var0);
-      } else {
-         ArrayList var2;
-         synchronized(var1) {
-            var2 = new ArrayList(var1.values());
-         }
-
-         UUID var3 = var0.getBattleId();
-         if (!var3.equals(quotaBattle)) {
-            quotaBattle = var3;
-            logged = 0;
-            skipLogged = 0;
-         }
-
-         String var4 = signature(var2);
-         if (var4.equals(LAST_SIG) && var3.equals(LAST_BATTLE)) {
-            if (skipLogged < 1) {
-               ++skipLogged;
-               GlobalBattleCoreMod.LOGGER.info("[Rocomon] 能量表签名没变，这一包不发 槽位={} 签名=[{}]", var2.size(), var4);
-            }
-
-         } else {
-            LAST_SIG = var4;
-            LAST_BATTLE = var3;
-            BattleEnergyS2CPayload var5 = new BattleEnergyS2CPayload(var2);
-            int var6 = 0;
-
-            for(ServerPlayer var8 : var0.getPlayers()) {
-               if (var8 != null) {
+   public static void init() {
+      ShowdownInterpreter.registerUpdateInstructionParser("-rocoenergy", (battle, set, message, rest) -> {
+         Snapshot event = take(battle, message.getRawMessage());
+         if (event == null) return current -> {};
+         // During parsing this list contains ONLY preceding instructions. The next
+         // MoveInstruction itself waits for the same previous animation to finish.
+         MoveInstruction previous = event.beforeMove() ? priorMove(set) : null;
+         return current -> {
+            if (current != battle || current.getEnded() || !ModePolicy.roco(current.getFormat())) return;
+            // Read the future during playback. It is not populated at parse time.
+            if (previous != null) current.dispatchFuture(previous::getFuture);
+            current.dispatchGo(() -> {
+               if (!current.getEnded() && ModePolicy.roco(current.getFormat())) {
                   try {
-                     ServerPlayNetworking.send(var8, var5);
-                     ++var6;
-                  } catch (RuntimeException var10) {
+                     apply(current, event);
+                  } catch (RuntimeException ignored) {
+                     GlobalBattleCoreMod.LOGGER.warn("[Rocomon] 能量同步失败，继续处理战斗消息。");
                   }
                }
-            }
+               return Unit.INSTANCE;
+            });
+         };
+      });
+   }
 
-            if (logged < 6) {
-               ++logged;
-               GlobalBattleCoreMod.LOGGER.info("[Rocomon] 能量同步 槽位={} 签名=[{}] 收包玩家={} 个", new Object[]{var2.size(), var4, var6});
-            }
+   private static MoveInstruction priorMove(InstructionSet set) {
+      var instructions = set.getInstructions();
+      for (int i = instructions.size() - 1; i >= 0; --i)
+         if (instructions.get(i) instanceof MoveInstruction move) return move;
+      return null;
+   }
 
+   private static Snapshot take(PokemonBattle battle, String token) {
+      synchronized (PENDING) {
+         var events = PENDING.get(battle);
+         if (events == null) return null;
+         Snapshot event = events.remove(token);
+         if (events.isEmpty()) PENDING.remove(battle);
+         return event;
+      }
+   }
+
+   public static String capture(PokemonBattle battle, String message) {
+      if (message == null || !message.contains(TAG)) return message;
+      boolean enabled = battle != null && !battle.getEnded() && ModePolicy.roco(battle.getFormat())
+            && message.startsWith("update\n");
+      var lines = message.split("\n", -1);
+      var keep = new ArrayList<String>();
+      var events = new HashMap<String, Snapshot>();
+      for (int i = 0; i < lines.length; ++i) {
+         String line = lines[i];
+         if (!line.contains(TAG)) {
+            keep.add(line);
+         } else if (enabled && line.startsWith(TAG)) {
+            try {
+               Snapshot event = parse(line.substring(TAG.length()).stripTrailing(), followingAction(lines, i));
+               if (event == null) continue;
+               String token = TAG + NEXT.incrementAndGet();
+               events.put(token, event);
+               keep.add(token);
+            } catch (IllegalArgumentException ignored) {
+               // A malformed private record must not reach the replay or discard other actions.
+            }
+         }
+      }
+      if (!events.isEmpty()) synchronized (PENDING) {
+         PENDING.put(battle, events);
+      }
+      return String.join("\n", keep);
+   }
+
+   // A response can change another skill's cost immediately after payment.
+   // Both updates must wait for the previous move, without delaying an earlier
+   // recovery. Only skip consecutive rows with the same owner AND energy.
+   static String followingAction(String[] lines, int i) {
+      String first = lines[i];
+      int end = TAG.length() - 1;
+      for (int k = 0; k < 4; ++k) {
+         end = first.indexOf('|', end + 1);
+         if (end < 0) return i + 1 < lines.length ? lines[i + 1] : "";
+      }
+      String prefix = first.substring(0, end + 1);
+      for (int j = i + 1; j < lines.length; ++j) {
+         if (!lines[j].startsWith(prefix)) return lines[j];
+      }
+      return "";
+   }
+
+   private static Snapshot parse(String line, String next) {
+      String[] f = line.split("\\|", -1);
+      if (f.length != 4 && f.length != 5 && f.length != 8) return null;
+      String slot = f[0].split(":", 2)[0].trim();
+      if (!slot.matches("p[1-4][a-f]")) return null;
+      int energy = Integer.parseInt(f[1]), max = Integer.parseInt(f[2]), pending = Integer.parseInt(f[3]);
+      if (energy < 0 || max <= 0 || pending < 0) return null;
+      var ids = new ArrayList<String>();
+      var costs = new ArrayList<Integer>();
+      if (f.length >= 5 && !f[4].isEmpty()) {
+         for (String pair : f[4].split(",", -1)) {
+            int sep = pair.indexOf(':');
+            if (sep < 1 || ids.size() >= 12) return null;
+            String id = pair.substring(0, sep);
+            int cost = Integer.parseInt(pair.substring(sep + 1));
+            if (!id.matches("[a-z0-9]{1,64}") || cost < 0) return null;
+            ids.add(id);
+            costs.add(cost);
+         }
+      }
+      var row = new SlotEnergy(slot, energy, max, pending, List.copyOf(ids), List.copyOf(costs));
+      return new Snapshot(row, f, next.startsWith("|move|" + slot + ":") || next.startsWith("|move|" + slot + "|"));
+   }
+
+   // Only a played instruction can advance the table. Otherwise the first
+   // attack would already include the second attack's debit or a later heal.
+   private static void apply(PokemonBattle battle, Snapshot event) {
+      var row = event.row();
+      boolean changed;
+      synchronized (BY_BATTLE) {
+         var current = BY_BATTLE.computeIfAbsent(battle.getBattleId(), key -> new LinkedHashMap<>());
+         changed = !row.equals(current.put(row.slot(), row));
+      }
+      if (battle.getPlayers().isEmpty()) return;
+      // Choices can change even when costs match. Echo verifies the owner and turn.
+      if (event.fields().length == 8) {
+         for (String move : Echo.MOVES) {
+            int index = row.moveIds().indexOf(move);
+            if (index >= 0) Echo.sync(battle, event.fields(), move, row.costs().get(index));
+         }
+      }
+      if (!changed) return;
+      boolean enabled = BattleSystemAccess.enabled(battle);
+      var rows = visibleRows(battle);
+      for (var player : battle.getPlayers()) {
+         if (player == null) continue;
+         try {
+            ServerPlayNetworking.send(player, enabled ? MoveDetailsSync.visibleEnergy(battle, player, rows)
+                  : new BattleEnergyS2CPayload(List.of()));
+         } catch (RuntimeException ignored) {
+            // A disconnected recipient must not prevent delivery to other players.
          }
       }
    }
 
-   private static void pushEmptyOnce(PokemonBattle var0) {
-      if (emptied < 1) {
-         ++emptied;
-         int var1 = 0;
-
-         for(ServerPlayer var3 : var0.getPlayers()) {
-            if (var3 != null) {
-               try {
-                  ServerPlayNetworking.send(var3, new BattleEnergyS2CPayload(List.of()));
-                  ++var1;
-               } catch (RuntimeException var5) {
-               }
-            }
-         }
-
-         GlobalBattleCoreMod.LOGGER.info("[Rocomon] 洛克玩法闸=关 能量表清空并停发 收包玩家={} 个", var1);
+   static List<SlotEnergy> visibleRows(PokemonBattle battle) {
+      synchronized (BY_BATTLE) {
+         var rows = BY_BATTLE.get(battle.getBattleId());
+         return rows == null ? List.of() : List.copyOf(rows.values());
       }
-   }
-
-   private static String signature(List<BattleEnergyS2CPayload.SlotEnergy> var0) {
-      StringBuilder var1 = new StringBuilder();
-
-      for(BattleEnergyS2CPayload.SlotEnergy var3 : var0) {
-         var1.append(var3.slot()).append('=').append(var3.energy()).append('/').append(var3.max()).append("待").append(var3.pending()).append(Arrays.toString(var3.costs().toArray())).append(Arrays.toString(var3.moveIds().toArray())).append(';');
-      }
-
-      return var1.toString();
    }
 }

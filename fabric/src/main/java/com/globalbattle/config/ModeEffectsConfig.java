@@ -5,6 +5,9 @@ import java.util.*;
 import net.fabricmc.loader.api.FabricLoader;
 import com.globalbattle.GlobalBattleCoreMod;
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
+import com.cobblemon.mod.common.battles.actor.PlayerBattleActor;
+import com.globalbattle.rules.ModeMovePool;
+import com.cobblemon.mod.common.pokemon.Pokemon;
 
 public final class ModeEffectsConfig {
  private static JsonObject current = new JsonObject();
@@ -107,14 +110,70 @@ public final class ModeEffectsConfig {
   return current.deepCopy();
  }
  public static synchronized String fullSnapshot(PokemonBattle battle) {JsonObject out=(battle==null?effectiveCurrent():battles.computeIfAbsent(battle,b->effectiveCurrent())).deepCopy();out.add("modePackPresentation",com.globalbattle.data.ModeDataPacks.presentation());return out.toString();}
+ // Use the real Pokemon's unlocks and the battle copy's UUID. Showdown filters
+ // the current four slots on use, after any temporary move replacements.
+ static void addLoadout(JsonObject players, JsonObject pools, Pokemon original, Pokemon effected, boolean player) {
+  if(effected==null || !ModeMovePool.managed(original))return;
+  String uuid=effected.getUuid().toString();
+  if(player)players.addProperty(uuid,true);
+  JsonArray unlocked=new JsonArray();
+  for(var move:ModeMovePool.unlocked(original,true))unlocked.add(move.getName());
+  pools.add(uuid,unlocked);
+ }
  public static synchronized String snapshot(PokemonBattle battle,boolean roco) { JsonObject root=JsonParser.parseString(fullSnapshot(battle)).getAsJsonObject(); String key=roco?"roco":"pokemon";JsonObject section=root.has(key)?root.getAsJsonObject(key).deepCopy():new JsonObject();
   try(var in=ModeEffectsConfig.class.getClassLoader().getResourceAsStream("data/rocomon/species-types-by-mode.json")) {
    if(in!=null) section.add("speciesTypes",JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().get(key));
   }catch(Exception e){GlobalBattleCoreMod.LOGGER.error("Cannot load battle species types",e);}
   JsonObject pack=com.globalbattle.data.ModeDataPacks.mode(roco);section.add("namespaceData",pack);
+  // Showdown may send the species before the form even for profiles named in reverse.
+  if (roco) for (String kind : new String[]{"species", "species_modes"}) {
+   JsonObject rows = pack.getAsJsonObject(kind);
+   if (rows != null && rows.has("guoshilifangren") && !rows.has("lifangrenguoshi"))
+    rows.add("lifangrenguoshi", rows.get("guoshilifangren"));
+   if (rows != null && rows.has("shuilingxueyingwawa") && !rows.has("xueyingwawashuiling"))
+    rows.add("xueyingwawashuiling", rows.get("shuilingxueyingwawa"));
+  }
   JsonObject types=section.has("speciesTypes")?section.getAsJsonObject("speciesTypes"):new JsonObject();
-  for(String kind:new String[]{"species","species_modes"})if(pack.has(kind))for(var entry:pack.getAsJsonObject(kind).entrySet()){
-   JsonObject species=entry.getValue().getAsJsonObject();JsonArray list=new JsonArray();if(species.has("types"))list=species.getAsJsonArray("types");else{if(species.has("primaryType"))list.add(species.get("primaryType"));if(species.has("secondaryType")&&!species.get("secondaryType").isJsonNull())list.add(species.get("secondaryType"));}if(!list.isEmpty())types.add(entry.getKey(),list);
-  }section.add("speciesTypes",types);
+  // Last typed row wins. In Roco mode the datapack species override takes
+  // priority over species_modes, as it does in ModeDataPacks.species().
+  var order=roco ? List.of("species_modes","species") : List.of("species","species_modes");
+  for (String kind:order) if (pack.has(kind)) for (var entry:pack.getAsJsonObject(kind).entrySet()) {
+   JsonObject species=entry.getValue().getAsJsonObject();
+   JsonArray list=new JsonArray();
+   if (species.has("types") && !(roco && species.has("primaryType"))) list=species.getAsJsonArray("types");
+   else {
+    if (species.has("primaryType")) list.add(species.get("primaryType"));
+    if (species.has("secondaryType") && !species.get("secondaryType").isJsonNull()) list.add(species.get("secondaryType"));
+   }
+   if (!list.isEmpty()) types.add(entry.getKey(),list);
+  }
+  section.add("speciesTypes",types);
+  if(battle!=null) com.globalbattle.battle.PollutionBattle.snapshot(battle,section);
+  if(roco && battle!=null){
+   JsonObject playerLoadouts=new JsonObject(), copyPools=new JsonObject(), bloodTypes=new JsonObject();
+   for(var side:battle.getSides())for(var actor:side.getActors()){
+    for(var bp:actor.getPokemonList()){
+     if (bp!=null && bp.getEffectedPokemon()!=null && bp.getOriginalPokemon()!=null)
+      bloodTypes.addProperty(bp.getEffectedPokemon().getUuid().toString(),com.globalbattle.rules.Bloodline.of(bp.getOriginalPokemon()).type());
+     if(bp!=null)addLoadout(playerLoadouts,copyPools,bp.getOriginalPokemon(),bp.getEffectedPokemon(),actor instanceof PlayerBattleActor);
+    }
+   }
+   section.add("playerLoadouts",playerLoadouts);
+   section.add("bloodTypes",bloodTypes);
+   section.add("copyPools",copyPools);
+  }
+  if(!roco && battle!=null){
+   JsonObject hidden=new JsonObject();
+   for(var side:battle.getSides())for(var actor:side.getActors())for(var bp:actor.getPokemonList()){
+    var p=bp.getOriginalPokemon();
+    if(p==null)continue;
+    String id=com.globalbattle.rules.Bloodline.of(p).move();
+    if(com.globalbattle.rules.Bloodline.exclusive(p,id)){
+     hidden.addProperty(p.getUuid().toString(),id);
+     if(bp.getEffectedPokemon()!=null)hidden.addProperty(bp.getEffectedPokemon().getUuid().toString(),id);
+    }
+   }
+   section.add("bloodlineHidden",hidden);
+  }
   return section.toString(); }
 }

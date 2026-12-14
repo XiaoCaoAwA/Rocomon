@@ -1,12 +1,15 @@
 package com.globalbattle.items;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import com.globalbattle.SkillStones;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.item.CreativeModeTabs;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
@@ -27,17 +30,25 @@ public final class RocoSummonItems {
     }
 
     public static void init() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.accept(LIGHT_STAR);
-            entries.accept(ADMISSION_FORM);
-        });
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("rocomon","world"),
+                FabricItemGroup.builder().title(Component.translatable("itemGroup.rocomon.world"))
+                .icon(() -> {
+                    ItemStack icon = new ItemStack(LIGHT_STAR);
+                    icon.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(73126));
+                    return icon;
+                }).displayItems((parameters,entries) -> {
+                    for (Item item : BuiltInRegistries.ITEM) {
+                        if (item instanceof SkillStones) continue;
+                        if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("rocomon")) entries.accept(item);
+                    }
+                }).build());
     }
 
     private static final class SummonItem extends Item {
         private final String species;
 
         private SummonItem(Properties properties, String species) {
-            super(properties.stacksTo(1));
+            super(properties.stacksTo(64));
             this.species = species;
         }
 

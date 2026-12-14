@@ -2,7 +2,7 @@ package com.globalbattle.client.mixin;
 
 import com.cobblemon.mod.common.client.gui.battle.subscreen.BattleShiftButton;
 import com.globalbattle.GlobalBattleCoreMod;
-import com.globalbattle.rules.SystemSwitches;
+import com.globalbattle.client.RocoBattleUiState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,7 +21,7 @@ public abstract class RocoShiftButtonHideMixin {
       require = 0
    )
    private void rocomon$hideRender(CallbackInfo ci) {
-      if (SystemSwitches.rocoBattleSystem()) {
+      if (RocoBattleUiState.rocoBattle()) {
          ci.cancel();
          if (!rocomon$logged) {
             rocomon$logged = true;
@@ -39,7 +39,7 @@ public abstract class RocoShiftButtonHideMixin {
       require = 0
    )
    private void rocomon$hideHit(double mouseX, double mouseY, CallbackInfoReturnable<Boolean> cir) {
-      if (SystemSwitches.rocoBattleSystem()) {
+      if (RocoBattleUiState.rocoBattle()) {
          cir.setReturnValue(false);
       }
    }

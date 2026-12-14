@@ -1,7 +1,7 @@
 {
   name: "Rally Mark",
   rating: 2,
-  desc: "The user rallies its side with a war cry, marking itself. Every move the marked side uses gains 10% power per stack, up to 3 stacks.",
+  desc: "The user rallies its side with a war cry, marking itself. Every move the marked side uses gains 10% power per stack, carrying over when switching.",
   shortDesc: "Grants the user's side an Attack Mark: +10% move power per stack.",
 
   accuracy: true,

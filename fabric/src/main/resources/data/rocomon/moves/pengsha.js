@@ -36,10 +36,10 @@
     const st = source.volatiles.rocoshield;
     if (st) st.left = 0.10;
     const c = battle.dex.conditions.get("rococounter");
-    if (!c.exists || !c.succeeded(battle, source, move)) return;
+    if (!c.exists || !c.resolveResponse(battle, source, move)) return;
     const mh = battle.dex.conditions.get("menghua");
 
-    if (mh.exists && mh.huadiePrevo && mh.huadiePrevo(battle, target) && mh.huadieApply) {
+    if (mh.exists && mh.huadieApply) {
       mh.huadieApply(battle, target);
     }
   },

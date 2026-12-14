@@ -1,1 +1,140 @@
-{"rootBone": "xueyuanguagua", "poses": {"standing": {"poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"], "animations": ["q.look('head')", "q.bedrock('xueyuanguagua', 'ground_idle')"]}, "walking": {"poseTypes": ["WALK", "SWIM"], "animations": ["q.look('head')", "q.bedrock('xueyuanguagua', 'ground_walk')"]}}, "portraitScale": 2.1276, "portraitTranslation": [-0.2117, -0.605, 0.0], "profileScale": 0.8067, "profileTranslation": [0.0, 0.5647, 0.0]}
+{
+  "rootBone": "xueyuanguagua",
+  "poses": {
+    "surface_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_idle": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'surfacewater_idle')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "water_swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'surfacewater_swim')"
+      ],
+      "transformTicks": 4,
+      "transformToTicks": 4
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('xueyuanguagua', 'ground_idle')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('xueyuanguagua', 'ground_run')"
+      ],
+      "condition": "q.is_sprinting || q.horizontal_velocity > 0.0294",
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('xueyuanguagua', 'ground_walk')"
+      ],
+      "transformTicks": 2,
+      "transformToTicks": 2
+    },
+    "shoulder_left": {
+      "poseTypes": [
+        "SHOULDER_LEFT"
+      ],
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'shoulder_left')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            0.435,
+            -1.18,
+            0.31
+          ]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": [
+        "SHOULDER_RIGHT"
+      ],
+      "animations": [
+        "q.bedrock('xueyuanguagua', 'shoulder_right')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [
+            -0.435,
+            -1.18,
+            0.31
+          ]
+        }
+      ]
+    }
+  },
+  "portraitScale": 2.1276,
+  "portraitTranslation": [
+    -0.2792,
+    -0.5491,
+    0
+  ],
+  "profileScale": 0.8067,
+  "profileTranslation": [
+    0,
+    0.5647,
+    0
+  ],
+  "profileSummaryScale": 0.8067,
+  "profileSummaryTranslation": [
+    0.0125,
+    0.4846,
+    0
+  ]
+}

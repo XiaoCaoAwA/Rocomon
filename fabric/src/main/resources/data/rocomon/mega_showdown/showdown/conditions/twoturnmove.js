@@ -3,6 +3,10 @@
   duration: 2,
   onStart(attacker, defender, effect) {
     this.effectState.move = effect.id;
+    if (this.__gbRocoEnabled && effect.rocoSlotState) {
+      this.effectState.rocoSource = effect.rocoSlotState.source;
+      if (effect.rocoRoll) this.effectState.rocoStarted = this.turn;
+    }
     attacker.addVolatile(effect.id);
     let moveTargetLoc = attacker.lastMoveTargetLoc;
     if (effect.sourceEffect && this.dex.moves.get(effect.id).target !== "self") {

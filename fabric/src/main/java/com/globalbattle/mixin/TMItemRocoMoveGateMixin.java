@@ -1,39 +1,29 @@
 package com.globalbattle.mixin;
 
-import com.cobblemon.mod.common.api.moves.MoveTemplate;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.item.components.TMMoveComponent;
 import com.cobblemon.mod.common.item.interactive.TechnicalMachineItem;
-import com.globalbattle.rules.RocoMoveGate;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import com.globalbattle.rules.ModeLoadouts;
+import com.globalbattle.rules.ModeMovePool;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin({TechnicalMachineItem.class})
+@Mixin(TechnicalMachineItem.class)
 public abstract class TMItemRocoMoveGateMixin {
-   @Inject(
-      method = {"processInteraction(Lnet/minecraft/server/network/ServerPlayerEntity;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/item/ItemStack;)Z"},
-      at = @At("HEAD"),
-      cancellable = true,
-      require = 0
-   )
-   private void rocomon$blockRocoMoveFromTm(ServerPlayer player, PokemonEntity entity, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-      MoveTemplate tmMove;
-      try {
-         tmMove = TMMoveComponent.Companion.getTMMove(stack);
-      } catch (Throwable var7) {
-         return;
-      }
-
-      if (RocoMoveGate.blocked(tmMove)) {
-         RocoMoveGate.noteBlocked("技能机物品", tmMove.getName());
-         player.displayClientMessage(Component.literal(RocoMoveGate.refusal()).withStyle(ChatFormatting.RED).append(tmMove.getDisplayName()), false);
-         cir.setReturnValue(false);
-      }
-   }
+    @WrapMethod(method = "processInteraction", remap = false, require = 1)
+    private boolean rocomon$teachTM(ServerPlayer player, PokemonEntity entity, ItemStack stack, Operation<Boolean> original) {
+        var mon = entity.getPokemon();
+        var move = TMMoveComponent.Companion.getTMMove(stack);
+        if (!ModeMovePool.canTeachTM(player, mon, move)) return false;
+        if (!ModeMovePool.managed(mon)) return original.call(player, entity, stack);
+        if (entity.isBattleClone() || entity.getBattleId() != null || !entity.isAlive() || entity.isRemoved()
+                || entity.level() != player.level() || stack.isEmpty()) return false;
+        if (!mon.getForm().getMoves().tmLearnableMoves().contains(move)) return original.call(player, entity, stack);
+        // Cobblemon checks the learnset and duplicates, consumes the TM and
+        // writes to either an empty active slot or the bench on this page.
+        return ModeLoadouts.withPage(mon, false, () -> original.call(player, entity, stack));
+    }
 }

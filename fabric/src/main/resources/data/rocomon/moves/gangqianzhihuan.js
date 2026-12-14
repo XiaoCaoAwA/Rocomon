@@ -19,9 +19,10 @@
   target: "self",
   type: "rocomachine",
 
-  rocoFx: {energy: 2, swap: "pair"},
+  rocoFx: {energy: 2},
   onHit(target, source, move) {
     const battle = source.battle;
+    battle.dex.conditions.get("rocomachinery").exchange(source, move.id, move.rocoSlotState);
     const fx = battle.dex.conditions.get("rocofx");
     if (fx.exists && fx.apply) fx.apply(battle, source, target, move, "self");
   },

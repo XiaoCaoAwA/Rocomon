@@ -51,7 +51,8 @@
     for (const pokemon of side.active) {
       if (!pokemon || !pokemon.hp) continue;
 
-      this.damage(Math.max(1, Math.floor(pokemon.maxhp * 3 * stacks / 100)), pokemon, pokemon, this.effect);
+      const damage = this.dex.conditions.get("rocochart").statusDamage(this, pokemon, "rocopoison", 3, stacks);
+      this.damage(damage, pokemon, pokemon, this.effect);
     }
   },
 
