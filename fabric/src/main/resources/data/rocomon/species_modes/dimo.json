@@ -26,5 +26,14 @@
     "guangren",
     "tianguang",
     "1:fangqing"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocolight": [],
+    "rocofire": [
+      "huoyanhudun"
+    ],
+    "rocoice": [
+      "bingqiang"
+    ]
+  }
 }

@@ -18,5 +18,11 @@
     "shixin",
     "chongci",
     "meihuo"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocobug": [
+      "chongjian",
+      "kenyao"
+    ]
+  }
 }

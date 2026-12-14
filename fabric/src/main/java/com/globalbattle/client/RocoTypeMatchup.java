@@ -4,7 +4,7 @@ import com.cobblemon.mod.common.api.types.ElementalType;
 import com.cobblemon.mod.common.api.types.ElementalTypes;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.github.yajatkaul.mega_showdown.utils.TypeEffectivenessUtils;
-import com.globalbattle.rules.MonRules;
+import com.globalbattle.rules.SystemSwitches;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -13,11 +13,39 @@ public final class RocoTypeMatchup {
    public static final double CAP = (double)3.0F;
    private static final double UNKNOWN = (double)-99.0F;
 
+   private static final java.util.Map<String,java.util.Map<String,Double>> charts=new java.util.concurrent.ConcurrentHashMap<>();
+   private static double chart(String attacker,String defender){
+      var row=charts.computeIfAbsent(defender,id->{
+         var values=new java.util.HashMap<String,Double>();
+         try(var stream=RocoTypeMatchup.class.getResourceAsStream("/data/rocomon/mega_showdown/showdown/typecharts/"+id+".js")){
+            if(stream!=null){
+               var data=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("damageTaken");
+               data.entrySet().forEach(e->values.put(e.getKey().toLowerCase(Locale.ROOT),switch(e.getValue().getAsInt()){
+                  case 1 -> 2d; case 2 -> .5d; case 3 -> 0d; default -> 1d;
+               }));
+            }
+         }catch(Exception ignored){}
+         return values;
+      });
+      Double value=row.get(attacker);
+      return value!=null?value:TypeEffectivenessUtils.getEffectiveness(attacker,defender);
+   }
+
    private RocoTypeMatchup() {
    }
 
    public static boolean covers(Pokemon mon) {
-      return mon != null && MonRules.hasRocoType(mon);
+      return mon != null && mon.getSpecies()!=null;
+   }
+
+   public static boolean allowedAttack(String id,boolean roco){
+      if(id==null)return false;
+      return roco ? com.globalbattle.rules.Bloodline.TYPES.contains(id)
+          : java.util.Set.of("normal","fire","water","electric","grass","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon","dark","steel","fairy","rocolight").contains(id);
+   }
+
+   public static double multiplier(double value,boolean roco){
+      return Math.min(value,roco?CAP:4d);
    }
 
    public static Buckets compute(Pokemon mon) {
@@ -29,23 +57,24 @@ public final class RocoTypeMatchup {
             return null;
          }
 
-         defs.add(id);
+         if(!defs.contains(id))defs.add(id);
       }
 
       if (defs.isEmpty()) {
          return null;
       } else {
-         boolean rocoDefender = covers(mon);
+         boolean rocoDefender = SystemSwitches.rocoBattleSystem();
          Buckets b = new Buckets();
 
+         var seen=new java.util.HashSet<String>();
          for(ElementalType atk : ElementalTypes.all()) {
             String a = showdownId(atk);
-            if (a != null) {
+            if (allowedAttack(a,rocoDefender) && seen.add(a)) {
                double eff = (double)1.0F;
                boolean miss = false;
 
                for(String d : defs) {
-                  double one = TypeEffectivenessUtils.getEffectiveness(a, d);
+                  double one = chart(a,d);
                   if (one == (double)-99.0F) {
                      miss = true;
                      break;
@@ -55,18 +84,16 @@ public final class RocoTypeMatchup {
                }
 
                if (miss) {
-                  return null;
+                  continue;
                }
 
-               if (rocoDefender && eff > (double)3.0F) {
-                  eff = (double)3.0F;
-               }
+               eff=multiplier(eff,rocoDefender);
 
                if (eff == (double)0.0F) {
                   b.immunities.add(atk);
-               } else if (eff >= (double)2.0F) {
+               } else if (eff >= (rocoDefender ? 3.0 : 4.0)) {
                   b.x4Weaknesses.add(atk);
-               } else if (eff > (double)1.0F) {
+               } else if (eff >= 2.0) {
                   b.x2Weaknesses.add(atk);
                } else if (eff <= (double)0.25F) {
                   b.x4Resistances.add(atk);
@@ -91,7 +118,7 @@ public final class RocoTypeMatchup {
 
    public static Double single(String attacker, String defender) {
       if (attacker != null && defender != null) {
-         double e = TypeEffectivenessUtils.getEffectiveness(attacker.toLowerCase(Locale.ROOT), defender.toLowerCase(Locale.ROOT));
+         double e = chart(attacker.toLowerCase(Locale.ROOT), defender.toLowerCase(Locale.ROOT));
          return e == (double)-99.0F ? null : e;
       } else {
          return null;
@@ -121,12 +148,14 @@ public final class RocoTypeMatchup {
       }
    }
 
-   public static List<String> rocoAttackers() {
+   public static List<String> rocoAttackers() { return modeAttackers(true); }
+
+   public static List<String> modeAttackers(boolean roco) {
       List<String> out = new ArrayList();
 
       for(ElementalType t : ElementalTypes.all()) {
          String id = showdownId(t);
-         if (isRocoName(id)) {
+         if (allowedAttack(id,roco)) {
             out.add(id);
          }
       }

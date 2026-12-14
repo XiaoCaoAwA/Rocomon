@@ -17,5 +17,11 @@
   "moves": [
     "fengchuixue",
     "shuangjiang"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocoice": [
+      "bingdanke",
+      "bingzhui"
+    ]
+  }
 }

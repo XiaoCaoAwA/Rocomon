@@ -14,6 +14,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin({Pokemon.class})
 public abstract class RocoRelearnableGateMixin {
+   @Inject(method="getAllAccessibleMoves()Ljava/util/Set;",at=@At("RETURN"),cancellable=true,remap=false,require=1)
+   private void rocomon$bloodlinePool(CallbackInfoReturnable<java.util.Set<MoveTemplate>> cir) {
+      Pokemon mon=(Pokemon)(Object)this;
+      String id=com.globalbattle.rules.Bloodline.of(mon).move();
+      if(id.isEmpty())return;
+      MoveTemplate move=com.cobblemon.mod.common.api.moves.Moves.getByName(id);
+      var pool=new java.util.LinkedHashSet<>(cir.getReturnValue());
+      if(SystemSwitches.rocoBattleSystem()){
+         if(!RocoMoveGate.blocked(move))pool.add(move);
+      }else if(com.globalbattle.rules.Bloodline.exclusive(mon,id))pool.remove(move);
+      cir.setReturnValue(pool);
+   }
+
    @Inject(
       method = {"getRelearnableMoves()Ljava/lang/Iterable;"},
       at = @At("RETURN"),
@@ -38,6 +51,10 @@ public abstract class RocoRelearnableGateMixin {
          }
          java.util.Set<String> allowed = profile == null ? java.util.Set.of()
                : new java.util.HashSet<>(profile.moves());
+         if(mode==ModeProfileResolver.Mode.ROCO && !allowed.isEmpty()){
+            String bonus=com.globalbattle.rules.Bloodline.of(pokemon).move();
+            if(!bonus.isEmpty())allowed.add(bonus);
+         }
          List<MoveTemplate> kept = new ArrayList();
          boolean blockedAny = false;
 

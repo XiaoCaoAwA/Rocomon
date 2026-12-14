@@ -17,5 +17,11 @@
     "bianfu",
     "siyao",
     "tanlan"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocodark": [
+      "mozua",
+      "lueduo"
+    ]
+  }
 }

@@ -17,5 +17,11 @@
   "moves": [
     "chengfeng",
     "mozua"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocodark": [
+      "heishou",
+      "enengliang"
+    ]
+  }
 }

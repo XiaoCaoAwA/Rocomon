@@ -36,7 +36,7 @@
     const st = source.volatiles.rocoshield;
     if (st) st.left = 0.30;
     const c = battle.dex.conditions.get("rococounter");
-    if (!c.exists || !c.succeeded(battle, source, move)) return;
+    if (!c.exists || !c.resolveResponse(battle, source, move)) return;
 
     const foe = c.declaredMove(battle, source);
     const cost = foe && typeof foe.rocoEnergy === "number" ? foe.rocoEnergy : 0;

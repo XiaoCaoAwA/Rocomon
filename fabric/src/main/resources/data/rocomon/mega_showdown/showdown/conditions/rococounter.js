@@ -38,6 +38,15 @@
     return !!foe && this.classify(foe) === want;
   },
 
+  resolveResponse(battle, source, move) {
+    if (!this.succeeded(battle, source, move)) return false;
+    if (battle.__gbRocoEnabled === true && !move.rocoResponseLogged) {
+      move.rocoResponseLogged = true;
+      battle.add("-rocoresponse", move.id, move.rocoCounter);
+    }
+    return true;
+  },
+
   installBothSides(battle, source) {
     for (const side of battle.sides) {
       if (side && !side.sideConditions.rococounter) side.addSideCondition("rococounter", source);

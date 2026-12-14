@@ -38,7 +38,7 @@
     if (!field.weatherState.duration) return;
     let extra = 4;
     const c = battle.dex.conditions.get("rococounter");
-    if (c.exists && c.succeeded(battle, source, move)) extra = 8;
+    if (c.exists && c.resolveResponse(battle, source, move)) extra = 8;
     field.weatherState.duration += extra;
     this.debug("汇流：雨天延长 " + extra + " 回合，延长后还剩 " + field.weatherState.duration + " 回合");
     return true;

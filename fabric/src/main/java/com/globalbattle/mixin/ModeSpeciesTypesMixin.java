@@ -4,7 +4,6 @@ import com.cobblemon.mod.common.api.types.ElementalTypes;
 import com.cobblemon.mod.common.pokemon.Species;
 import com.globalbattle.rules.ModeProfileResolver;
 import java.util.List;
-import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,20 +14,17 @@ public abstract class ModeSpeciesTypesMixin {
  private void rocomon$modePrimary(CallbackInfoReturnable<ElementalType> cir){
   String id=((Species)(Object)this).getResourceIdentifier().getPath();
   java.util.List<String> want=ModeProfileResolver.types(id);
-  if(!want.isEmpty()) { ElementalType t=resolve(want.get(0)); if(t!=null){cir.setReturnValue(white(t));return;} }
+  if(!want.isEmpty()) { ElementalType t=resolve(want.get(0)); if(t!=null){cir.setReturnValue(t);return;} }
  }
  @Inject(method="getSecondaryType",at=@At("RETURN"),cancellable=true,remap=false,require=0)
  private void rocomon$modeSecondary(CallbackInfoReturnable<ElementalType> cir){
   String id=((Species)(Object)this).getResourceIdentifier().getPath();
   java.util.List<String> want=ModeProfileResolver.types(id);
   if(want.isEmpty()) return;
-  if(want.size()>1) { ElementalType t=resolve(want.get(1)); if(t!=null){cir.setReturnValue(white(t));return;} }
+  if(want.size()>1) { ElementalType t=resolve(want.get(1)); if(t!=null){cir.setReturnValue(t);return;} }
   cir.setReturnValue(null);
  }
  private static ElementalType resolve(String id){ for(ElementalType t:ElementalTypes.all()) if(t.getName().equalsIgnoreCase(id)||t.getName().equalsIgnoreCase("roco"+id))return t;return null;}
- private static ElementalType white(ElementalType t){
-  return new ElementalType(t.getName(), Component.literal(t.getDisplayName().getString()), t.getHue(), t.getTextureXMultiplier(), 0xFFFFFF, 0xFFFFFF, t.getResourceLocation(), t.getShowdownId(), t.getTypeGem(), t.getOrder());
- }
  @Inject(method="getTypes",at=@At("RETURN"),cancellable=true,remap=false,require=0)
  private void rocomon$modeTypes(CallbackInfoReturnable<List<ElementalType>> cir){
   List<ElementalType> base=cir.getReturnValue(); if(base==null||base.isEmpty()) return;

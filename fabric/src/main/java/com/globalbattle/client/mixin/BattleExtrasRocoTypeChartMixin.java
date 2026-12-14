@@ -23,11 +23,11 @@ public abstract class BattleExtrasRocoTypeChartMixin {
    private static void rocomon$rocoMatchup(String attacker, String def1, String def2, CallbackInfoReturnable<Float> cir) {
       if (attacker != null) {
          boolean involvesRoco = RocoTypeMatchup.isRocoName(attacker) || RocoTypeMatchup.isRocoName(def1) || RocoTypeMatchup.isRocoName(def2);
-         if (involvesRoco) {
+         if (involvesRoco || com.globalbattle.rules.SystemSwitches.rocoBattleSystem()) {
             double mul = (double)1.0F;
             boolean any = false;
 
-            for(String def : new String[]{def1, def2}) {
+            for(String def : new String[]{def1, def1!=null && def1.equalsIgnoreCase(def2)?null:def2}) {
                if (def != null) {
                   Double e = RocoTypeMatchup.single(attacker, def);
                   if (e != null) {
@@ -38,6 +38,7 @@ public abstract class BattleExtrasRocoTypeChartMixin {
             }
 
             if (any) {
+               mul=RocoTypeMatchup.multiplier(mul,com.globalbattle.rules.SystemSwitches.rocoBattleSystem());
                cir.setReturnValue((float)mul);
                if (!logged) {
                   logged = true;

@@ -116,5 +116,18 @@ public final class ModeEffectsConfig {
   for(String kind:new String[]{"species","species_modes"})if(pack.has(kind))for(var entry:pack.getAsJsonObject(kind).entrySet()){
    JsonObject species=entry.getValue().getAsJsonObject();JsonArray list=new JsonArray();if(species.has("types"))list=species.getAsJsonArray("types");else{if(species.has("primaryType"))list.add(species.get("primaryType"));if(species.has("secondaryType")&&!species.get("secondaryType").isJsonNull())list.add(species.get("secondaryType"));}if(!list.isEmpty())types.add(entry.getKey(),list);
   }section.add("speciesTypes",types);
+  if(!roco && battle!=null){
+   JsonObject hidden=new JsonObject();
+   for(var side:battle.getSides())for(var actor:side.getActors())for(var bp:actor.getPokemonList()){
+    var p=bp.getOriginalPokemon();
+    if(p==null)continue;
+    String id=com.globalbattle.rules.Bloodline.of(p).move();
+    if(com.globalbattle.rules.Bloodline.exclusive(p,id)){
+     hidden.addProperty(p.getUuid().toString(),id);
+     if(bp.getEffectedPokemon()!=null)hidden.addProperty(bp.getEffectedPokemon().getUuid().toString(),id);
+    }
+   }
+   section.add("bloodlineHidden",hidden);
+  }
   return section.toString(); }
 }

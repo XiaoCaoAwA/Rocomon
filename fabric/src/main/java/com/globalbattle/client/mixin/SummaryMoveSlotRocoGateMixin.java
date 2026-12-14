@@ -16,6 +16,14 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class SummaryMoveSlotRocoGateMixin {
    private static int rocomon$logged = 0;
 
+   @org.spongepowered.asm.mixin.injection.Redirect(method="<init>",at=@At(value="INVOKE",target="Lcom/cobblemon/mod/common/api/moves/MoveSet;getMovesWithNulls()Ljava/util/List;"),remap=false,require=0)
+   private List<Move> rocomon$visibleMoves(com.cobblemon.mod.common.api.moves.MoveSet set,int x,int y,com.cobblemon.mod.common.client.gui.summary.Summary summary){
+      if(SystemSwitches.rocoBattleSystem())return set.getMovesWithNulls();
+      var list=new ArrayList<>(set.getMovesWithNulls());
+      list.replaceAll(m->m!=null && com.globalbattle.rules.Bloodline.exclusive(summary.getSelectedPokemon$common(),m.getName())?null:m);
+      return list;
+   }
+
    @ModifyVariable(
       method = {"<init>(IILcom/cobblemon/mod/common/client/gui/summary/Summary;)V"},
       at = @At("LOAD"),

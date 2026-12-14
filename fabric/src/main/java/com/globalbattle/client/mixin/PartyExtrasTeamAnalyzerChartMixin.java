@@ -50,29 +50,38 @@ public class PartyExtrasTeamAnalyzerChartMixin {
       remap = false,
       require = 0,
       method = {"getWeaknesses(Ljava/lang/String;Ljava/lang/String;)Ljava/util/Set;"},
-      at = @At("RETURN")
+      at = @At("RETURN"), cancellable = true
    )
    private static void rocomon$addRocoWeaknesses(String t1, String t2, CallbackInfoReturnable<Set<String>> cir) {
-      rocomon$augment((Set)cir.getReturnValue(), t1, t2, true);
+      if(cir.getReturnValue()==null)return;
+      var updated=new java.util.LinkedHashSet<String>(cir.getReturnValue());
+      rocomon$augment(updated,t1,t2,true);
+      cir.setReturnValue(updated);
    }
 
    @Inject(
       remap = false,
       require = 0,
       method = {"getResistances(Ljava/lang/String;Ljava/lang/String;)Ljava/util/Set;"},
-      at = @At("RETURN")
+      at = @At("RETURN"), cancellable = true
    )
    private static void rocomon$addRocoResistances(String t1, String t2, CallbackInfoReturnable<Set<String>> cir) {
-      rocomon$augment((Set)cir.getReturnValue(), t1, t2, false);
+      if(cir.getReturnValue()==null)return;
+      var updated=new java.util.LinkedHashSet<String>(cir.getReturnValue());
+      rocomon$augment(updated,t1,t2,false);
+      cir.setReturnValue(updated);
    }
 
    private static void rocomon$augment(Set<String> out, String t1, String t2, boolean weak) {
       if (out != null) {
-         for(String atk : RocoTypeMatchup.rocoAttackers()) {
+         boolean roco=com.globalbattle.rules.SystemSwitches.rocoBattleSystem();
+         if(t1==null || t1.isBlank())return;
+         out.removeIf(id->!RocoTypeMatchup.allowedAttack(id.toLowerCase(java.util.Locale.ROOT),roco));
+         for(String atk : RocoTypeMatchup.modeAttackers(roco)) {
             Double a = RocoTypeMatchup.single(atk, t1);
             if (a != null) {
                double e = a;
-               if (t2 != null && !t2.isEmpty()) {
+               if (t2 != null && !t2.isEmpty() && !t2.equalsIgnoreCase(t1)) {
                   Double b = RocoTypeMatchup.single(atk, t2);
                   if (b == null) {
                      continue;

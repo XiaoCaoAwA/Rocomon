@@ -17,5 +17,11 @@
     "mengliezhuangji",
     "niehechuandi",
     "xuanzhuantuji"
-  ]
+  ],
+  "bloodlineMoves": {
+    "roconormal": [
+      "paiji",
+      "saowei"
+    ]
+  }
 }

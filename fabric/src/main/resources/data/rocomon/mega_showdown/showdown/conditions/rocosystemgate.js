@@ -208,6 +208,15 @@
         const original = battle[name];
         battle[name] = function (...args) {
           return manager.withBattle(this, () => {
+            if (name === "runAction" && args[0]?.choice === "start" && !manager.enabled(this)) {
+              const hidden = this.__gbModeEffects?.bloodlineHidden || {};
+              for (const p of this.getAllPokemon()) {
+                const id = hidden[p.uuid];
+                if (!id) continue;
+                p.moveSlots = p.moveSlots.filter(s => s.id !== id);
+                p.baseMoveSlots = p.baseMoveSlots.filter(s => s.id !== id);
+              }
+            }
             try { return original.apply(this, args); }
             finally { if (name === "runAction") manager.emitMarks(this); }
           });

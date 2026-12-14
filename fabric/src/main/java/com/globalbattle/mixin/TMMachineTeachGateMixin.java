@@ -16,12 +16,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin({TMMachineTeachMoveHandler.class})
 public abstract class TMMachineTeachGateMixin {
    @Inject(
-      method = {"handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/server/network/ServerPlayerEntity;)V"},
+      method = {"handle(Lcom/cobblemon/mod/common/net/messages/server/block/TMMachineTeachMovePacket;Lnet/minecraft/server/MinecraftServer;Lnet/minecraft/class_3222;)V"},
       at = @At("HEAD"),
       cancellable = true,
-      require = 0
+      remap = false, require = 0
    )
    private void rocomon$blockRocoMoveFromTmMachine(TMMachineTeachMovePacket packet, MinecraftServer server, ServerPlayer player, CallbackInfo ci) {
+      if(com.globalbattle.rules.SystemSwitches.rocoBattleSystem()){
+         player.displayClientMessage(Component.literal("洛克模式不能使用招式机").withStyle(ChatFormatting.RED),false);
+         ci.cancel();
+         return;
+      }
       MoveTemplate tmMove;
       try {
          tmMove = packet.getMoveTemplate();

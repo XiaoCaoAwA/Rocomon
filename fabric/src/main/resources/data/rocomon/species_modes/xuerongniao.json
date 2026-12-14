@@ -18,5 +18,10 @@
     "xianfazhiren",
     "fuchongmengji",
     "shuangjiang"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocofly": [
+      "wufeng"
+    ]
+  }
 }

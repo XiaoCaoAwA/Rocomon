@@ -17,12 +17,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin({TechnicalMachineItem.class})
 public abstract class TMItemRocoMoveGateMixin {
    @Inject(
-      method = {"processInteraction(Lnet/minecraft/server/network/ServerPlayerEntity;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/item/ItemStack;)Z"},
+      method = {"processInteraction(Lnet/minecraft/class_3222;Lcom/cobblemon/mod/common/entity/pokemon/PokemonEntity;Lnet/minecraft/class_1799;)Z"},
       at = @At("HEAD"),
       cancellable = true,
-      require = 0
+      remap = false, require = 0
    )
    private void rocomon$blockRocoMoveFromTm(ServerPlayer player, PokemonEntity entity, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+      if(com.globalbattle.rules.SystemSwitches.rocoBattleSystem()){
+         player.displayClientMessage(Component.literal("洛克模式不能使用招式机").withStyle(ChatFormatting.RED),false);
+         cir.setReturnValue(false);
+         return;
+      }
       MoveTemplate tmMove;
       try {
          tmMove = TMMoveComponent.Companion.getTMMove(stack);

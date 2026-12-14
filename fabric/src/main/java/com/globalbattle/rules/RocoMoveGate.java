@@ -55,7 +55,7 @@ public final class RocoMoveGate {
                }
 
                MoveTemplate t = m.getTemplate();
-               if (t != null && blockedByName(t.getName())) {
+               if (t != null && (blockedByName(t.getName()) || Bloodline.exclusive(pokemon,t.getName()))) {
                   return t;
                }
             }

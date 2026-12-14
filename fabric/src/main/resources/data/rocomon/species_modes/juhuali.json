@@ -13,5 +13,11 @@
   "abilities": [
     "wuyouwulv"
   ],
-  "moves": []
+  "moves": [],
+  "bloodlineMoves": {
+    "rococute": [
+      "meihuo",
+      "weiqu"
+    ]
+  }
 }

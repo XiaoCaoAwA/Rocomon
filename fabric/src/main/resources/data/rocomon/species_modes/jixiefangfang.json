@@ -16,5 +16,11 @@
   "moves": [
     "xiedou",
     "gangqianzhihuan"
-  ]
+  ],
+  "bloodlineMoves": {
+    "rocomachine": [
+      "gangtiehongliu",
+      "yingchao"
+    ]
+  }
 }

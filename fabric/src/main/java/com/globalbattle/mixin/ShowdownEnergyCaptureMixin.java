@@ -27,6 +27,34 @@ public abstract class ShowdownEnergyCaptureMixin {
    private static String globalbattle$capture(String message, PokemonBattle battle) {
       RocoGateSync.sync(battle);
       String stripped = message;
+      if (message != null && message.contains("|-rocoresponse|")) {
+         var remaining = new java.util.ArrayList<String>();
+         for (String line : message.split("\n", -1)) {
+            if (!line.startsWith("|-rocoresponse|")) {
+               remaining.add(line);
+               continue;
+            }
+            if (!com.globalbattle.settings.ModePolicy.roco(battle.getFormat())) continue;
+            String[] parts = line.stripTrailing().split("\\|", -1);
+            if (parts.length != 4 || !parts[2].matches("[a-z0-9]{1,64}")) continue;
+            String kind = switch (parts[3]) {
+               case "attack" -> "攻击";
+               case "defend" -> "防御";
+               case "status" -> "状态";
+               default -> null;
+            };
+            if (kind == null) continue;
+            var text = net.minecraft.network.chat.Component.literal("【应对成功】")
+               .append(net.minecraft.network.chat.Component.translatable("cobblemon.move." + parts[2]))
+               .append("成功应对了对方的" + kind + "招式！")
+               .withStyle(net.minecraft.ChatFormatting.GOLD);
+            battle.dispatchGo(() -> {
+               battle.broadcastChatMessage(text);
+               return kotlin.Unit.INSTANCE;
+            });
+         }
+         stripped = String.join("\n", remaining);
+      }
       if(stripped!=null && stripped.contains("|debug|gbrocostat|")) {
          java.util.List<String> keep=new java.util.ArrayList<>();
          for(String line:stripped.split("\\n")) {

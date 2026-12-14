@@ -36,7 +36,7 @@
     const st = source.volatiles.rocoshield;
     if (st) st.left = 0.30;
     const c = battle.dex.conditions.get("rococounter");
-    if (!c.exists || !c.succeeded(battle, source, move)) return;
+    if (!c.exists || !c.resolveResponse(battle, source, move)) return;
     this.boost({atk: 7, spa: 7}, source, source, move);
   },
 }

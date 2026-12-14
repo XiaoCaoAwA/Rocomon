@@ -31,6 +31,7 @@
   },
   onHit(pokemon, source, move) {
     const responded = source.m.fangqingResponseTurn === this.turn || this.dex.moves.get("fangqing").responds(this, source);
+    if (responded && this.__gbRocoEnabled === true) this.add("-rocoresponse", "fangqing", "defend");
     source.m.fangqingStacks = Math.min(9999, (source.m.fangqingStacks || 0) + (responded ? 10 : 5));
     source.side.addSideCondition("fangqingbuff", source, move);
     this.add("-activate", source, "move: Fangqing");
